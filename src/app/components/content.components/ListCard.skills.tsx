@@ -5,7 +5,10 @@ import hardSkills from "@data/skills.hard.json";
 import softSkills from "@data/skills.soft.json";
 import { Tabs } from "@heroui/react";
 
-export default function SkillCard({ className }: ComponentBaseProps) {
+export default function SkillCard({
+  className,
+  children,
+}: ComponentBaseProps & { children?: React.ReactNode }) {
   return (
     <Card
       id="skills"
@@ -16,9 +19,11 @@ export default function SkillCard({ className }: ComponentBaseProps) {
         "sm:glass-white",
         "px-0",
         "sm:px-5",
+        "sm:py-3",
+        "sm:gap-1",
         // not a fan of static values but switching between hard and soft skills made both ListCards expand which was annoying to look at.
         "sm:h-76",
-        "md:h-65",
+        "md:h-auto", // desktop: height comes from the grid (see sub-grid in page.tsx)
         className,
         "",
         "",
@@ -73,10 +78,10 @@ export default function SkillCard({ className }: ComponentBaseProps) {
           </Tabs.ListContainer>
         </Card.Header>
 
-        <Card.Content className="p-0 overflow-x-hidden ">
+        <Card.Content className="p-0 overflow-x-hidden sm:mask-b-from-[calc(100%-(--spacing(6)))] sm:mask-t-from-[calc(100%-var(--fade-top))] sm:fade-top-on-scroll">
           <Tabs.Panel
             id="hard-skills"
-            className="px-0 gap-1 flex flex-wrap h-full items-start content-start"
+            className="px-0 gap-1 flex flex-wrap h-full items-start content-start sm:after:w-full sm:after:h-5"
           >
             {hardSkills.map((skill: TagItem) => (
               <Chip
@@ -99,7 +104,7 @@ export default function SkillCard({ className }: ComponentBaseProps) {
 
           <Tabs.Panel
             id="soft-skills"
-            className="px-0 gap-1 flex flex-wrap h-full items-start content-start md:max-h-[calc(6*(--spacing(4)+(--spacing(2.25))))] sm:max-h-[calc(6*(--spacing(4)+(--spacing(2.25))))]"
+            className="px-0 gap-1 flex flex-wrap h-full items-start content-start sm:after:w-full sm:after:h-5 md:max-h-[calc(6*(--spacing(4)+(--spacing(2.25))))] sm:max-h-[calc(6*(--spacing(4)+(--spacing(2.25))))]"
           >
             {softSkills.map((skill: TagItem) => (
               <Chip
@@ -121,6 +126,7 @@ export default function SkillCard({ className }: ComponentBaseProps) {
           </Tabs.Panel>
         </Card.Content>
       </Tabs>
+      {children}
     </Card>
   );
 }

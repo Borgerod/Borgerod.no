@@ -26,11 +26,21 @@
 
 import { Card, cn } from "@heroui/react";
 
-export default function BentoCard({ text }: { text: string }) {
+export default function BentoCard({
+  text,
+  grow,
+}: {
+  text: string;
+  grow?: number; // share of spare height inside a nested stack
+}) {
   return (
     <Card
+      style={grow ? { flexGrow: grow } : undefined}
       className={cn(
-        "h-full rounded-xl flex justify-center items-center text-center p-3",
+        // no h-full: the grid already stretches each cell to its row; percent heights break on iPhone Safari
+        "rounded-xl flex justify-center items-center text-center p-3",
+        // never narrower than the longest word, so text cannot spill out of the cell
+        "min-w-min",
         // "bg-white dark:bg-gray-800"
       )}
     >

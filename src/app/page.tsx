@@ -4,8 +4,7 @@ import StatCard from "./components/content.components/StatCard";
 import WorkHistoryCard from "./components/content.components/WorkHistoryCard";
 import PortfolioCard from "./components/content.components/PortfolioCard";
 import SocialLinksCard from "./components/content.components/SocialLinksCard";
-import ToolCard from "./components/content.components/ListCard.tools";
-import SkillCard from "./components/content.components/ListCard.skills";
+import ListCards from "./components/content.components/ListCards";
 import GlassParentCard from "./components/content.components/GlassParentCard.container";
 import RepoRef from "./components/content.components/RepoRef";
 
@@ -233,8 +232,8 @@ export default function Home() {
           )}
         />
 
-        <div
-          id="sub-grid"
+        <ListCards
+          /* the sub-grid that holds ToolCard and SkillCard (client component: has the expand/collapse state) */
           className={cn(
             /* * grid placement * */
             "col-start-1",
@@ -246,45 +245,10 @@ export default function Home() {
             "sm:col-span-full",
             "sm:row-start-2",
             "sm:row-span-full",
-
-            /* * grid * */
-            "grid",
-            "grid-cols-1",
-            "grid-rows-[auto_auto_auto_auto_auto]",
-            "gap-5",
-
             "",
             "",
           )}
-        >
-          <ToolCard
-            className={cn(
-              /* * grid placement * */
-              "col-start-",
-              "col-span-full",
-              "row-start-1",
-              "row-span-2",
-              "",
-              "",
-            )}
-          />
-          <Separator
-            variant="secondary"
-            className=" col-span-full row-start-3 w-full bg-glass-gray-dark flex sm:hidden"
-          />
-          <SkillCard
-            className={cn(
-              /* * grid placement * */
-              "col-start-",
-              "col-span-full",
-              "row-start-4",
-              "sm:row-start-3",
-              "row-span-3",
-              "",
-              "",
-            )}
-          />
-        </div>
+        />
       </div>
       <RepoRef
         className={cn("hidden", "sm:flex", "row-start-", "col-span-full")}

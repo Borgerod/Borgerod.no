@@ -185,7 +185,7 @@ export default async function RootLayout({
       </head>
       <body
         className={cn(
-          `@container/main ${geistSans.variable} ${geistMono.variable} antialiased min-h-screen`,
+          `@container/main ${geistSans.variable} ${geistMono.variable} antialiased min-h-dvh`,
         )}
       >
         {/* 

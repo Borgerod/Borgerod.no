@@ -1,10 +1,62 @@
-import { JobItem, LayoutType } from "@/lib/types";
+import type { JobItem, LayoutType } from "@/lib/types";
+import { BentoBoxBuilder } from "./BentoBoxBuilder";
 
-function totalArrayLength(jobArray: string[]): number {
-  /* gets the total length of strings in an Array, rounded to closest 100'd */
-  return (
-    Math.round(jobArray.reduce((acc, curr) => acc + curr.length, 0) / 100) * 100
-  );
+// ponytail: card heights are estimated from text length and the fixed sizes below, not measured
+// in the browser. Tuned against desktop screenshots (within ~5%). If fonts or paddings change,
+// retune these numbers, or measure the real cards on the client.
+const FULL = 888; // main width: md:max-w-4xl (896px) minus md:px-1
+const GAP = 20; // md:gap-5 between the big cards
+const HALF = (FULL - GAP) / 2;
+const PAD = 32; // big card p-4, both sides
+const CHAR = 7.7; // average px per character of body text, incl. word-wrap waste
+const LINE = 24; // body line height
+
+function textHeight(length: number, width: number): number {
+  return Math.max(1, Math.ceil((length * CHAR) / width)) * LINE;
+}
+
+function jobHeight(job: JobItem, width: number): number {
+  /* estimated px height of JobCard at a given card width */
+  const inner = width - PAD;
+  let toolLines = 1;
+  let x = 0;
+  for (const tool of job.tools) {
+    const chip = tool.length * 6 + 28; // chip text + chip padding + gap
+    if (x > 0 && x + chip > inner - 8) {
+      toolLines++;
+      x = 0;
+    }
+    x += chip;
+  }
+  const description = job.description
+    .split(/\. |;|:/)
+    .reduce((h, p) => h + textHeight(p.length, inner - 16) + 16, 0); // p-2 per paragraph
+  // 284: title, employer/period/location, languages and paddings (measured)
+  return 284 + toolLines * 20 + 28 + description;
+}
+
+function bentoHeight(items: string[], width: number): number {
+  /* estimated px height of an Achievements/Responsibilities card at a given card width */
+  const cell = (text: string, w: number) => textHeight(text.length, w - 26) + 26; // p-3 + border
+  let height = PAD + 28 + 12; // paddings + heading + mb-3
+  for (const row of BentoBoxBuilder(items, width < FULL)) {
+    const frs = row.items.map((i) => (Array.isArray(i.span) ? 1 : i.span));
+    const frTotal = frs.reduce((a, b) => a + b, 0);
+    const free = width - PAD - 8 * (frs.length - 1); // gap-2 between cells
+    const rowHeight = Math.max(
+      ...row.items.map((item, i) => {
+        const w = (free * frs[i]) / frTotal;
+        if (!Array.isArray(item.span)) return cell(item.text as string, w);
+        // nested stack: cells at text height, gap-2 between them
+        const texts = item.text as string[];
+        return (
+          texts.reduce((h, t) => h + cell(t, w), 0) + 8 * (texts.length - 1)
+        );
+      }),
+    );
+    height += 12 + rowHeight;
+  }
+  return height;
 }
 
 function isWithinthreshold(
@@ -16,32 +68,9 @@ function isWithinthreshold(
   return Math.abs(checkVal - limit) / Math.max(checkVal, limit) < threshold;
 }
 
-function getLengthLimit(job: JobItem) {
-  /* 
-    thresholds-LIMITS
-    - based on the total textcontent of jobCard as a baseline, (optional: add a more-leg-room-extention), then rounds it to closest hundred.
-    - this will dictate wether the components being measured exceeds the jobCard size or not.
-    - A layout is choosen where the components fit.    
-  */
-  const jobCardContent = [
-    job.title,
-    `Employer: ${job.employer}`,
-    `Period: ${job.period.start} - ${job.period.end}`,
-    `Location: ${job.location}`,
-    `Core language/framework: ${job.languages}`,
-    `Tools used: ${job.tools}`,
-    `Job Description: ${job.description}`,
-  ];
-
-  const baseLimit: number = jobCardContent.join("").length;
-
-  const lengthLimit: number = Math.round(baseLimit / 100) * 100;
-
-  return lengthLimit;
-}
-
 export default function LayoutBuilder(job: JobItem) {
-  const lengthLimit = getLengthLimit(job);
+  // "length" = estimated card height in px, at the half-page width the cards compete at
+  const lengthLimit = jobHeight(job, HALF);
   const defaultLayout: LayoutType = {
     mainLayout:
       "flex flex-col md:grid md:grid-cols-2 grid-cols-2 md:space-y-5 md:gap-5",
@@ -57,9 +86,9 @@ export default function LayoutBuilder(job: JobItem) {
     respCardLayout: "",
   };
 
-  const achiCard = totalArrayLength(job.achievements);
-  const respCard = totalArrayLength(job.responsibilities);
-  const both = achiCard + respCard;
+  const achiCard = bentoHeight(job.achievements, HALF);
+  const respCard = bentoHeight(job.responsibilities, HALF);
+  const both = achiCard + respCard + GAP;
 
   const threshold_RAcards = 0.3;
   const threshold_jobcard = 0.15;
@@ -72,7 +101,8 @@ export default function LayoutBuilder(job: JobItem) {
         layout.mainLayout =
           "flex flex-col md:grid md:grid-cols-2 grid-cols-2 md:space-y-5 md:gap-5";
         layout.jobCardLayout = "";
-        layout.achiCardLayout = "row-span-2";
+        // no row-span-2 here: it collides with the full-width card on row 4 and gets pushed below it
+        layout.achiCardLayout = "";
         layout.respCardLayout = "row-start-4 col-span-2";
       } else {
         // 2.1.2 (UPWORK): achiCard fits, respCard is too big
@@ -91,7 +121,7 @@ export default function LayoutBuilder(job: JobItem) {
           "flex flex-col md:grid md:grid-cols-2 grid-cols-2 md:space-y-5 md:gap-5";
         layout.jobCardLayout = "";
         layout.achiCardLayout = "row-start-4 col-span-2";
-        layout.respCardLayout = "row-span-2";
+        layout.respCardLayout = "";
       } else {
         if (isWithinthreshold(threshold_RAcards, respCard, achiCard)) {
           // 2.2.2.1: resp ≈ achi in size → jobCard spans full width, both below side by side
@@ -104,8 +134,9 @@ export default function LayoutBuilder(job: JobItem) {
           // 2.2.2.2: nothing fits together → stack everything in one column
           layout.mainLayout = "flex flex-col md:space-y-5 md:gap-5";
           layout.jobCardLayout = "";
-          layout.achiCardLayout = "";
-          layout.respCardLayout = "";
+          // col-span-2 does nothing in flex; it tells the bento cards they are full width (not halved)
+          layout.achiCardLayout = "col-span-2";
+          layout.respCardLayout = "col-span-2";
         }
       }
     }

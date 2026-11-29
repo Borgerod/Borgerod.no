@@ -14,6 +14,7 @@ export default function PhotoPreview({
   slug: string;
 }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  if (!assets.length) return null; // job without images yet
   const filename = assets[selectedIndex].split("/").pop();
 
   return (

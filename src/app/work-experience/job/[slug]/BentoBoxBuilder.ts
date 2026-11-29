@@ -256,16 +256,7 @@ export function BentoBoxBuilder(
     available: string[],
     threshold = 0.05,
   ): BentoItemDef[] | null {
-    if (
-      previousRowLayout.length > 0 &&
-      layoutKey(previousRowLayout) === layoutKey(layout)
-    ) {
-      return null;
-    }
-    const cellsCount = layout.reduce<number>(
-      (acc, val) => acc + (Array.isArray(val) ? val.length : 1),
-      0,
-    );
+    const cellsCount = cellCount(layout);
     if (cellsCount > available.length) return null;
 
     function* combinations(
@@ -371,6 +362,13 @@ export function BentoBoxBuilder(
   let previousRowLayout: (number | number[])[] = [];
   let previousNestedSide: "left" | "right" | null = null;
 
+  function cellCount(layout: (number | number[])[]): number {
+    return layout.reduce<number>(
+      (acc, val) => acc + (Array.isArray(val) ? val.length : 1),
+      0,
+    );
+  }
+
   function outerSpans(layout: (number | number[])[]): number[] {
     return layout.map((v) => (Array.isArray(v) ? 1 : v));
   }
@@ -395,84 +393,86 @@ export function BentoBoxBuilder(
     isFallback = false,
   ): boolean {
     for (const threshold of thresholdSteps) {
-      for (const layout of layoutsToTry) {
-        // Skip if layout repeats previous row layout
-        if (
-          previousRowLayout.length > 0 &&
-          layoutKey(previousRowLayout) ===
-            layoutKey(layout as (number | number[])[])
-        ) {
-          continue;
-        }
+      // Repeating the previous row's layout is a last resort per threshold:
+      // a repeat that fits well beats a new layout that fits badly (e.g. a 10-line narrow cell).
+      for (const allowRepeat of [false, true]) {
+        for (const layout of layoutsToTry) {
+          const isRepeat =
+            previousRowLayout.length > 0 &&
+            layoutKey(previousRowLayout) ===
+              layoutKey(layout as (number | number[])[]);
+          if (isRepeat !== allowRepeat) continue;
 
-        let result: BentoItemDef[] | null = null;
-        if (!isFallback) {
-          result = tryFill(layout as (number | number[])[], queue, threshold);
-        } else {
-          // Fallback: only 2‑cell layouts, we build candidate manually
-          const [spanA, spanB] = layout as [number, number];
-          for (const [textA, textB] of [
-            [queue[0], queue[1]],
-            [queue[1], queue[0]],
-          ]) {
-            const candidate: BentoItemDef[] = [
-              { text: textA, span: spanA },
-              { text: textB, span: spanB },
-            ];
-            if (stringFitsRowLayout({ bentoItem: candidate, threshold })) {
-              result = candidate;
-              break;
+          let result: BentoItemDef[] | null = null;
+          if (!isFallback) {
+            result = tryFill(layout as (number | number[])[], queue, threshold);
+          } else {
+            // Fallback: only 2‑cell layouts, we build candidate manually
+            const [spanA, spanB] = layout as [number, number];
+            for (const [textA, textB] of [
+              [queue[0], queue[1]],
+              [queue[1], queue[0]],
+            ]) {
+              const candidate: BentoItemDef[] = [
+                { text: textA, span: spanA },
+                { text: textB, span: spanB },
+              ];
+              if (stringFitsRowLayout({ bentoItem: candidate, threshold })) {
+                result = candidate;
+                break;
+              }
             }
           }
-        }
-        if (!result) continue;
+          if (!result) continue;
 
-        // --- Layout accepted – apply mirror and nested‑side rules ---
-        let candidateLayout = layout as (number | number[])[];
-        let shouldMirror = hasSameStartProfile(
-          previousRowLayout,
-          candidateLayout,
-        );
-        const mirroredLayout = [...candidateLayout].reverse();
+          // --- Layout accepted – apply mirror and nested‑side rules ---
+          const candidateLayout = layout as (number | number[])[];
+          let shouldMirror = hasSameStartProfile(
+            previousRowLayout,
+            candidateLayout,
+          );
+          const mirroredLayout = [...candidateLayout].reverse();
 
-        // Prevent repeating the same directional pattern
-        if (
-          shouldMirror &&
-          hasSameStartProfile(previousRowLayout, mirroredLayout)
-        ) {
-          continue;
-        }
-
-        const candidateNestedSide = getNestedSide(candidateLayout);
-        if (
-          previousNestedSide !== null &&
-          candidateNestedSide === previousNestedSide
-        ) {
-          const mirroredNestedSide = getNestedSide(mirroredLayout);
-          if (mirroredNestedSide === previousNestedSide) {
-            continue; // mirroring doesn't help, skip
-          } else {
-            shouldMirror = true;
-            candidateLayout = mirroredLayout;
+          // Prevent repeating the same directional pattern
+          if (
+            shouldMirror &&
+            hasSameStartProfile(previousRowLayout, mirroredLayout)
+          ) {
+            if (!isRepeat) continue;
+            shouldMirror = false; // symmetric repeat: mirroring changes nothing
           }
-        }
 
-        const finalRow = shouldMirror ? [...result].reverse() : result;
-        const finalLayout = shouldMirror ? candidateLayout : candidateLayout;
+          const candidateNestedSide = getNestedSide(candidateLayout);
+          if (
+            previousNestedSide !== null &&
+            candidateNestedSide === previousNestedSide
+          ) {
+            const mirroredNestedSide = getNestedSide(mirroredLayout);
+            if (mirroredNestedSide === previousNestedSide) {
+              continue; // mirroring doesn't help, skip
+            } else {
+              shouldMirror = true;
+            }
+          }
 
-        // Remove used strings from queue
-        finalRow.forEach((item) => {
-          const texts = Array.isArray(item.text) ? item.text : [item.text];
-          texts.forEach((t) => {
-            const idx = queue.indexOf(t);
-            if (idx !== -1) queue.splice(idx, 1);
+          const finalRow = shouldMirror ? [...result].reverse() : result;
+          // remember the layout as it is actually shown, so the next row compares against the right one
+          const finalLayout = shouldMirror ? mirroredLayout : candidateLayout;
+
+          // Remove used strings from queue
+          finalRow.forEach((item) => {
+            const texts = Array.isArray(item.text) ? item.text : [item.text];
+            texts.forEach((t) => {
+              const idx = queue.indexOf(t);
+              if (idx !== -1) queue.splice(idx, 1);
+            });
           });
-        });
 
-        previousRowLayout = finalLayout;
-        previousNestedSide = getNestedSide(finalLayout);
-        rows.push(finalRow);
-        return true; // row placed
+          previousRowLayout = finalLayout;
+          previousNestedSide = getNestedSide(finalLayout);
+          rows.push(finalRow);
+          return true; // row placed
+        }
       }
     }
     return false; // no layout worked
@@ -481,7 +481,10 @@ export function BentoBoxBuilder(
   // Main loop
   while (queue.length > 1) {
     // First try the rich full layouts
-    const currentPool = shuffle([...layouts]);
+    // skip layouts that would leave exactly one item alone on the last row
+    const currentPool = shuffle(
+      layouts.filter((l) => cellCount(l) !== queue.length - 1),
+    );
     if (tryPlaceWithLayouts(currentPool, queue, rows, false)) continue;
 
     // Then try simple 2‑column fallback layouts
@@ -519,7 +522,11 @@ export function BentoBoxBuilder(
       }
       return item.span;
     });
-    const gridTemplateColumns = frValues.map((v) => `${v}fr`).join(" ");
+    // min-content floor: a column never gets narrower than its longest word,
+    // so text cannot spill out of its cell on narrow phones.
+    const gridTemplateColumns = frValues
+      .map((v) => `minmax(min-content, ${v}fr)`)
+      .join(" ");
     return { items: row, gridTemplateColumns };
   });
 

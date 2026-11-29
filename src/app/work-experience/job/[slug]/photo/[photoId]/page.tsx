@@ -13,12 +13,16 @@ export default async function PhotoPage({
   const job = (workHistory as JobItem[]).find((j) => j.id === slug);
   if (!job) notFound();
 
-  const src = job.assets.find((a) => a.endsWith(photoId));
-  if (!src) notFound();
+  // the photo may belong to the job itself or to one of its project tabs
+  const assets = [job, ...(job.projects ?? [])]
+    .map((owner) => owner.assets)
+    .find((list) => list.some((a) => a.endsWith(photoId)));
+  const src = assets?.find((a) => a.endsWith(photoId));
+  if (!assets || !src) notFound();
 
   return (
     <main className="mx-auto max-w-490 p-4">
-      <Carousel src={src} assets={job.assets} slug={slug} />
+      <Carousel src={src} assets={assets} slug={slug} />
     </main>
   );
 }

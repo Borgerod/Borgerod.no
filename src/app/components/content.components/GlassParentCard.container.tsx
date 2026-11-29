@@ -28,6 +28,7 @@ export default function GlassParentCardCard({
     <Card
       id={id}
       className={cn(
+        "group/glass",
         "h-full",
         "w-full",
         "overflow-visible",
@@ -116,6 +117,12 @@ export default function GlassParentCardCard({
             "right-[40%]",
             "hidden",
             "md:block",
+            // Expanded WorkHistoryCard grows h-45 -> h-60 (3.75rem), which shrinks this row.
+            // Add it back so the circle keeps its size and overlaps the card below.
+            "group-has-[#work-history-toggle:checked]/glass:top-0",
+            "group-has-[#work-history-toggle:checked]/glass:self-start",
+            "group-has-[#work-history-toggle:checked]/glass:h-[calc(100%+3.75rem)]",
+            "group-has-[#work-history-toggle:checked]/glass:max-h-none",
             "",
             "",
           )}

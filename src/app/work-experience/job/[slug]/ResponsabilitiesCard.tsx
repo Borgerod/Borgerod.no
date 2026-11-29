@@ -38,17 +38,28 @@ export default function ResponsibilitiesCard({
       {rows.map((row, rowIdx) => (
         <div
           key={rowIdx}
-          className="grid gap-2 items-stretch h-full last:mb-0"
-          style={{ gridTemplateColumns: row.gridTemplateColumns }}
+          className={cn(
+            // grow (not h-full): percent heights made rows overlap on iPhone Safari
+            "grid gap-2 items-stretch grow last:mb-0 grid-cols-(--cols)",
+            // phones: rows with 3+ columns do not fit, fold them into 2 columns (odd leftover spans both)
+            row.items.length > 2 &&
+              "max-md:grid-cols-[repeat(2,minmax(min-content,1fr))] max-md:[&>*:last-child:nth-child(odd)]:col-span-2",
+          )}
+          style={{ "--cols": row.gridTemplateColumns } as React.CSSProperties}
         >
           {row.items.map((item, i) => {
             if (Array.isArray(item.span)) {
               // Nested group: vertical stack inside this column
               const nestedTexts = item.text as string[];
               return (
-                <div key={i} className="grid grid-rows-1 gap-2 h-full">
+                // cells keep their text height; spare height is shared by span ([3, 1] = 3x the share)
+                <div key={i} className="flex flex-col gap-2">
                   {nestedTexts.map((text, idx) => (
-                    <BentoCard key={idx} text={text} />
+                    <BentoCard
+                      key={idx}
+                      text={text}
+                      grow={(item.span as number[])[idx]}
+                    />
                   ))}
                 </div>
               );

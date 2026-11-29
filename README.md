@@ -113,6 +113,8 @@ graph TD
   A --> A4
 
   A3 --> B1[page.tsx]
+  A3 --> B2[slug]
+  B2 --> B3[page.tsx]
 
   A4 --> C1[job]
   C1 --> D1[slug]

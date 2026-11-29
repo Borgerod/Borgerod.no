@@ -74,7 +74,7 @@ export default function SharedModal({
             height={1280}
             className={cn(
               "object-contain",
-              "max-h-screen object-contain md:p-25 md:py-20 py-20",
+              "max-h-dvh object-contain md:p-25 md:py-20 py-20",
 
               "",
               "",
@@ -87,7 +87,7 @@ export default function SharedModal({
 
       <Button
         id="left nav — screen edge"
-        className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 rounded-full bg-glass-black-dark p-3 text-accent-foreground-muted backdrop-blur-lg transition hover:bg-glass-gray hover:text-accent-foreground hover:contrast-110"
+        className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 btn-round"
         onClick={goPrev}
       >
         <ChevronLeft className="h-6 w-6" />
@@ -95,7 +95,7 @@ export default function SharedModal({
 
       <Button
         id="right nav — screen edge"
-        className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 rounded-full bg-glass-black-dark p-3 text-accent-foreground-muted backdrop-blur-lg transition hover:bg-glass-gray hover:text-accent-foreground hover:contrast-110"
+        className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 btn-round"
         onClick={goNext}
       >
         <ChevronRight className="h-6 w-6" />
@@ -104,7 +104,7 @@ export default function SharedModal({
       <div id="top right corner: close" className="absolute top-0 right-0 p-4">
         <Button
           onClick={closeModal}
-          className="rounded-full bg-glass-black-dark p-3 text-accent-foreground-muted backdrop-blur-lg transition hover:bg-glass-gray hover:text-accent-foreground hover:contrast-110"
+          className="btn-round"
         >
           <Xmark className="h-6 w-6" />
         </Button>
@@ -117,7 +117,7 @@ export default function SharedModal({
         <a
           id="Button route open-image-Button"
           href={src}
-          className="rounded-full bg-glass-black-dark p-3 text-accent-foreground-muted backdrop-blur-lg transition hover:bg-glass-gray hover:text-accent-foreground hover:contrast-110"
+          className="btn-round"
           target="_blank"
           title="Open fullsize version"
           rel="noreferrer"
@@ -129,7 +129,7 @@ export default function SharedModal({
           onClick={() =>
             downloadPhoto(src, src.split("/").pop() ?? "photo.jpg")
           }
-          className="rounded-full bg-glass-black-dark p-3 text-accent-foreground-muted backdrop-blur-lg transition hover:bg-glass-gray hover:text-accent-foreground hover:contrast-110"
+          className="btn-round"
           aria-details="download"
         >
           <ArrowDownToLine className="h-6 w-6" />

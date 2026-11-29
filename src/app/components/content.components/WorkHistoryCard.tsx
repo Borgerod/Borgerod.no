@@ -3,7 +3,11 @@ import { cn } from "@heroui/react";
 import { Card, Chip, Separator } from "@heroui/react";
 import workHistory from "@data/work_history.json";
 import Link from "next/link";
-import { Link as LinkIcon } from "@gravity-ui/icons";
+import {
+  ChevronsCollapseUpRight,
+  ChevronsExpandUpRight,
+  Link as LinkIcon,
+} from "@gravity-ui/icons";
 type jobItem = {
   id: string;
   period: { start: string; end: string };
@@ -20,7 +24,11 @@ export default function WorkHistoryCard({ className }: ComponentBaseProps) {
       <Card
         id="word-history"
         className={cn(
+          // collapsed: 3 jobs. The "see more" checkbox below expands it to all jobs.
+          "group/wh",
+          "relative",
           "h-45",
+          "has-[#work-history-toggle:checked]:h-60",
           "unset-glass",
           "unset-card",
           "bg-none",
@@ -77,11 +85,19 @@ export default function WorkHistoryCard({ className }: ComponentBaseProps) {
             "",
           )}
         >
-          {workHistory.map((job: jobItem) => (
-            <div key={job.id} className="contents">
+          {workHistory.map((job: jobItem, index: number) => (
+            <div
+              key={job.id}
+              className={cn(
+                "contents",
+                // bottom job only shows when expanded
+                index === workHistory.length - 1 &&
+                  "hidden group-has-[#work-history-toggle:checked]/wh:contents",
+              )}
+            >
               <div
                 id="date-col"
-                className="text-normal md:text-[9px] md:text-accent-foreground/90 text-primary  self-start font-normal md:font-thin text-wrap xl:text-nowrap w-fit sm:mr-2"
+                className="text-normal md:text-[9px] md:text-accent-foreground/90 text-primary  self-start font-normal md:font-thin text-nowrap w-fit sm:mr-2"
               >
                 <span className="text-nowrap">{job.period.start}</span>
                 <span className="text-nowrap"> -</span>
@@ -208,6 +224,36 @@ export default function WorkHistoryCard({ className }: ComponentBaseProps) {
             </div>
           ))}
         </Card.Content>
+        {/* button-2: CSS-only toggle (checkbox), shown on hover / keyboard focus; always shown on touch screens */}
+        <label
+          className={cn(
+            // size-6 = title line height (leading-6); top/right = card padding (p-0, md:card = p-5)
+            "absolute top-0 right-0 md:top-5 md:right-5",
+            "size-6 flex items-center justify-center",
+            "cursor-pointer select-none",
+            "md:text-accent-foreground text-primary",
+            "md:hover:text-accent-foreground-muted hover:text-secondary",
+            "transition-opacity",
+            "[@media(hover:hover)]:opacity-0",
+            "group-hover/wh:opacity-100",
+            "focus-within:opacity-100",
+          )}
+        >
+          <input
+            id="work-history-toggle"
+            type="checkbox"
+            className="sr-only"
+          />
+          <span className="sr-only">Show all jobs</span>
+          <ChevronsExpandUpRight
+            className="size-4 group-has-[#work-history-toggle:checked]/wh:hidden"
+            aria-hidden="true"
+          />
+          <ChevronsCollapseUpRight
+            className="size-4 hidden group-has-[#work-history-toggle:checked]/wh:block"
+            aria-hidden="true"
+          />
+        </label>
       </Card>
     </>
   );

@@ -14,6 +14,7 @@ export default function RepoRef({ className }: ComponentBaseProps) {
 
         // MOBILE
         "flex-row",
+        "flex-wrap", // narrow phones: buttons drop below the text instead of squeezing it
         "w-full",
         "items-center",
         "unset-card",
@@ -46,12 +47,13 @@ export default function RepoRef({ className }: ComponentBaseProps) {
         className,
       )}
     >
-      <Card.Header className="text-accent-foreground-muted">
+      <Card.Header className="text-accent-foreground-muted text-nowrap">
         Check out the project
       </Card.Header>
       <Card.Content
         className={cn(
           "flex flex-row",
+          "ml-auto", // keeps the buttons right-aligned when they wrap to their own line
           "gap-5",
           "justify-end",
           "sm:justify-end",

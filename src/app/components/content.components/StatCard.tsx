@@ -1,42 +1,27 @@
-"use client";
 import { cn } from "@heroui/react";
 import { Card } from "@heroui/react";
 import { ComponentBaseProps, Stats } from "@/lib/types";
+import { getGithubStats, getLeetCodeStats } from "@/lib/stats";
 import StylizedCircle from "../design.components/StylizedCircle";
-import { useEffect, useState } from "react";
 import Image from "next/image";
+import { unstable_cache } from "next/cache";
+
+// The page is rendered per request (layout reads the CSP nonce header), so the
+// stats are cached here instead: one upstream fetch per hour (3600 s), since
+// the numbers change slowly and GitHub/LeetCode calls are slow.
+const getStats = unstable_cache(
+  async () => {
+    const [github, leetCode] = await Promise.all([
+      getGithubStats(),
+      getLeetCodeStats(),
+    ]);
+    return { github, leetCode };
+  },
+  ["stat-card"],
+  { revalidate: 3600 },
+);
+
 function StatContent({ stats }: { stats: Stats }) {
-  //? this is wierd, why do i have two of these basicly? am i overlooking something?
-  if (stats.loading) {
-    return (
-      <div
-        className={cn(
-          "w-full",
-          "gap-x-1",
-          "gap-y-3",
-          "grid",
-          "grid-rows-auto",
-          "grid-cols-2",
-
-          "",
-          "",
-        )}
-      >
-        <h3
-          className={cn(
-            "text-xs",
-            "font sm:leading-2.5-normal",
-            "col-start-1",
-            "col-span-full",
-          )}
-        >
-          MY NUMBERS
-        </h3>
-        <div className="text-xs leading-none sm:leading-2.5">Loading...</div>
-      </div>
-    );
-  }
-
   if (!stats.github || !stats.leetCode) {
     return (
       <div
@@ -124,10 +109,13 @@ function StatContent({ stats }: { stats: Stats }) {
         <span className="text-xs items-baseline leading-none sm:leading-2.5 text-nowrap self-baseline">
           Beats{" "}
           <span className="text-xl text-wrapfont-light text-primary! sm:leading-none leading-none text-nowrap self-baseline">
-            {/* dont like this but oh well */}
-            {window.innerWidth < 430
-              ? Math.round(stats.leetCode.beatsPercentage)
-              : stats.leetCode.beatsPercentage}
+            {/* rounded below 430px, exact above; CSS because this renders on the server (no window) */}
+            <span className="min-[430px]:hidden">
+              {Math.round(stats.leetCode.beatsPercentage)}
+            </span>
+            <span className="max-[429px]:hidden">
+              {stats.leetCode.beatsPercentage}
+            </span>
             %
           </span>
         </span>
@@ -139,40 +127,13 @@ function StatContent({ stats }: { stats: Stats }) {
   );
 }
 
-export default function StatCard({ className }: ComponentBaseProps) {
-  const [stats, setStats] = useState<Stats>({
+export default async function StatCard({ className }: ComponentBaseProps) {
+  // Fetched on the server, so the browser never fetches or shows a loading
+  // state. A failed fetch throws, is not cached, and is retried next visit.
+  const stats: Stats = await getStats().catch(() => ({
     github: null,
     leetCode: null,
-    loading: true,
-  });
-
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const [githubRes, leetCodeRes] = await Promise.all([
-          fetch("/api/github-stats"),
-          fetch("/api/leetcode-stats"),
-        ]);
-
-        const github = await githubRes.json();
-        const leetCode = await leetCodeRes.json();
-
-        setStats({
-          github,
-          leetCode,
-          loading: false,
-        });
-      } catch {
-        setStats({
-          github: null,
-          leetCode: null,
-          loading: false,
-        });
-      }
-    };
-
-    fetchStats();
-  }, []);
+  }));
   return (
     <>
       <Card

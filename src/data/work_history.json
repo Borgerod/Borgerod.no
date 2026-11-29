@@ -1,5 +1,221 @@
 [
   {
+    "id": "fullstack-developer-link-utvikling-as",
+    "period": {
+      "start": "Jun 26",
+      "end": "DD"
+    },
+    "title": "Fullstack utvikler",
+    "employer": "Link Utvikling AS",
+    "employer_profile": {
+      "name": "Link Utvikling AS",
+      "avatar": "/assets/images/jobs/link-utvikling/logo/company-avatar.png",
+      "logo": "/assets/images/jobs/link-utvikling/logo/logo_linkutvikling_long_cutout.png",
+      "website": "https://linkutvikling.no/",
+      "industry": "Product studio",
+      "description": "Product studio in Bergen that designs and builds apps, websites, web systems and AI solutions for businesses and the public sector. Takes digital products from idea and prototype to development, operations and further growth. Services cover development, design and concept, AI agents and automation, and security testing. \"We design and develop apps, web systems and AI solutions that create value.\""
+    },
+    "location": "Bergen",
+    "isProject": false,
+    "position": [
+      "Fullstack utvikler",
+      "Project lead"
+    ],
+    "achievements": [
+      "Sole developer and project lead of Attaire, an AI fashion app, from architecture to front-end.",
+      "Took over as project lead for Kulturjakten.",
+      "Built scrapers for 10-20 historical and cultural data sources, with data cleanup.",
+      "Added Vipps login to Proppy, giving users their own property data through SolgtAPI.",
+      "Built a construction-material scraper that feeds the Proppy AI.",
+      "Integrated hosted LLMs and self-hosted open-source models in Attaire."
+    ],
+    "responsibilities": [
+      "Project lead on Attaire and Kulturjakten.",
+      "Architecture and framework design.",
+      "Front-end design and development.",
+      "AI integration.",
+      "Data collection, scraping and cleanup.",
+      "GDPR-compliant data handling.",
+      "Market and tool research."
+    ],
+    "languages": [
+      "TypeScript",
+      "Next.js",
+      "Flutter",
+      "React Native",
+      "Python"
+    ],
+    "tools": [
+      "Claude",
+      "Vercel AI Gateway",
+      "gpt-luna",
+      "Hugging Face",
+      "RunPod",
+      "Docker",
+      "Jupyter",
+      "PostgreSQL",
+      "Neon",
+      "pgvector",
+      "Drizzle",
+      "Prisma",
+      "Firebase",
+      "DigitalOcean",
+      "Vercel",
+      "Hono",
+      "Expo",
+      "HeroUI",
+      "Tailwind",
+      "shadcn/ui",
+      "Zod",
+      "Vitest",
+      "Recharts",
+      "Cheerio",
+      "Beautiful Soup",
+      "Vipps Login",
+      "SolgtAPI",
+      "Google Analytics",
+      "Google AdMob",
+      "RevenueCat",
+      "GitHub Actions",
+      "Trello",
+      "Bash",
+      "Batch"
+    ],
+    "description": "I work as a fullstack developer at a Bergen product studio, with responsibility across three products. I lead Attaire, an AI-driven fashion platform, as its sole developer, owning everything from architecture to release. I also took over as project lead for Kulturjakten, a culture-discovery app for Bergen kommune, where I work across the admin platform, the data pipeline and the mobile app. On Proppy, a property platform, I contribute integrations, data tooling and interface improvements.",
+    "assets": [],
+    "projects": [
+      {
+        "id": "kulturjakten",
+        "name": "Kulturjakten",
+        "repo": "https://github.com/Svippin-AS",
+        "page": "",
+        "title": "Project lead, Kulturjakten",
+        "description": "Kulturjakten is a culture-discovery app for Bergen kommune that guides users to historical and cultural sites through walks and treasures. I took over as project lead and work across the admin platform, the data pipeline and the mobile app. My focus has been on growing the content base through automated collection from public sources, and on AI-assisted writing and quality checks for editors.",
+        "languages": [
+          "Next.js",
+          "TypeScript",
+          "Flutter"
+        ],
+        "tools": [
+          "Claude",
+          "Firebase",
+          "shadcn/ui",
+          "Tailwind",
+          "Zod",
+          "Vitest",
+          "Recharts",
+          "Cheerio"
+        ],
+        "achievements": [
+          "Added features and pages to the admin UI, and improved the ones already there.",
+          "Improved ingest and added scrapers for historically and culturally significant data from 10-20 sources, with data cleanup.",
+          "Added and improved the integrated AI solutions.",
+          "Themed walks, publish checks and zone quota limits."
+        ],
+        "responsibilities": [
+          "Project lead.",
+          "Admin panel and app development.",
+          "Data ingest and scrapers.",
+          "AI features."
+        ],
+        "assets": []
+      },
+      {
+        "id": "attaire",
+        "name": "Attaire",
+        "repo": "https://github.com/Attaire",
+        "page": "",
+        "title": "Project lead and sole developer, Attaire",
+        "description": "Attaire is an AI-driven fashion platform that builds a personal style profile for each user and uses it to suggest, plan and visualise outfits. I am the sole developer and project lead, responsible for the product from market research and architecture to design and delivery across web, mobile, admin and API. The AI layer combines hosted language models with self-hosted open-source models.",
+        "languages": [
+          "TypeScript",
+          "Next.js",
+          "React Native",
+          "Python"
+        ],
+        "tools": [
+          "Claude",
+          "Hugging Face",
+          "RunPod",
+          "Docker",
+          "Jupyter",
+          "PostgreSQL",
+          "Neon",
+          "pgvector",
+          "Drizzle",
+          "Hono",
+          "Expo",
+          "HeroUI",
+          "Tailwind",
+          "Zod",
+          "Vitest",
+          "GitHub Actions",
+          "Google Analytics",
+          "Google AdMob",
+          "RevenueCat"
+        ],
+        "achievements": [
+          "Data collection of in-app usage and third-party data (Google Analytics), with GDPR handling.",
+          "Data mining of personal data into a persona profile that personalizes the AI output.",
+          "Market research, tool research and testing to optimize the build.",
+          "Architecture and framework design.",
+          "Front-end design.",
+          "Integration of hosted LLMs and self-hosted open-source models for persona builder, outfit builder, outfit planner, try-on image generator and garment analyser.",
+          "Data scraping of fashion trends and style definitions.",
+          "Security measures.",
+          "AI-optimized vector database on Neon.",
+          "Web, mobile, admin and API as separate repos on one shared type package."
+        ],
+        "responsibilities": [
+          "Project lead and sole developer.",
+          "Architecture and framework design.",
+          "Front-end design.",
+          "AI and model integration.",
+          "Data collection and GDPR handling.",
+          "Market and tool research.",
+          "Security."
+        ],
+        "assets": []
+      },
+      {
+        "id": "proppy",
+        "name": "Proppy",
+        "repo": "https://github.com/proppy-property-platform",
+        "page": "",
+        "title": "Fullstack developer, Proppy",
+        "description": "Proppy is a property platform that gives homeowners an overview of their properties, renovation projects and orders. I contributed targeted features across the admin and web apps, including Vipps login tied to verified property data, a price and availability scraper for construction materials, and clearer data presentation.",
+        "languages": [
+          "TypeScript",
+          "Next.js",
+          "Python"
+        ],
+        "tools": [
+          "Beautiful Soup",
+          "PostgreSQL",
+          "Prisma",
+          "Vipps Login",
+          "SolgtAPI",
+          "Recharts",
+          "DigitalOcean"
+        ],
+        "achievements": [
+          "Scraper for construction materials (prices, delivery, location, availability), used by the Proppy AI.",
+          "Vipps login, with the Vipps identity used to fetch the user's own property and housing data from SolgtAPI.",
+          "Data visualizations and UI improvements throughout the app.",
+          "Messaging inbox, notification counts and onboarding guide."
+        ],
+        "responsibilities": [
+          "Feature work in admin and web.",
+          "Scraper development.",
+          "Vipps and SolgtAPI integration.",
+          "Data visualization and UI."
+        ],
+        "assets": []
+      }
+    ]
+  },
+
+  {
     "id": "fullstack-developer-ability-media-as",
     "period": { "start": "Jul 24", "end": "Jul 25" },
     "title": "Fullstack developer",
@@ -68,7 +284,7 @@
 
   {
     "id": "freelance-developer-upwork",
-    "period": { "start": "Mar 22", "end": "DD" },
+    "period": { "start": "Mar 22", "end": "Jun 26" },
     "title": "Freelance developer",
     "employer": "Upwork",
     "employer_profile": {

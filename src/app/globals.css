@@ -183,6 +183,14 @@ main {
   @apply p-5;
 }
 
+/* round icon button: one size and look for every icon-only button (e.g. image viewer) */
+@utility btn-round {
+  @apply size-12 min-w-0 shrink-0 p-0 rounded-full;
+  @apply inline-flex items-center justify-center;
+  @apply bg-glass-black-dark text-accent-foreground-muted backdrop-blur-lg transition;
+  @apply hover:bg-glass-gray hover:text-accent-foreground hover:contrast-110;
+}
+
 @utility unset-card {
   @apply rounded-none;
   @apply p-0;
@@ -337,5 +345,26 @@ main {
     );
     background-size: 100% 100%;
     background-repeat: no-repeat;
+  }
+}
+
+/* list fade: top edge fades in only after the list is scrolled (browsers without scroll timelines get no top fade) */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes fade-top {
+  to {
+    --fade-top: calc(var(--spacing) * 6);
+  }
+}
+
+@utility fade-top-on-scroll {
+  @supports (animation-timeline: scroll()) {
+    animation: fade-top linear both;
+    animation-timeline: scroll(self);
+    animation-range: 0 calc(var(--spacing) * 6);
   }
 }

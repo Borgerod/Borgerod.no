@@ -37,6 +37,24 @@ export type JobItem = {
   achievements: string[];
   description: string;
   assets: string[];
+  projects?: JobProject[];
+};
+
+// A project inside a job. Its JobItem fields replace the job's own when its tab is picked.
+export type JobProject = Pick<
+  JobItem,
+  | "id"
+  | "title"
+  | "description"
+  | "languages"
+  | "tools"
+  | "achievements"
+  | "responsibilities"
+  | "assets"
+> & {
+  name: string;
+  repo: string;
+  page: string; // project page on this site, "" until the page exists
 };
 
 export type LayoutType = {
@@ -49,7 +67,6 @@ export type LayoutType = {
 export type Stats = {
   github: GitHubStats | null;
   leetCode: LeetCodeStats | null;
-  loading: boolean;
 };
 
 export type BentoItem = {

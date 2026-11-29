@@ -1,5 +1,54 @@
 [
   {
+    "id": "Attaire",
+    "name": "Attaire",
+    "icon": "/assets/images/project-logos/logo_attaire.svg",
+    "alt": "Attaire logo icon",
+    "url": "https://github.com/Attaire",
+    "description": "AI-driven fashion platform that builds a personal style profile for each user and uses it to suggest, plan and visualise outfits. Built at Link Utvikling AS, where I am project lead and sole developer across web, mobile, admin and API. note: the repos are private, so the link goes to the GitHub organization. Demonstrates capabilities of: project lead, architecture and framework design, front-end design, LLM integration, self-hosted open-source models, vector database, data mining, data scraping, GDPR handling, shared type package across repos",
+    "coretool": "TypeScript | Next.js | React Native | Python",
+    "subtools": [
+      "Claude",
+      "Hugging Face",
+      "RunPod",
+      "Docker",
+      "Jupyter",
+      "PostgreSQL",
+      "Neon",
+      "pgvector",
+      "Drizzle",
+      "Hono",
+      "Expo",
+      "HeroUI",
+      "Tailwind",
+      "Zod",
+      "Vitest",
+      "GitHub Actions",
+      "Google Analytics",
+      "Google AdMob",
+      "RevenueCat"
+    ]
+  },
+  {
+    "id": "Kulturjakten",
+    "name": "Kulturjakten",
+    "icon": "/assets/images/project-logos/logo_kulturjakten.png",
+    "alt": "Kulturjakten logo icon",
+    "url": "https://github.com/Svippin-AS",
+    "description": "Culture-discovery app for Bergen kommune that guides users to historical and cultural sites through walks and treasures. Built at Link Utvikling AS, where I took over as project lead and work across the admin platform, the data pipeline and the mobile app. note: the repos are private, so the link goes to the GitHub organization. Demonstrates capabilities of: project lead, admin UI, data ingest, scrapers for 10-20 sources, data cleanup, AI-assisted writing, quality checks",
+    "coretool": "Next.js | TypeScript | Flutter",
+    "subtools": [
+      "Claude",
+      "Firebase",
+      "shadcn/ui",
+      "Tailwind",
+      "Zod",
+      "Vitest",
+      "Recharts",
+      "Cheerio"
+    ]
+  },
+  {
     "id": "ProSpector",
     "name": "ProSpector",
     "icon": "/assets/images/project-logos/logo_prospector.png",
@@ -57,31 +106,22 @@
     "subtools": ["Typescript", "Javascript"]
   },
   {
-    "id": "Fieldwire Label Printer",
-    "name": "Fieldwire Label Printer",
-    "icon": "/assets/images/project-logos/logo_frieldwire-label-printer.png",
-    "alt": "Fieldwire Label Printer logo icon",
-    "url": "https://github.com/Borgerod/fieldwire_label_printer",
-    "description": "For Energy Controll AS - download selected fields for all components for a given project. note: This was a small task for a job interview. Demonstrates capabilities of: API-usage, multi-language app, CSV-download, sorting",
-    "coretool": "Python | Javascript ",
+    "id": "Proppy",
+    "name": "Proppy",
+    "icon": "/assets/images/project-logos/logo_proppy.svg",
+    "alt": "Proppy logo icon",
+    "url": "https://github.com/proppy-property-platform",
+    "description": "Property platform that gives homeowners an overview of their properties, renovation projects and orders. Built at Link Utvikling AS, where I contributed features across the admin and web apps. note: the repos are private, so the link goes to the GitHub organization. Demonstrates capabilities of: Vipps login, SolgtAPI integration, construction-material scraper, data visualization, messaging inbox, onboarding guide",
+    "coretool": "TypeScript | Next.js | Python",
     "subtools": [
-      "uvicorn",
-      "batch",
-      "fastapi",
-      "fieldwire-API",
-      "csvUtils",
-      "axios"
+      "Beautiful Soup",
+      "PostgreSQL",
+      "Prisma",
+      "Vipps Login",
+      "SolgtAPI",
+      "Recharts",
+      "DigitalOcean"
     ]
-  },
-  {
-    "id": "Investerings Kalkulator",
-    "name": "Investerings Kalkulator",
-    "icon": "/assets/images/project-logos/logo_investerings_kalkulator.png",
-    "alt": "Investerings Kalkulator logo icon",
-    "url": "https://github.com/Borgerod/Investerings_Kalkulator",
-    "description": " Compound interest calculator mobile app (iOS/Android) - Made for calculating and visualising the development of an investment based on compound interest. Demonstrates capabilities of: multi-platform dev, iOS/Android build and compilation, Apple/Android appstore publishing,mobile ad implementation, data visualization, cashflow, pie chart, line chart, compound-interest",
-    "coretool": "Flutter (Dart)",
-    "subtools": ["flutterflow", "googleAds", "cupertino", "fl_chart"]
   },
   {
     "id": "2Do (backend focus)",
@@ -167,5 +207,32 @@
     "description": "Utility scripts for downloading LeetCode problem statements and scaffolding language-specific starter files. Generates boilerplates for: Python, JavaScript, Go, Java, and C++. Demonstrates capabilities of: dynamic logic, dataset-generators ",
     "coretool": "Python",
     "subtools": ["GraphQL", "Python", "JavaScript", "Go", "Java", "C++"]
+  },
+  {
+    "id": "Fieldwire Label Printer",
+    "name": "Fieldwire Label Printer",
+    "icon": "/assets/images/project-logos/logo_frieldwire-label-printer.png",
+    "alt": "Fieldwire Label Printer logo icon",
+    "url": "https://github.com/Borgerod/fieldwire_label_printer",
+    "description": "For Energy Controll AS - download selected fields for all components for a given project. note: This was a small task for a job interview. Demonstrates capabilities of: API-usage, multi-language app, CSV-download, sorting",
+    "coretool": "Python | Javascript ",
+    "subtools": [
+      "uvicorn",
+      "batch",
+      "fastapi",
+      "fieldwire-API",
+      "csvUtils",
+      "axios"
+    ]
+  },
+  {
+    "id": "Investerings Kalkulator",
+    "name": "Investerings Kalkulator",
+    "icon": "/assets/images/project-logos/logo_investerings_kalkulator.png",
+    "alt": "Investerings Kalkulator logo icon",
+    "url": "https://github.com/Borgerod/Investerings_Kalkulator",
+    "description": " Compound interest calculator mobile app (iOS/Android) - Made for calculating and visualising the development of an investment based on compound interest. Demonstrates capabilities of: multi-platform dev, iOS/Android build and compilation, Apple/Android appstore publishing,mobile ad implementation, data visualization, cashflow, pie chart, line chart, compound-interest",
+    "coretool": "Flutter (Dart)",
+    "subtools": ["flutterflow", "googleAds", "cupertino", "fl_chart"]
   }
 ]

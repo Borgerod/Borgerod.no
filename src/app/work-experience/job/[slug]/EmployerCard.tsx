@@ -1,10 +1,17 @@
-import { JobItem } from "@/lib/types";
+import { JobItem, JobProject } from "@/lib/types";
+import ProjectTabs from "./ProjectsCard";
 import { Card, Separator, Avatar, Label, Description, cn } from "@heroui/react";
 import { QuoteOpen } from "@gravity-ui/icons";
 import Image from "next/image";
 import { Link as Redirect } from "@heroui/react";
 
-export default function EmployerCard({ job }: { job: JobItem }) {
+export default function EmployerCard({
+  job,
+  selectedProject,
+}: {
+  job: JobItem;
+  selectedProject?: JobProject;
+}) {
   return (
     <Card
       id="company-card"
@@ -22,7 +29,6 @@ export default function EmployerCard({ job }: { job: JobItem }) {
       )}
     >
       <Card.Header>
-        <Card.Title className="text-lg">Company Profile</Card.Title>
         <Image
           id="company-logo-large company-banner"
           width={500}
@@ -85,7 +91,7 @@ export default function EmployerCard({ job }: { job: JobItem }) {
                   <p
                     key={`desc-${index}`}
                     id="business-quote"
-                    className="p-2 text-lg italic grid grid-cols-[auto_auto_auto] grid-rows-[1fr_3fr] w-fit justify-items-start max-w-xl pb-10"
+                    className="p-2 text-lg italic grid grid-cols-[auto_auto_auto] grid-rows-[1fr_3fr] w-fit justify-items-start max-w-xl"
                   >
                     <QuoteOpen className="row-start-1 row-span-2 col-start-1 col-span-full  self-start m-2 h-20 w-20 text-glass-gray-2" />
                     <span className="row-start-2 row-span-1 col-start-2 col-span-1 ml-10">
@@ -107,6 +113,9 @@ export default function EmployerCard({ job }: { job: JobItem }) {
               </Redirect>
             </p>
           </Description>
+          {job.projects && (
+            <ProjectTabs projects={job.projects} selected={selectedProject} />
+          )}
         </div>
       </div>
       <Separator variant="tertiary" className="md:hidden" />

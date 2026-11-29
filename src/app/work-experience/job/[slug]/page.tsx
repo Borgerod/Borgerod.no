@@ -14,13 +14,19 @@ import PhotoPreview from "./PhotoPreview";
 
 export default async function Job({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ project?: string }>;
 }) {
   const { slug } = await params;
+  const { project: projectId } = await searchParams;
   const job = workHistory.find((item) => item.id === slug);
   if (!job) notFound();
-  const layout: LayoutType = LayoutBuilder(job as JobItem);
+  // a picked project tab swaps every card below the tabs; no tab shows the whole job
+  const project = job.projects?.find((p) => p.id === projectId);
+  const view = (project ? { ...job, ...project, id: job.id } : job) as JobItem;
+  const layout: LayoutType = LayoutBuilder(view);
 
   return (
     <main
@@ -73,11 +79,11 @@ export default async function Job({
           <Breadcrumbs.Item>{slug}</Breadcrumbs.Item>
         </Breadcrumbs>
       </div>
-      <EmployerCard job={job} />
-      <JobCard job={job} JobCardLayout={layout.jobCardLayout} />
-      <AchievementsCard job={job} achiCardLayout={layout.achiCardLayout} />
-      <ResponsabilitiesCard job={job} respCardLayout={layout.respCardLayout} />
-      <PhotoPreview assets={job.assets} slug={slug} />
+      <EmployerCard job={job} selectedProject={project} />
+      <JobCard job={view} JobCardLayout={layout.jobCardLayout} />
+      <AchievementsCard job={view} achiCardLayout={layout.achiCardLayout} />
+      <ResponsabilitiesCard job={view} respCardLayout={layout.respCardLayout} />
+      <PhotoPreview key={view.title} assets={view.assets} slug={slug} />
     </main>
   );
 }

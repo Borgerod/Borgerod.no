@@ -61,6 +61,7 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
           "sm:grid-cols-4",
           "md:grid-cols-3",
           "lg:grid-cols-4",
+          "auto-rows-fr", // every row the same height, whether names take one line or two
           "bg-glass-gray/10",
           "drop-shadow-sm",
           "shadow-md",
@@ -83,6 +84,10 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
               "hover:shadow-md",
               "shadow-md",
               "bg-glass-gray-light-2",
+              // lit top-left edge + soft sheen from the top, like the glass cards (light from top-left, shadow bottom-right).
+              // strengths (8% / 6% white) tuned by eye against the dark card.
+              "inset-shadow-[1px_1px_0_0_rgb(255_255_255/0.08)]",
+              "bg-linear-to-b from-white/6 to-transparent to-50%",
               "hover:bg-glass-gray-light-2-hover",
               "grid",
               "grid-rows-2",
@@ -157,6 +162,10 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
             "drop-shadow-sm",
             "shadow shadow-1",
             "bg-glass-gray-light-2",
+            // lit top-left edge + soft sheen from the top, like the glass cards (light from top-left, shadow bottom-right).
+            // strengths (8% / 6% white) tuned by eye against the dark card.
+            "inset-shadow-[1px_1px_0_0_rgb(255_255_255/0.08)]",
+            "bg-linear-to-b from-white/6 to-transparent to-50%",
             "hover:bg-glass-gray-light-2-hover",
             "grid",
             "grid-rows-2",
