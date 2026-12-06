@@ -118,7 +118,30 @@
           "Data ingest and scrapers.",
           "AI features."
         ],
-        "assets": []
+        "assets": [
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_01.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_02.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_03.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_04.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_05.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_06.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_07.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_08.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_09.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_10.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_11.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_12.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_13.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_14.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_15.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_16.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_17.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_18.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_19.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_20.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_21.png",
+          "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_22.png"
+        ]
       },
       {
         "id": "attaire",
@@ -175,7 +198,28 @@
           "Market and tool research.",
           "Security."
         ],
-        "assets": []
+        "assets": [
+          "/assets/images/jobs/link-utvikling/attaire/attaire_01.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_02.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_03.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_04.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_05.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_06.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_07.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_08.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_09.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_10.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_11.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_12.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_13.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_14.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_15.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_16.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_17.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_18.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_19.png",
+          "/assets/images/jobs/link-utvikling/attaire/attaire_20.png"
+        ]
       },
       {
         "id": "proppy",
