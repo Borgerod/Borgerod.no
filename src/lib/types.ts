@@ -37,7 +37,14 @@ export type JobItem = {
   achievements: string[];
   description: string;
   assets: string[];
+  embeds: EmbedItem[];
   projects?: JobProject[];
+};
+
+// A standalone HTML page (e.g. a research report) shown inside the job/project page
+export type EmbedItem = {
+  title: string;
+  src: string; // path under /public, same-origin so it can be framed
 };
 
 // A project inside a job. Its JobItem fields replace the job's own when its tab is picked.
@@ -51,6 +58,7 @@ export type JobProject = Pick<
   | "achievements"
   | "responsibilities"
   | "assets"
+  | "embeds"
 > & {
   name: string;
   repo: string;

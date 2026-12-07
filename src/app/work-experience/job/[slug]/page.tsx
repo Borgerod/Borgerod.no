@@ -11,6 +11,7 @@ import { cn } from "@heroui/react";
 import { Breadcrumbs, Button } from "@heroui/react";
 import { JobItem, LayoutType } from "@/lib/types";
 import PhotoPreview from "./PhotoPreview";
+import EmbedPreview from "./EmbedPreview";
 
 export default async function Job({
   params,
@@ -84,6 +85,7 @@ export default async function Job({
       <AchievementsCard job={view} achiCardLayout={layout.achiCardLayout} />
       <ResponsabilitiesCard job={view} respCardLayout={layout.respCardLayout} />
       <PhotoPreview key={view.title} assets={view.assets} slug={slug} />
+      <EmbedPreview key={`${view.title}-embeds`} embeds={view.embeds} />
     </main>
   );
 }

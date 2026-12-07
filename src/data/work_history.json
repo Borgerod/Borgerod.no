@@ -83,6 +83,7 @@
     ],
     "description": "I work as a fullstack developer at a Bergen product studio, with responsibility across three products. I lead Attaire, an AI-driven fashion platform, as its sole developer, owning everything from architecture to release. I also took over as project lead for Kulturjakten, a culture-discovery app for Bergen kommune, where I work across the admin platform, the data pipeline and the mobile app. On Proppy, a property platform, I contribute integrations, data tooling and interface improvements.",
     "assets": [],
+    "embeds": [],
     "projects": [
       {
         "id": "kulturjakten",
@@ -118,7 +119,8 @@
           "Data ingest and scrapers.",
           "AI features."
         ],
-        "assets": []
+        "assets": [],
+        "embeds": []
       },
       {
         "id": "attaire",
@@ -175,7 +177,13 @@
           "Market and tool research.",
           "Security."
         ],
-        "assets": []
+        "assets": [],
+        "embeds": [
+          {
+            "title": "Research: try-on serving options",
+            "src": "/assets/embeds/attaire-tryon-serving-options.html"
+          }
+        ]
       },
       {
         "id": "proppy",
@@ -210,7 +218,8 @@
           "Vipps and SolgtAPI integration.",
           "Data visualization and UI."
         ],
-        "assets": []
+        "assets": [],
+        "embeds": []
       }
     ]
   },
@@ -279,7 +288,8 @@
       "/assets/images/jobs/ability-media/login.png",
       "/assets/images/jobs/ability-media/registration.png",
       "/assets/images/jobs/ability-media/forgotpassword.png"
-    ]
+    ],
+    "embeds": []
   },
 
   {
@@ -351,7 +361,8 @@
       "/assets/images/jobs/upwork/telegram_3.jpg",
       "/assets/images/jobs/upwork/api_1.jpg",
       "/assets/images/jobs/upwork/api_2.jpg"
-    ]
+    ],
+    "embeds": []
   },
 
   {
@@ -402,6 +413,7 @@
       "/assets/images/jobs/media-vest/home_dark.jpg",
       "/assets/images/jobs/media-vest/home_light.jpg",
       "/assets/images/jobs/media-vest/list.jpg"
-    ]
+    ],
+    "embeds": []
   }
 ]

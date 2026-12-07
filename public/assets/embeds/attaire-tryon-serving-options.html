@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attaire - [research] Try-on serving options</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* layout: dark only, one reading column, wide tables break out to the full page width */
+  :root {
+    color-scheme: dark;
+    --page: #15161a; --panel: #1d1f24; --ink: #e6e6ea; --muted: #a3a7b3;
+    --line: #34363d; --accent: #b08fd0;
+    --yes: #5fbf8a; --no: #e0736b; --warn: #e0b04a;
+    --font-body: Verdana, "Segoe UI", Tahoma, sans-serif;
+    --font-mono: Consolas, "Cascadia Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.65 var(--font-body); }
+  #tryon-page { max-width: 1400px; margin: 0 auto; padding: 32px 20px 64px; }
+  #tryon-page > section > p, #tryon-page > section > ul, #tryon-page > section > ol, #tryon-header > p { max-width: 75ch; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 16px; text-wrap: balance; }
+  h2 { font-size: 20px; margin: 40px 0 12px; text-wrap: balance; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  code { font-family: var(--font-mono); font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+  #tryon-decision { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--panel); border-radius: 8px; padding: 14px 18px; margin: 0 0 16px; max-width: 75ch; }
+  #tryon-decision p { margin: 0; }
+  .tryon-table-wrap { overflow-x: auto; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+  th { text-align: left; color: var(--muted); font-size: 13px; font-weight: 700; padding: 9px 10px; border-bottom: 2px solid var(--line); background: var(--panel); vertical-align: bottom; }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  .cell-number { text-align: right; white-space: nowrap; }
+  th.cell-number { text-align: right; }
+  .chip { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 9px; border: 1px solid currentColor; margin-right: 6px; white-space: nowrap; }
+  .chip-yes { color: var(--yes); } .chip-no { color: var(--no); } .chip-warn { color: var(--warn); }
+  .tryon-footnotes { list-style: none; padding: 0; margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .tryon-footnotes li { margin: 4px 0; }
+  ol, ul { padding-left: 24px; margin: 0 0 12px; }
+  li { margin: 6px 0; }
+  #tryon-hardware-summary, #tryon-hardware-one-machine { font-weight: 700; }
+</style>
+</head>
+<body>
+<main id="tryon-page">
+
+<header id="tryon-header">
+  <h1 id="tryon-title">out-ai-2 (try-on): serving options</h1>
+  <div id="tryon-decision">
+    <p id="tryon-decision-text"><b>Decision (2026-09-04):</b> <code>out-ai-2</code> is outsourced to the <b>xAI Grok Imagine image-edit API</b> (<code>grok-imagine-image-2.0</code>, ~$0.10–0.13 per 2K whole-outfit edit). None of the rows below is the serving path anymore; this file stays as the comparison record and the fallback list.</p>
+  </div>
+  <p id="tryon-context">Context (as of 2026-09-01): IDM-VTON (then-chosen model) needs 16–24GB VRAM; the dev machine (GTX 1060 6GB) and every iPhone cannot run any VTON model on-device. Discussed 2026-09-01.</p>
+  <p id="tryon-price-basis">Prices are total monthly cost at that volume (compute + storage + labor where real). Prices checked 2026-09-01. Derivations below the table. Labor rate 500 kr/h ≈ $47/h.</p>
+</header>
+
+<section id="tryon-options">
+  <div class="tryon-table-wrap">
+  <table id="tryon-options-table">
+    <thead><tr><th>#</th><th>Option</th><th class="cell-number">$ / 1 img</th><th class="cell-number">$ / 1,000 img</th><th class="cell-number">$ / 100,000 img</th><th class="cell-number">Adds to mobile app</th><th>Training needed</th><th>Commercial license</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>RunPod serverless + IDM-VTON</td><td class="cell-number">$2.11</td><td class="cell-number">$15.90</td><td class="cell-number">$1,379</td><td class="cell-number">0.1 MB</td><td>none</td><td><span class="chip chip-no">No</span>CC BY-NC-SA</td></tr>
+      <tr><td>2</td><td>Kaggle + IDM-VTON</td><td class="cell-number">$12</td><td class="cell-number">$165</td><td class="cell-number">— ¹</td><td class="cell-number">0.1 MB</td><td>none</td><td><span class="chip chip-no">No</span>CC BY-NC-SA</td></tr>
+      <tr><td>3</td><td>CatVTON self-host (RunPod)</td><td class="cell-number">$1.40</td><td class="cell-number">$4.00</td><td class="cell-number">$259</td><td class="cell-number">0.1 MB</td><td>none</td><td><span class="chip chip-no">No</span>CC BY-NC-SA</td></tr>
+      <tr><td>4</td><td>Kolors via fal.ai (Kling v1.5)</td><td class="cell-number">$0.07</td><td class="cell-number">$70</td><td class="cell-number">$7,000</td><td class="cell-number">0.1 MB</td><td>none</td><td><span class="chip chip-warn">Unclear</span>²</td></tr>
+      <tr><td>5</td><td>FASHN API</td><td class="cell-number">$7.50 ³</td><td class="cell-number">$75</td><td class="cell-number">$4,900</td><td class="cell-number">0.1 MB</td><td>none</td><td><span class="chip chip-yes">Yes</span></td></tr>
+      <tr><td>6</td><td>On-device (iPhone)</td><td class="cell-number">— ⁴</td><td class="cell-number">—</td><td class="cell-number">—</td><td class="cell-number">2,000–7,000 MB</td><td>distillation + quantization</td><td>—</td></tr>
+      <tr><td>7</td><td>Nano Banana 2 (Gemini 3.1 Flash Image) ⁵</td><td class="cell-number">$0.045</td><td class="cell-number">$45</td><td class="cell-number">$4,500</td><td class="cell-number">0.1 MB</td><td>none</td><td><span class="chip chip-yes">Yes</span></td></tr>
+      <tr><td>8</td><td>FLUX.1 Kontext [dev] via fal</td><td class="cell-number">$0.025</td><td class="cell-number">$25</td><td class="cell-number">$2,500</td><td class="cell-number">0.1 MB</td><td>none</td><td><span class="chip chip-yes">Yes</span>hosted ⁶</td></tr>
+      <tr><td>9</td><td>GPT-Image-1 (medium, 1024²) ⁷</td><td class="cell-number">$0.042</td><td class="cell-number">$42</td><td class="cell-number">$4,200</td><td class="cell-number">0.1 MB</td><td>none</td><td><span class="chip chip-yes">Yes</span></td></tr>
+      <tr><td>10</td><td>OOTDiffusion self-host (RunPod)</td><td class="cell-number">$1.40</td><td class="cell-number">$6.20</td><td class="cell-number">$484</td><td class="cell-number">0.1 MB</td><td>none</td><td><span class="chip chip-no">No</span>CC BY-NC-SA</td></tr>
+      <tr><td>11</td><td>SDXL + ControlNet + IP-Adapter self-host</td><td class="cell-number">$2.11</td><td class="cell-number">$6.70</td><td class="cell-number">$461</td><td class="cell-number">0.1 MB</td><td>none</td><td><span class="chip chip-yes">Yes</span>OpenRAIL++</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ul id="tryon-options-footnotes" class="tryon-footnotes">
+    <li>¹ Physically impossible: 100,000 img × 5 min = 8,300 GPU-h/mo vs a 130 h/mo quota. Capacity caps at ~1,500 img/mo.</li>
+    <li>² fal ToS allows commercial use; Kwai's upstream terms unverified.</li>
+    <li>³ Minimum credit purchase is $7.50 (100 credits) — one image cannot be bought cheaper; the credits don't expire.</li>
+    <li>⁴ Not buildable at any price: no Core ML port of any VTON model exists, and 2–7 GB of weights exceed App Store/RAM limits.</li>
+    <li>⁵ "Gemini 3 Flash Image" is now Gemini 3.1 Flash Image / Nano Banana 2. $0.045 is the 512px rate; 4K is $0.15.</li>
+    <li>⁶ fal's hosting covers commercial output use; self-hosting [dev] weights commercially requires a BFL license. Kontext [pro] $0.04, [max] $0.08 per image.</li>
+    <li>⁷ GPT-Image-1 retires 2026-10-23 — build on GPT-Image-1.5/2 instead. Low $0.011, high $0.167.</li>
+  </ul>
+</section>
+
+<section id="tryon-derivations">
+  <h2 id="tryon-derivations-title">Derivations</h2>
+  <ol id="tryon-derivations-list">
+    <li><b>RunPod + IDM-VTON</b> — 4090 flex $1.10/h = $0.000306/s (published). Warm run 45 s (midpoint of <code>ai/tryon-worker/README.md</code>'s measured 30–60 s) → $0.01377/img. Storage: 30 GB network volume × $0.07/GB/mo = $2.10/mo fixed. 1 img: 0.014+2.10. 1,000: 13.77+2.10. 100,000: 1,377+2.10. Cold starts (1–3 min load) add on top; frequency depends on traffic shape, unmeasured until deployed.</li>
+    <li><b>Kaggle + IDM-VTON</b> — T4 fails (needs 24 GB); P100 16 GB runs at ~5 min/img (FASHN measured 5 min/img on a 16 GB card). GPU quota costs $0 in cash; the real cost is labor: notebooks are not an API, someone starts sessions and feeds them. 1 img: 15 min hands-on = $11.75. 1,000 img: 83 GPU-h = 7 × 12 h-max sessions × 30 min attention = 3.5 h × $47 = $165. 100,000: over quota — see ¹.</li>
+    <li><b>CatVTON RunPod</b> — measured 1.3 s/img at 512×384 FP16 on an H200 (Decouple-Don't-Denoise paper, arXiv 2511.18775). Scaled: ×4 pixels (1024×768) ×~3 (16 GB-tier card vs H200) ≈ 16 s × $0.000161/s ($0.58/h) = $0.00258/img. Storage 20 GB = $1.40/mo. 1: $1.40. 1,000: 2.58+1.40. 100,000: 258+1.40. The 16 s scaling is the one derived (not directly measured) number in this file — one benchmark run on the target tier settles it.</li>
+    <li><b>Kolors/fal</b> — published flat $0.07/img, no fixed costs. Linear: 0.07 / 70 / 7,000.</li>
+    <li><b>FASHN</b> — published $0.075/credit on-demand, 1 credit per standard try-on; $7.50 minimum purchase. At 100,000/mo the Tier II commitment ($249/mo) applies at ~$0.049/img → $4,900. Try-On-Max mode is 4 credits ($0.30/img — ×4 every number).</li>
+    <li><b>On-device</b> — marginal device-power cost would be ~$0.0002/img (0.25 Wh), but the option does not exist to buy or build within product scope.</li>
+    <li><b>Nano Banana 2</b> — published per-image rates on OpenRouter: $0.045 @512px, $0.15 @4K. Linear, no fixed costs.</li>
+    <li><b>FLUX Kontext [dev]/fal</b> — published $0.025/megapixel; 1024² = 1 MP. Linear. Runs &lt;2 s hosted.</li>
+    <li><b>GPT-Image-1</b> — published OpenAI rate, medium quality 1024²: $0.042. Linear.</li>
+    <li><b>OOTDiffusion RunPod</b> — no published latency benchmark; derived: SD1.5-base with two UNets, est. 30 s on the $0.58/h 16 GB tier = $0.00483/img + $1.40/mo storage (20 GB). 1,000: 4.83+1.40. 100,000: 483+1.40. Needs one benchmark run, same as #3.</li>
+    <li><b>SDXL stack RunPod</b> — derived: SDXL inpaint + ControlNet ≈ 15 s on the $1.10/h 4090 tier = $0.0046/img + $2.10/mo storage (30 GB). 1,000: 4.59+2.10. 100,000: 459+2.10. Most infra work of all rows (custom pipeline, no reference handler).</li>
+  </ol>
+  <p id="tryon-derivations-note">Rows 1–5 all add the same ~0.1 MB to the mobile bundle: one try-on screen, image picker/upload, job-status polling. The HTTP client and image plumbing already exist. Nothing is trained for any viable option — all models ship pretrained.</p>
+</section>
+
+<section id="tryon-hardware">
+  <h2 id="tryon-hardware-title">Self-host hardware minimums</h2>
+  <p id="tryon-hardware-summary">IDM-VTON: the card is RTX 3090 24 GB (30–60 s/img). 16 GB VRAM, 32 GB RAM, ~40 GB disk minimum. Oldest card that runs it at all: Tesla P100 16 GB (2016) — but at ~5 min/img, so not worth it. (T4 16 GB fails.)</p>
+  <div class="tryon-table-wrap">
+  <table id="tryon-hardware-table">
+    <thead><tr><th>Model (self-hostable rows)</th><th>Min VRAM</th><th>Rec VRAM</th><th>Min GPU</th><th>Rec GPU</th><th>Speed on rec</th><th>Min disk</th><th>Rec disk</th><th>Min RAM</th><th>Rec RAM</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>IDM-VTON (#1, #2)</td><td>16 GB</td><td>24 GB</td><td>Tesla P100 16 GB (2016), ~5 min</td><td>RTX 3090 24 GB</td><td>30–60 s</td><td>~40 GB</td><td>60 GB</td><td>16 GB</td><td>32 GB</td><td>measured (FASHN, tryon-worker README)</td></tr>
+      <tr><td>CatVTON (#3)</td><td>8 GB</td><td>12 GB</td><td>GTX 1080 8 GB (2016) — est.</td><td>RTX 3060 12 GB</td><td>~16 s est.</td><td>~15 GB</td><td>25 GB</td><td>8 GB</td><td>16 GB</td><td>2.26 GB @512×384 fp16 measured; 1024 est.</td></tr>
+      <tr><td>OOTDiffusion (#10)</td><td>~12 GB — est.</td><td>12 GB</td><td>RTX 2060 12 GB (2021) — est.</td><td>RTX 3060 12 GB</td><td>~30 s est.</td><td>~20 GB</td><td>30 GB</td><td>8 GB</td><td>16 GB</td><td>derived (SD1.5 dual-UNet), unbenchmarked</td></tr>
+      <tr><td>SDXL + ControlNet + IP-A (#11)</td><td>16 GB — est.</td><td>24 GB</td><td>RTX 4060 Ti 16 GB (2023) — est.</td><td>RTX 3090 24 GB</td><td>~15 s est.</td><td>~25 GB</td><td>40 GB</td><td>16 GB</td><td>32 GB</td><td>derived, unbenchmarked</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p id="tryon-hardware-one-machine">One machine for ALL of the above: RTX 3090 24 GB, 32 GB system RAM, ~100 GB free disk, CUDA 12.x.</p>
+  <p id="tryon-hardware-note">The dev GTX 1060 6 GB runs none of them. Hosted rows (#4, #5, #7, #8, #9) need no local GPU at all.</p>
+</section>
+
+<section id="tryon-free-hosting">
+  <h2 id="tryon-free-hosting-title">Free hosting options for development</h2>
+  <div class="tryon-table-wrap">
+  <table id="tryon-free-hosting-table">
+    <thead><tr><th>Service</th><th>Free?</th><th>GPU</th><th class="cell-number">VRAM</th><th class="cell-number">RAM</th><th class="cell-number">Disk</th><th>Hosted</th><th>Free usage</th><th>IDM-VTON fit</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Lightning AI</td><td>Yes</td><td>T4 / L4</td><td class="cell-number">16 / 24 GB</td><td class="cell-number">32 GB CPU Studio</td><td class="cell-number">50 GB persistent</td><td>Yes</td><td>Up to 80 GPU hours initially</td><td>Yes</td><td><b>Best option</b> <i>50 GB persistent storage, enough for the ~40 GB minimum.</i></td></tr>
+      <tr><td>Kaggle</td><td>Yes</td><td>P100 / T4×2</td><td class="cell-number">16 / 16 GB each</td><td class="cell-number">29 GB</td><td class="cell-number">Session storage</td><td>Yes</td><td>~30 GPU hours/week</td><td>Yes</td><td><b>Good for testing</b> <i>but quota/hardware availability limits.</i></td></tr>
+      <tr><td>Google Colab</td><td>Yes</td><td>GPU varies</td><td class="cell-number">Not guaranteed</td><td class="cell-number">Varies</td><td class="cell-number">Temporary/session storage</td><td>Yes</td><td>Variable; no guaranteed GPU quota</td><td>Potentially</td><td><b>Good for testing</b> <i>less predictable</i></td></tr>
+      <tr><td>Paperspace Gradient</td><td>Yes</td><td>M4000 free; P6000 paid</td><td class="cell-number">8 GB free; 24 GB paid</td><td class="cell-number">Varies</td><td class="cell-number">5–10 GB free tier</td><td>Yes</td><td>Free GPU instances available; required VRAM GPU is paid</td><td>No</td><td><b>Reject</b> <i>IDM-VTON requires paid GPU</i></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="tryon-notes">
+  <h2 id="tryon-notes-title">Notes</h2>
+  <ul id="tryon-notes-list">
+    <li>All specialized VTON models (#1–3, #10) dress one garment per pass — full outfit = sequential passes, so multiply their per-image price by slots dressed. The general image models (#7–9) can compose face + body + multiple garments in ONE pass — one price per full outfit, which shrinks their effective-price gap vs VTON models on multi-slot outfits.</li>
+    <li>The license problem (CC BY-NC-SA on IDM-VTON <b>and</b> CatVTON) is independent of hardware: before commercial ship — license it, or use a hosted row with a commercial license. The Grok decision at the top took the hosted path.</li>
+    <li>Architecture rule stands: clients never call AI directly — everything is called from <code>api/src/modules/ai/</code>.</li>
+  </ul>
+</section>
+
+<section id="tryon-sources">
+  <h2 id="tryon-sources-title">Price sources (checked 2026-09-01)</h2>
+  <ul id="tryon-sources-list">
+    <li>RunPod: <a href="https://www.runpod.io/pricing">runpod.io/pricing</a> — $1.10/h 4090 flex, $0.58/h 16 GB flex, $0.07/GB/mo network volume</li>
+    <li>FASHN: <a href="https://help.fashn.ai/plans-and-pricing/api-pricing">help.fashn.ai API pricing</a> — $0.075/credit on-demand, ~$0.049 Tier II, $7.50 min purchase</li>
+    <li>Kolors/Kling: <a href="https://fal.ai/models/fal-ai/kling/v1-5/kolors-virtual-try-on">fal.ai kolors-virtual-try-on</a> — $0.07/img</li>
+    <li>CatVTON measured latency/VRAM: <a href="https://arxiv.org/pdf/2511.18775">arXiv 2511.18775</a> — 1.3 s, 2.26 GB @ 512×384 FP16, H200</li>
+    <li>IDM-VTON on 16 GB cards: <a href="https://fashn.ai/blog/comparing-the-top-4-open-source-viton-models">FASHN VITON benchmark</a> — ~5 min/img, T4 fails</li>
+    <li>Nano Banana 2: <a href="https://openrouter.ai/google/gemini-3.1-flash-image">OpenRouter gemini-3.1-flash-image</a> — $0.045 @512px, $0.15 @4K</li>
+    <li>FLUX Kontext: <a href="https://blog.fal.ai/announcing-flux-1-kontext-dev-inference-training/">fal.ai flux kontext dev</a> — $0.025/MP dev; pro $0.04, max $0.08</li>
+    <li>GPT-Image-1: <a href="https://developers.openai.com/api/docs/models/gpt-image-1">OpenAI model page</a> — $0.011/$0.042/$0.167 low/med/high @1024², retires 2026-10-23</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>

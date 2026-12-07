@@ -11,6 +11,7 @@ import JobCard from "@/app/work-experience/job/[slug]/JobCard";
 import AchievementsCard from "@/app/work-experience/job/[slug]/AchievementsCard";
 import ResponsabilitiesCard from "@/app/work-experience/job/[slug]/ResponsabilitiesCard";
 import PhotoPreview from "@/app/work-experience/job/[slug]/PhotoPreview";
+import EmbedPreview from "@/app/work-experience/job/[slug]/EmbedPreview";
 
 /* Project page: one project from a job (JobItem.projects), on its own URL.
    The data lives in work_history.json; a project gets a page by setting its "page"
@@ -133,6 +134,7 @@ export default async function Project({
       <AchievementsCard job={view} achiCardLayout={layout.achiCardLayout} />
       <ResponsabilitiesCard job={view} respCardLayout={layout.respCardLayout} />
       <PhotoPreview assets={view.assets} slug={job.id} />
+      <EmbedPreview embeds={view.embeds} />
     </main>
   );
 }
