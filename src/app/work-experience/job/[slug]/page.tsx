@@ -83,7 +83,7 @@ export default async function Job({
       <JobCard job={view} JobCardLayout={layout.jobCardLayout} />
       <AchievementsCard job={view} achiCardLayout={layout.achiCardLayout} />
       <ResponsabilitiesCard job={view} respCardLayout={layout.respCardLayout} />
-      <PhotoPreview key={view.title} assets={view.assets} slug={slug} />
+      <PhotoPreview key={view.title} assets={view.assets} caption={view.title} />
     </main>
   );
 }

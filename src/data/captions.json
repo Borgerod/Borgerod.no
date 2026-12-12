@@ -1,0 +1,204 @@
+{
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_01.png": {
+    "title": "Zone profile with AI content tools",
+    "text": "I built the zone profile page: quota bars, editable registration text and logo. I also added two tools that fill a new zone with content: AI that writes treasures from a short prompt, and a one-click fetch of cultural heritage sites."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_02.png": {
+    "title": "Cultural heritage import",
+    "text": "I extended the import with my own scrapers next to Riksantikvaren's data, plus filters, sorting and AI text improvement. I made it faster by importing five records at once, with live progress for each step."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_03.png": {
+    "title": "Seasonal themes",
+    "text": "I led the theme overhaul. Themes like Halloween and Christmas now have their own walks, treasures and bonus points, so zones get fresh content to promote through the year."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_04.png": {
+    "title": "AI cost tracking",
+    "text": "I built AI usage logging and this dashboard. It shows cost in NOK and tokens per day, and per zone against its quota, so the team can see what the AI costs and who uses it."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_05.png": {
+    "title": "Cost per AI function",
+    "text": "The same dashboard split by AI function. It shows which AI costs the most, how often it fails and how slow it is, so we know where to optimise."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_06.png": {
+    "title": "Monthly AI quotas",
+    "text": "I added token quotas per zone. When a zone reaches its limit, its AI stops until next month, which keeps AI costs predictable."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_07.png": {
+    "title": "Overview dashboard",
+    "text": "Key numbers and user groups for a zone. A colleague built this dashboard; I brought it into the shared design I made for the whole admin portal."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_08.png": {
+    "title": "Zone map",
+    "text": "I extended the map with theme walks, theme treasures, suggestions and drafts as separate layers. Editors see all content in one place and can show or hide each type."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_09.png": {
+    "title": "Treasure list",
+    "text": "I gave theme treasures their theme's look and unified all badges across the portal. Editors can tell at a glance what is published, a draft or part of a theme."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_10.png": {
+    "title": "Suggestions inbox",
+    "text": "AI drafts wait here for approval. I added publish checks, so each draft lists exactly what is missing before it can go live."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_11.png": {
+    "title": "Treasure editor",
+    "text": "I added a publish checklist per field, AI picture search, a compare view of the source text versus the AI text, and a live phone preview of how it looks in the app."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_12.png": {
+    "title": "Theme page for a zone",
+    "text": "I built the theme page, where a zone manages its theme walks, theme treasures and an optional contest with its own leaderboard."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_13.png": {
+    "title": "Zones and quotas",
+    "text": "I added quota limits with warning colours, so system admins can see at once which municipality is close to or over its treasure and walk limit."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_14.png": {
+    "title": "Control panel: points",
+    "text": "I built the control panel and the points settings, including the theme multiplier and time-limited bonuses. Game rules can now change without a new app release."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_15.png": {
+    "title": "Control panel: theme look",
+    "text": "I made one shared style for all theme cards, with presets and a live preview of every place a theme appears. A new theme needs no design work."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_16.png": {
+    "title": "Control panel: integrations",
+    "text": "I mapped every third-party service the project depends on, across admin, Cloud Functions, ingest and the app. Each line points to the file that uses it."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_17.png": {
+    "title": "Control panel: AI model and limits",
+    "text": "I moved the AI model choice and its reading limits into the admin, so they can be tuned without touching code."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_18.png": {
+    "title": "AI reference table",
+    "text": "I gave every AI in the portal one name, a version and its rules, and listed where each is used. Developers, colleagues and AI agents now speak about the same thing."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_19.png": {
+    "title": "Theme walk",
+    "text": "I turned the page header into the theme banner and made the first stop the start of the walk, so a theme walk is clear at a glance."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_20.png": {
+    "title": "Walk page",
+    "text": "I built the shared app preview, so editors see the walk exactly as users will see it in the app."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_21.png": {
+    "title": "Walk stops",
+    "text": "I added the stop editor and a check that finds copied stops by their content, which stops the same place from being added twice."
+  },
+  "/assets/images/jobs/link-utvikling/kulturjakten/kulturjakten_22.png": {
+    "title": "Import treasures",
+    "text": "I added the licence legend for the link marks and made an import fail when the treasure already exists, which keeps duplicates out."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_01.png": {
+    "title": "Landing page",
+    "text": "I designed and built the marketing site. It walks a new visitor through the product in short sections, from closet to AI stylist to pricing."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_02.png": {
+    "title": "Home screen",
+    "text": "I built a home screen that starts from the weather. It pulls the forecast from MET Norway and suggests outfits from the user's own closet that fit the day."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_03.png": {
+    "title": "Digital closet",
+    "text": "Every garment the user owns in one place, with search, categories and favourites. I made garment photos fit a matte backdrop automatically, so the closet looks clean."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_04.png": {
+    "title": "AI stylist",
+    "text": "The user describes the occasion in plain words and gets complete outfits back. I also built closet gap detection, which finds the pieces a wardrobe keeps missing."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_05.png": {
+    "title": "Learning from skipped outfits",
+    "text": "When a user skips an outfit, they can say why in one tap. I made each reason a lesson the stylist carries into its next suggestions."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_06.png": {
+    "title": "Colour clash feedback",
+    "text": "The user marks which colours clash. The stylist then keeps those colours apart, so the same mistake is not repeated."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_07.png": {
+    "title": "AI personalisation with consent",
+    "text": "The user chooses what the AI may learn from: a Google activity import, a style survey and an inspiration board. I built the Google import as a one-time export, so Attaire keeps no ongoing access to the account."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_08.png": {
+    "title": "Release discipline",
+    "text": "Every commit carries a version and a clear message, and features land through pull requests with automated checks. One shared package keeps all apps in step."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_09.png": {
+    "title": "One product, separate repos",
+    "text": "I split Attaire into web, mobile, admin, API, AI and docs repos, all built on one shared package for types, rules and workflows."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_10.png": {
+    "title": "Inspiration board",
+    "text": "Users save photos of looks they like. The AI reads the style of each photo with a confidence score and uses it to shape its suggestions."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_11.png": {
+    "title": "Is the AI using all the data?",
+    "text": "I built a developer view that shows every data source, how much it has written and whether the outfit builder actually reads it. Gaps in personalisation show up at once."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_12.png": {
+    "title": "Persona profile",
+    "text": "All sources merged into one profile: style, occasions, price class, brand appetite and formality. Every reading comes with its confidence, so the AI knows how sure it can be."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_13.png": {
+    "title": "Personality from activity",
+    "text": "I embed each activity text with a language model and match it against a topic list. The result is Big Five personality traits as ranges, never as a single guess."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_14.png": {
+    "title": "Outfit builder",
+    "text": "I designed the builder around a figure with 23 slots, from head to feet. The user fills what they want, and the AI can suggest the rest."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_15.png": {
+    "title": "Layers per slot",
+    "text": "Each slot can hold layers, like a t-shirt under a shirt. The builder suggests the next layer that fits."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_16.png": {
+    "title": "Drag and drop from the closet",
+    "text": "The user drags pieces from their closet onto the figure. Detailed categories make the right piece quick to find."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_17.png": {
+    "title": "Adding garments with AI",
+    "text": "Only a photo is needed. I made the AI find every garment in the photo, give each its own card and fill in the details."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_18.png": {
+    "title": "Branching and versioning",
+    "text": "Feature branches, pull requests and a version on every commit. The full history stays readable and easy to roll back."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_19.png": {
+    "title": "Design: garment page",
+    "text": "My design for the garment page on web and mobile, made before I built it. Mobile gets a full-bleed photo and one-thumb actions."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/attaire_20.png": {
+    "title": "Garment page, built",
+    "text": "Wears, cost per wear, wear history, outfits it is in and what it pairs with. The AI reads its style, and a resale estimate from Tise shows what it is worth."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/map_admin.png": {
+    "live": "/assets/maps/attaire/admin.html",
+    "title": "Admin control panel plan",
+    "text": "I planned the staff panel as the highest-risk part of the product. It runs as a separate deployment with two-factor login, staff roles and an audit log of every change."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/map_architecture.png": {
+    "live": "/assets/maps/attaire/architecture/index.html",
+    "title": "System architecture",
+    "text": "My architecture for the whole platform: web, mobile, admin and marketing in front of one API that owns the database and every AI key. A separate Python service runs the models."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/map_erd.png": {
+    "live": "/assets/maps/attaire/erd.html",
+    "title": "Database design",
+    "text": "The 23 core tables I designed, grouped by identity, closet, outfits, AI and billing, and admin."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/map_trend_scraper.png": {
+    "live": "/assets/maps/attaire/trend_scraper.html",
+    "title": "Fashion trend pipeline",
+    "text": "I built a pipeline that scrapes fashion magazines and Pantone each season, tags the photos and captions with AI, and counts which trends are rising or falling."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/map_structure.png": {
+    "live": "/assets/maps/attaire/structure.html",
+    "title": "Codebase structure",
+    "text": "The folder layout I set up for every repo, with one clear place for each kind of code. New code has an obvious home."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/map_ai_panel.png": {
+    "live": "/assets/maps/attaire/ai_panel.html",
+    "title": "AI panel",
+    "text": "My full analysis view for one account: persona, every model weight and every rule behind the outfit builder. It makes the AI's choices explainable and tunable."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/map_data_pipeline.png": {
+    "title": "Persona data flow",
+    "text": "How I turn what the app knows into outfit choices: evidence, then who the user is, then what that means for clothes. Only two steps need a GPU; the rest is plain arithmetic."
+  }
+}

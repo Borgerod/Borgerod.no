@@ -1,0 +1,5 @@
+/* page tabs shared by index.html and v2.html */
+#page-tabs { display: flex; gap: 6px; margin: 0 auto 14px; font: 600 13px/1 Inter, "Segoe UI", Helvetica, Arial, sans-serif; }
+#page-tabs a { padding: 8px 14px; border-radius: 999px; border: 1px solid #2e3139; color: #c3cad6; text-decoration: none; background: #17181c; }
+#page-tabs a:hover { border-color: #5c6370; color: #f2f2f2; }
+#page-tabs a[aria-current="page"] { background: #2d2338; border-color: #9673a6; color: #f2f2f2; }
