@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attaire - [maps] Architecture diagram</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="nav.css">
+<style>
+  /* layout: dark only, the diagram alone, scaled to the page width */
+  :root {
+    color-scheme: dark;
+    --page: #15161a; --panel: #1b1c20; --ink: #e6e6ea; --line: #34363d;
+    --font-diagram: Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); }
+  #architecture-page { padding: 16px; }
+  #diagram-sizer { position: relative; overflow: hidden; margin: 0 auto; }
+  #diagram-canvas { position: absolute; left: 0; top: 0; width: 1971px; height: 2160px; transform-origin: 0 0; font: 12px/1.2 var(--font-diagram); color: var(--ink); }
+  #diagram-shapes { position: absolute; left: 0; top: 0; }
+  #diagram-labels { position: absolute; left: 520px; top: 40px; }
+  .cell-label { position: absolute; display: flex; flex-direction: column; overflow: visible; }
+  .cell-label > div { min-width: 0; overflow-wrap: break-word; }
+  .cell-label ul { margin: 12px 0; padding-left: 40px; }
+  .edge-label { position: absolute; transform: translate(-50%, -50%); background: var(--page); font-size: 11px; text-align: center; white-space: nowrap; padding: 0 2px; }
+</style>
+</head>
+<body>
+<main id="architecture-page">
+  <nav id="page-tabs" aria-label="Diagram versions"><a id="page-tab-original" href="index.html" aria-current="page">Original</a><a id="page-tab-v2" href="v2.html">v2</a></nav>
+  <div id="diagram-sizer">
+    <div id="diagram-canvas">
+      <svg id="diagram-shapes" width="1971" height="2160" viewBox="-520 -40 1971 2160" role="img" aria-label="Attaire system architecture: admin, marketing, mobile and web surfaces call the Hono API, which owns the outfit engine, the database, storage, AI vendors and the Python AI service.">
+<rect x="-100" y="1220" width="690" height="260" rx="39" fill="#2b2d33" stroke="#e6e6ea" fill-opacity="0.7" stroke-opacity="0.7"/>
+<rect x="-490" y="-10" width="430" height="350" rx="52.5" fill="#2b2d33" stroke="#e6e6ea" fill-opacity="0.7" stroke-opacity="0.7"/>
+<rect x="0" y="-10" width="1340" height="350" rx="52.5" fill="#2b2d33" stroke="#e6e6ea" fill-opacity="0.7" stroke-opacity="0.7"/>
+<path d="M820 242.5 L860.03 242.5 L860.03 1357.52 L554 1357.52" fill="none" stroke="#D79B00" stroke-width="9" stroke-dasharray="27 27"/>
+<polygon points="530,1357.52 555,1345.52 555,1369.52" fill="#D79B00"/>
+<path d="M955 242.5 L910.1 242.5 L910.1 1402.48 L554 1402.48" fill="none" stroke="#D79B00" stroke-width="9" stroke-dasharray="27 27"/>
+<polygon points="530,1402.48 555,1390.48 555,1414.48" fill="#D79B00"/>
+<rect x="780" y="440" width="210" height="700" rx="31.5" fill="#2b2d33" stroke="#e6e6ea" fill-opacity="0.7" stroke-opacity="0.7"/>
+<rect x="-490" y="1590" width="920" height="500" rx="75" fill="#2b2d33" stroke="#e6e6ea" fill-opacity="0.7" stroke-opacity="0.7"/>
+<rect x="185" y="520" width="440" height="630" rx="66" fill="#3b2f47" stroke="#9673a6" fill-opacity="0.5" stroke-opacity="0.5"/>
+<path d="M-280 290 L-280 500 L640 500 L640 725 L548 725" fill="none" stroke="#e6e6ea" stroke-width="1"/>
+<polygon points="540,725 549,721 549,729" fill="#e6e6ea"/>
+<rect x="-450" y="100" width="340" height="190" rx="28.5" fill="#3b2f47" stroke="#9673a6" fill-opacity="0.5" stroke-opacity="0.5"/>
+<path d="M820 147.5 L920.09 147.5 L920.09 60 L1420.09 60 L1420.09 967.45 L548 967.45" fill="none" stroke="#e6e6ea" stroke-width="1"/>
+<polygon points="540,967.45 549,963.45 549,971.45" fill="#e6e6ea"/>
+<rect x="500" y="100" width="320" height="190" rx="28.5" fill="#3b2f47" stroke="#9673a6" fill-opacity="0.5" stroke-opacity="0.5"/>
+<path d="M1035 290 L1035 680 L955 680" fill="none" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="6 6"/>
+<polygon points="945,680 956,675 956,685" fill="#9aa0a8"/>
+<path d="M1275 147.5 L1370.08 147.5 L1370.08 922.51 L548 922.51" fill="none" stroke="#e6e6ea" stroke-width="1"/>
+<polygon points="540,922.51 549,918.51 549,926.51" fill="#e6e6ea"/>
+<path d="M1120.05 290 L1120.05 760 L955 760" fill="none" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="6 6"/>
+<polygon points="945,760 956,755 956,765" fill="#9aa0a8"/>
+<rect x="955" y="100" width="320" height="190" rx="28.5" fill="#3b2f47" stroke="#9673a6" fill-opacity="0.5" stroke-opacity="0.5"/>
+<polygon points="747.5,115 749.26,120.07 754.63,120.18 750.35,123.43 751.91,128.57 747.5,125.5 743.09,128.57 744.65,123.43 740.37,120.18 745.74,120.07" fill="#046300" stroke="#3A5431" fill-opacity="1" stroke-opacity="1"/>
+<path d="M-82.5 1755 L-10.5 1755" fill="none" stroke="#e6e6ea" stroke-width="1"/>
+<polygon points="-2.5,1755 -11.5,1759 -11.5,1751" fill="#e6e6ea"/>
+<rect x="-437.5" y="1700" width="355" height="110" rx="16.5" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<path d="M-82.5 1990 L-10.5 1990" fill="none" stroke="#e6e6ea" stroke-width="1"/>
+<polygon points="-2.5,1990 -11.5,1994 -11.5,1986" fill="#e6e6ea"/>
+<rect x="-437.5" y="1940" width="355" height="100" rx="15" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<path d="M-82.5 1877.5 L-10.5 1877.5" fill="none" stroke="#e6e6ea" stroke-width="1"/>
+<polygon points="-2.5,1877.5 -11.5,1881.5 -11.5,1873.5" fill="#e6e6ea"/>
+<rect x="-437.5" y="1825" width="355" height="105" rx="15.75" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<rect x="-2.5" y="1960" width="400" height="60" rx="9" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<rect x="-2.5" y="1847.5" width="400" height="60" rx="9" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<rect x="-2.5" y="1725" width="400" height="60" rx="9" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<path d="M885 790 L885 830 L557 830" fill="none" stroke="#b85450" stroke-width="12" stroke-linejoin="miter"/>
+<polygon points="540,830 558,817 558,843" fill="#5c2b29" stroke="#b85450" stroke-width="1"/>
+<path d="M885 790 L885 830 L557 830" fill="none" stroke="#5c2b29" stroke-width="10" stroke-linejoin="miter"/>
+<rect x="825" y="730" width="120" height="60" rx="9" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<rect x="825" y="1035" width="120" height="60" rx="9" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<rect x="825" y="570" width="120" height="60" rx="9" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<rect x="825" y="650" width="120" height="60" rx="9" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<rect x="50" y="100" width="320" height="190" rx="28.5" fill="#3b2f47" stroke="#9673a6" fill-opacity="0.5" stroke-opacity="0.5"/>
+<path d="M740 290 L740 600.04 L815 600.04" fill="none" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="6 6"/>
+<polygon points="825,600.04 814,605.04 814,595.04" fill="#9aa0a8"/>
+<rect x="270" y="790" width="270" height="90" rx="13.5" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<rect x="270" y="680" width="270" height="90" rx="13.5" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<rect x="270" y="900" width="270" height="90" rx="13.5" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<path d="M540 1070 L730 1070 L817 1070" fill="none" stroke="#e6e6ea" stroke-width="1"/>
+<polygon points="825,1070 816,1074 816,1066" fill="#e6e6ea"/>
+<rect x="270" y="1020" width="270" height="90" rx="13.5" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<rect x="270" y="590" width="270" height="80" rx="12" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<rect x="610" y="1170" width="240" height="170" rx="25.5" fill="#3b2f47" stroke="#9673a6" fill-opacity="0.5" stroke-opacity="0.5"/>
+<path d="M540 1096.5 L730 1096.5 L730 1162" fill="none" stroke="#e6e6ea" stroke-width="1"/>
+<polygon points="730,1170 726,1161 734,1161" fill="#e6e6ea"/>
+<path d="M340 1335 A95 15 0 0 1 530 1335 L530 1425 A95 15 0 0 1 340 1425 Z" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<path d="M340 1335 A95 15 0 0 0 530 1335" fill="none" stroke="#8b909a" stroke-opacity="0.8"/>
+<path d="M-50 1335 A95 15 0 0 1 140 1335 L140 1425 A95 15 0 0 1 -50 1425 Z" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+<path d="M-50 1335 A95 15 0 0 0 140 1335" fill="none" stroke="#8b909a" stroke-opacity="0.8"/>
+<path d="M270 835 L-150 835 L-150 1380 L-67 1380" fill="none" stroke="#b85450" stroke-width="12" stroke-linejoin="miter"/>
+<polygon points="-50,1380 -68,1393 -68,1367" fill="#5c2b29" stroke="#b85450" stroke-width="1"/>
+<path d="M270 835 L-150 835 L-150 1380 L-67 1380" fill="none" stroke="#5c2b29" stroke-width="10" stroke-linejoin="miter"/>
+<path d="M270 725 L-190 725 L-190 1425 L-67 1425" fill="none" stroke="#d79b00" stroke-width="12" stroke-linejoin="miter"/>
+<polygon points="-50,1425 -68,1438 -68,1412" fill="#5a4320" stroke="#d79b00" stroke-width="1"/>
+<path d="M270 725 L-190 725 L-190 1425 L-67 1425" fill="none" stroke="#5a4320" stroke-width="10" stroke-linejoin="miter"/>
+<path d="M270 922.5 L-109.97 922.5 L-109.97 1334.97 L-67 1334.97" fill="none" stroke="#d79b00" stroke-width="12" stroke-linejoin="miter"/>
+<polygon points="-50,1334.97 -68,1347.97 -68,1321.97" fill="#5a4320" stroke="#d79b00" stroke-width="1"/>
+<path d="M270 922.5 L-109.97 922.5 L-109.97 1334.97 L-67 1334.97" fill="none" stroke="#5a4320" stroke-width="10" stroke-linejoin="miter"/>
+<path d="M270 967.5 L230.03 967.5 L230.03 1357.52 L323 1357.52" fill="none" stroke="#d79b00" stroke-width="12" stroke-linejoin="miter"/>
+<polygon points="340,1357.52 322,1370.52 322,1344.52" fill="#5a4320" stroke="#d79b00" stroke-width="1"/>
+<path d="M270 967.5 L230.03 967.5 L230.03 1357.52 L323 1357.52" fill="none" stroke="#5a4320" stroke-width="10" stroke-linejoin="miter"/>
+<path d="M660 290 L660 760 L815 760" fill="none" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="6 6"/>
+<polygon points="825,760 814,765 814,755" fill="#9aa0a8"/>
+<rect x="480" y="1600" width="390" height="210" fill="#1b1c20" stroke="#e6e6ea"/>
+<line x1="480" y1="1630" x2="870" y2="1630" stroke="#e6e6ea"/>
+<path d="M500 1644.67 L547 1644.67" fill="none" stroke="#e6e6ea" stroke-width="1"/>
+<polygon points="555,1644.67 546,1648.67 546,1640.67" fill="#e6e6ea"/>
+<path d="M500 1704.67 L546 1704.67" fill="none" stroke="#8b909a" stroke-width="8" stroke-linejoin="miter"/>
+<polygon points="555,1704.67 545,1712.67 545,1696.67" fill="#2b2d33" stroke="#8b909a" stroke-width="1"/>
+<path d="M500 1704.67 L546 1704.67" fill="none" stroke="#2b2d33" stroke-width="6" stroke-linejoin="miter"/>
+<path d="M500 1674.67 L545 1674.67" fill="none" stroke="#e6e6ea" stroke-width="2" stroke-dasharray="6 6"/>
+<polygon points="555,1674.67 544,1679.67 544,1669.67" fill="#e6e6ea"/>
+<path d="M500 1740 L541 1740" fill="none" stroke="#D79B00" stroke-width="4" stroke-dasharray="12 12"/>
+<polygon points="555,1740 540,1747 540,1733" fill="#D79B00"/>
+<path d="M500 1764.67 L546 1764.67" fill="none" stroke="#b85450" stroke-width="8" stroke-linejoin="miter"/>
+<polygon points="555,1764.67 545,1772.67 545,1756.67" fill="#5c2b29" stroke="#b85450" stroke-width="1"/>
+<path d="M500 1764.67 L546 1764.67" fill="none" stroke="#5c2b29" stroke-width="6" stroke-linejoin="miter"/>
+<path d="M500 1794.67 L546 1794.67" fill="none" stroke="#d79b00" stroke-width="8" stroke-linejoin="miter"/>
+<polygon points="555,1794.67 545,1802.67 545,1786.67" fill="#5a4320" stroke="#d79b00" stroke-width="1"/>
+<path d="M500 1794.67 L546 1794.67" fill="none" stroke="#5a4320" stroke-width="6" stroke-linejoin="miter"/>
+<rect x="480" y="1860" width="390" height="120" fill="#1b1c20" stroke="#e6e6ea"/>
+<line x1="480" y1="1890" x2="870" y2="1890" stroke="#e6e6ea"/>
+<rect x="490" y="1930" width="60" height="10" rx="1.5" fill="#2b2d33" stroke="#e6e6ea" fill-opacity="0.7" stroke-opacity="0.7"/>
+<rect x="490" y="1900" width="60" height="10" rx="1.5" fill="#3b2f47" stroke="#9673a6" fill-opacity="0.7" stroke-opacity="0.7"/>
+<rect x="490" y="1960" width="60" height="10" rx="1.5" fill="#2b2d33" stroke="#8b909a" fill-opacity="0.8" stroke-opacity="0.8"/>
+      </svg>
+      <div id="diagram-labels">
+<div class="edge-label" style="left:911.1px;top:349.61px">Signed<div>URL</div></div>
+<div class="cell-label" style="left:-450px;top:100px;width:340px;height:190px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div>Admin Panel (NEXTjs):<div style=""><ul><li style="text-align: left;">Admin Panel (NEXTjs):</li><li style="text-align: left;">Route group: none</li><li style="text-align: left;"><span style="background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">Auth: session (staff) + 2FA</span></li><li style="text-align: left;">Rendering: dynamic, noindex</li><li style="text-align: left;">Deployment: admin.domain</li><li style="text-align: left;">Handles: [billing, support, customers, feature flags]</li></ul></div></div></div>
+<div class="cell-label" style="left:-440px;top:50px;width:225px;height:30px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div><font style="font-size: 16px;">Staff Surface - seperate d<span style="background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">eploy</span></font></div></div>
+<div class="cell-label" style="left:500px;top:100px;width:320px;height:190px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div><div><span style="background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"><br></span></div><div><span style="background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));"><br></span></div><div><span style="background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">Mobile app (Expo - React Native):</span></div><div><ul><li style="text-align: left;"><span style="background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">Route group: none</span></li><li style="text-align: left;"><span style="background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">Auth: </span>session (user) +- 2FA</li><li style="text-align: left;">Rendering: native (iOS + Android)</li><li style="text-align: left;">Deployment: App Store + Google Play</li><li style="text-align: left;">Handles: [home, outfit planner, closet, calendar, profile, add-item, AI stylist (premium), background removal (pro), ads (free tier)]</li></ul></div></div></div>
+<div class="edge-label" style="left:1032.6px;top:760px">Web Billing</div>
+<div class="cell-label" style="left:955px;top:100px;width:320px;height:190px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div><div><br></div><div><br></div>Web App (NEXTjs):<div><ul><li style="text-align: left;">Route group: /(app)</li><li style="text-align: left;"><span style="background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">Auth: session (user) </span>+- 2FA</li><li style="text-align: left;">Rendering: dynamic, noindex</li><li style="text-align: left;">Deployment: main.domain</li><li style="text-align: left;">Handles: [home, outfit planner, closet, calendar, profile, add-item, AI stylist (premium), background removal (pro), ads (free tier)]]</li></ul></div></div></div>
+<div class="cell-label" style="left:755px;top:110px;width:60px;height:25px;justify-content:flex-start;text-align:center;padding:0 3px 0 3px;color:#00FF00;"><div>Primary</div></div>
+<div class="cell-label" style="left:-432.5px;top:1640px;width:225px;height:30px;justify-content:center;text-align:left;padding:0 3px 0 3px;"><div><span style="font-size: 16px;">Shared Packages</span></div></div>
+<div class="cell-label" style="left:-437.5px;top:1700px;width:355px;height:110px;justify-content:center;text-align:left;padding:0 3px 0 13px;"><div><div><font style="font-size: 14px;"><b>Schema (Zod):</b></font></div><div>Role: contracts</div><div>Contains: data shape definitions (garment, outfit, user...)</div><div>Used by: API, mobile, web, admin</div><div>Handles: [validation, TypeScript types]</div></div></div>
+<div class="cell-label" style="left:-437.5px;top:1940px;width:355px;height:100px;justify-content:center;text-align:left;padding:0 3px 0 13px;"><div><div><font style="font-size: 14px;"><b>client (typed fetch):</b></font></div><div>Role: contracts</div><div>Contains: typed fetch wrapper + routes.ts (the one URL list)</div><div>Used by: mobile, web, admin</div><div>Handles: [all API calls from frontends]</div></div></div>
+<div class="cell-label" style="left:-437.5px;top:1825px;width:355px;height:105px;justify-content:center;text-align:left;padding:0 3px 0 13px;"><div><div><font style="font-size: 14px;"><b>i18n (JSON locales):</b></font></div><div>Role: content</div><div>Contains: translations (nb, en)</div><div>Used by: mobile, web, marketing, admin</div><div>Handles: [all user-facing text]</div></div></div>
+<div class="cell-label" style="left:-2.5px;top:1960px;width:400px;height:60px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div><font style="font-size: 10px;"><i>Typed fetch wrapper for calling the API.&nbsp;</i></font><div><font style="font-size: 10px;"><i>routes.ts = the single URL list every client compiles against.&nbsp;</i></font><div><font style="font-size: 10px;"><i>Depends on Zod only, no Hono import. Frontends never hand-write fetch.</i></font></div></div></div></div>
+<div class="cell-label" style="left:-2.5px;top:1847.5px;width:400px;height:60px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div><span style="font-size: 10px;"><i>Translations. Norsk bokmål + English.&nbsp;</i></span><div><span style="font-size: 10px;"><i>All surfaces pull strings from here — no hardcoded text.</i></span></div></div></div>
+<div class="cell-label" style="left:-2.5px;top:1725px;width:400px;height:60px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div><span style="font-size: 10px;"><i>Data shape definitions (garment, outfit, user...) as Zod schemas.&nbsp;</i></span><div><span style="font-size: 10px;"><i>One definition → API validates with it, clients get TypeScript types from it.&nbsp;</i></span></div><div><span style="font-size: 10px;"><i>Change shape in one place, every surface updates.</i></span></div></div></div>
+<div class="cell-label" style="left:795px;top:470px;width:225px;height:30px;justify-content:center;text-align:left;padding:0 3px 0 3px;"><div><span style="font-size: 16px;">Third Party Providers</span></div></div>
+<div class="cell-label" style="left:825px;top:730px;width:120px;height:60px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div>RevenueCat</div></div>
+<div class="cell-label" style="left:825px;top:1035px;width:120px;height:60px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div>AI Vendors</div></div>
+<div class="cell-label" style="left:825px;top:570px;width:120px;height:60px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div>AdMob</div></div>
+<div class="cell-label" style="left:825px;top:650px;width:120px;height:60px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div>AdSense</div></div>
+<div class="cell-label" style="left:50px;top:100px;width:320px;height:190px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div><div><br></div><div><br></div>Marketing Site (NEXTjs):<div><ul><li style="text-align: left;">Route group: /(marketing)</li><li style="text-align: left;"><span style="background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">Auth: none</span></li><li style="text-align: left;">Rendering: Static, prerendered</li><li style="text-align: left;">Deployment: main.domain</li><li style="text-align: left;">Handles: [landing, blog, SEO, AEO]</li></ul><div style="text-align: left;"><br></div></div><div style="text-align: left;"><br></div></div></div>
+<div class="cell-label" style="left:225px;top:550px;width:360px;height:30px;justify-content:flex-start;text-align:center;padding:0 3px 0 3px;font-size:16px;"><div><span>API (Hono)&nbsp;</span><span style="background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">&nbsp;&nbsp;</span></div></div>
+<div class="cell-label" style="left:270px;top:790px;width:270px;height:90px;justify-content:center;text-align:left;padding:0 3px 0 13px;"><div><div style="text-align: center;"><span style="font-size: 14px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">/webhooks/</span></div><div><br></div><div><div><span style="font-size: 11px;"><i>Serves: RevenueCat</i></span></div><div><span style="font-size: 11px;"><i>Auth: webhook signature</i></span></div><div><span style="font-size: 11px;"><i>Handles: [subscription events — source of truth]</i></span></div></div></div></div>
+<div class="cell-label" style="left:270px;top:680px;width:270px;height:90px;justify-content:center;text-align:left;padding:0 3px 0 13px;"><div><div style="text-align: center;"><span style="font-size: 14px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">/admin/</span></div><div><span style="font-size: 14px;"><br></span><div><div><span style="font-size: 11px;"><i>Serves: admin panel</i></span></div><div><span style="font-size: 11px;"><i>Auth: staff session + 2FA</i></span></div><div><span style="font-size: 11px;"><i>Handles: [billing, support, customers, feat. flags]</i></span></div></div></div></div></div>
+<div class="cell-label" style="left:270px;top:900px;width:270px;height:90px;justify-content:center;text-align:left;padding:0 3px 0 13px;"><div><div style="text-align: center;"><span style="background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 14px;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; /v1/</span></div><div><span style="font-size: 14px;"><br></span><div><div><span style="font-size: 11px;"><i>Serves: mobile, web</i></span></div><div><span style="font-size: 11px;"><i>Auth: customer session</i></span></div><div><span style="font-size: 11px;"><i>Handles: [all customer features]</i></span></div></div></div></div></div>
+<div class="cell-label" style="left:270px;top:1020px;width:270px;height:90px;justify-content:center;text-align:left;padding:0 3px 0 13px;"><div><div style="text-align: center;"><span style="font-size: 14px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; /v1/ai/</span></div><div><span style="font-size: 14px;"><br></span><div><div><span style="font-size: 11px;"><i>Serves: mobile, web</i></span></div><div><span style="font-size: 11px;"><i>Auth: customer session</i></span></div><div><span style="font-size: 11px;"><i>Handles: [AI requests via provider adapter]</i></span></div></div></div></div></div>
+<div class="cell-label" style="left:270px;top:590px;width:270px;height:80px;justify-content:center;text-align:left;padding:0 3px 0 13px;"><div><div style="text-align: center;"><span style="font-size: 14px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">outfit engine (TypeScript)</span></div><div><span style="font-size: 11px;"><i>Role: domain logic, API only</i></span></div><div><span style="font-size: 11px;"><i>Lives in: api/src/modules/outfits/engine</i></span></div><div><span style="font-size: 11px;"><i>Handles: [generate, rules, score, thermal, rain]</i></span></div></div></div>
+<div class="cell-label" style="left:610px;top:1170px;width:240px;height:170px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div>AI service (Python):<div><ul><li style="text-align: left;">Repo: ai</li><li style="text-align: left;">Access: API only, over HTTP</li><li style="text-align: left;">Deployment: Docker, RunPod</li><li style="text-align: left;">Handles: [embeddings, outfit score, try-on worker]</li></ul></div></div></div>
+<div class="edge-label" style="left:645.4px;top:1096.5px">HTTP</div>
+<div class="cell-label" style="left:340px;top:1350px;width:190px;height:90px;justify-content:center;text-align:center;padding:0 3px 0 3px;"><div><div style="text-align: left;"><span style="font-size: 14px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">Cloudflare R2</span></div><div style="text-align: left;"><span style="font-style: italic; font-size: 10px; background-color: transparent;">Region: EU</span></div><div style="text-align: left;"><span style="font-size: 10px;"><i><div>Access: API + clients via signed URL</div><div>Handles: [images, variants]</div></i></span></div></div></div>
+<div class="cell-label" style="left:-50px;top:1350px;width:190px;height:90px;justify-content:center;text-align:left;padding:0 3px 0 13px;"><div><div style=""><span style="font-size: 14px; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));">Neon PostgreSQL</span></div><div style=""><span style="background-color: transparent; font-size: 10px; font-style: italic; color: light-dark(rgb(109, 135, 100), rgb(179, 179, 179));">Region: EU</span></div><div style=""><span style="font-size: 10px;"><i><div>Access: API only</div><div>Handles: [all app data]</div></i></span></div></div></div>
+<div class="cell-label" style="left:-60px;top:1250px;width:330px;height:30px;justify-content:center;text-align:left;padding:0 3px 0 3px;"><div><span style="font-size: 16px;">DB / Sate</span></div></div>
+<div class="edge-label" style="left:740.1px;top:760px">SDK</div>
+<div class="edge-label" style="left:660px;top:344.9px">Text</div>
+<div class="cell-label" style="left:50px;top:50px;width:225px;height:30px;justify-content:center;text-align:left;padding:0 3px 0 3px;"><div><font style="font-size: 16px;">Customer Surface</font></div></div>
+<div class="edge-label" style="left:860px;top:350px">Signed<div>URL</div></div>
+<div class="cell-label" style="left:480px;top:1600px;width:390px;height:30px;justify-content:center;text-align:center"><div>Arrows</div></div>
+<div class="cell-label" style="left:480px;top:1630px;width:390px;height:30px;justify-content:center;text-align:left;padding:0 7px 0 103px;"><div>Solid = Request</div></div>
+<div class="cell-label" style="left:480px;top:1660px;width:390px;height:30px;justify-content:center;text-align:left;padding:0 7px 0 103px;"><div>Dashed = Direct client access (bypasses API)</div></div>
+<div class="cell-label" style="left:480px;top:1690px;width:390px;height:30px;justify-content:center;text-align:left;padding:0 7px 0 103px;"><div>Thick = DB connection</div></div>
+<div class="cell-label" style="left:480px;top:1720px;width:390px;height:30px;justify-content:center;text-align:left;padding:0 7px 0 103px;"><div>Dashed+thick = Direct API access</div></div>
+<div class="cell-label" style="left:480px;top:1750px;width:390px;height:30px;justify-content:center;text-align:left;padding:0 7px 0 103px;"><div>Red = Privileged / Authoritative path</div></div>
+<div class="cell-label" style="left:480px;top:1780px;width:390px;height:30px;justify-content:center;text-align:left;padding:0 7px 0 103px;"><div>Yellow = Normal DB Access</div></div>
+<div class="cell-label" style="left:480px;top:1860px;width:390px;height:30px;justify-content:center;text-align:center"><div>Containers</div></div>
+<div class="cell-label" style="left:480px;top:1890px;width:390px;height:30px;justify-content:center;text-align:left;padding:0 7px 0 103px;"><div>Purple box = repositories</div></div>
+<div class="cell-label" style="left:480px;top:1920px;width:390px;height:30px;justify-content:center;text-align:left;padding:0 7px 0 103px;"><div>Outer black box = sections</div></div>
+<div class="cell-label" style="left:480px;top:1950px;width:390px;height:30px;justify-content:center;text-align:left;padding:0 7px 0 103px;"><div>Inner gray box = items</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  var W = 1971, H = 2160;
+  var page = document.getElementById('architecture-page');
+  var sizer = document.getElementById('diagram-sizer');
+  var canvas = document.getElementById('diagram-canvas');
+  function fit() {
+    var scale = Math.min(1, (page.clientWidth - 32) / W);
+    canvas.style.transform = 'scale(' + scale + ')';
+    sizer.style.width = Math.floor(W * scale) + 'px';
+    sizer.style.height = Math.ceil(H * scale) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+})();
+</script>
+</body>
+</html>

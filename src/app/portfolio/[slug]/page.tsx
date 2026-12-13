@@ -133,7 +133,7 @@ export default async function Project({
       <JobCard job={view} JobCardLayout={layout.jobCardLayout} />
       <AchievementsCard job={view} achiCardLayout={layout.achiCardLayout} />
       <ResponsabilitiesCard job={view} respCardLayout={layout.respCardLayout} />
-      <PhotoPreview assets={view.assets} slug={job.id} />
+      <PhotoPreview assets={view.assets} caption={view.title} />
       <EmbedPreview embeds={view.embeds} />
     </main>
   );

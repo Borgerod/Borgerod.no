@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attaire - [maps] Architecture diagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="nav.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical map for the team
+   IDEA same look as the ERD and trend scraper maps
+   PICTURE the original layout, boxes restyled, arrows straight with sharp corners
+   COLOUR #121212 ground, black sections, purple repos, gray items, arrow colours kept
+   TYPE Inter, bold titles, muted keys
+   LAYOUT unchanged box positions, scaled to the page width */
+:root { color-scheme: dark; --page: #121212; --ink: #f2f2f2; --sub: #c3cad6; --key: #8f98a6; --band: #8ab4f8; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; background: var(--page); color: var(--ink); }
+#architecture-page { padding: 16px; }
+#diagram-sizer { position: relative; overflow: hidden; margin: 0 auto; }
+#diagram-canvas { position: absolute; left: 0; top: 0; width: 2000px; height: 2160px; transform-origin: 0 0; font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif; }
+#diagram-shapes { position: absolute; left: 0; top: 0; }
+#diagram-shapes path, #diagram-shapes line { fill: none; stroke-linejoin: miter; stroke-linecap: butt; }
+.box-section { fill: #17181c; stroke: #2e3139; stroke-width: 1.5; }
+.box-repo { fill: #2d2338; stroke: #9673a6; stroke-width: 1.6; }
+.box-item { fill: #23262c; stroke: #5c6370; stroke-width: 1.4; }
+#diagram-shapes path.box-item { fill: #23262c; }
+#diagram-shapes path.box-rim { stroke: #5c6370; stroke-width: 1.4; }
+.box-legend { fill: #17181c; stroke: #3a3e47; stroke-width: 1.2; }
+.legend-divider { stroke: #2e3139; stroke-width: 1; }
+.edge-label { font-size: 12.5px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--page); stroke-width: 7px; stroke-linejoin: round; }
+#diagram-labels { position: absolute; left: 0; top: 0; width: 2000px; height: 2160px; }
+#diagram-labels > div { position: absolute; }
+.section-label { font-size: 14px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--band); line-height: 1.25; }
+.card { display: flex; flex-direction: column; overflow: hidden; }
+.card p { margin: 0; }
+.card-repo { padding: 16px 18px; gap: 8px; }
+.card-repo .card-title { font-size: 16px; font-weight: 700; line-height: 1.2; }
+.card-repo .fact { font-size: 12.5px; line-height: 1.38; }
+.card-container { padding: 22px 26px; }
+.card-container .card-title { font-size: 18px; font-weight: 800; }
+.card-item { justify-content: center; padding: 6px 12px; gap: 3px; }
+.card-item .card-title { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
+.card-item .fact { font-size: 10.8px; line-height: 1.26; }
+.card-cylinder { padding: 8px 12px 6px; gap: 3px; }
+.card-cylinder .fact { font-size: 11px; line-height: 1.28; }
+.card-provider { align-items: center; justify-content: center; }
+.card-provider .card-title { font-size: 14px; font-weight: 600; }
+.card-note { justify-content: center; padding: 4px 12px; font-size: 10.5px; line-height: 1.24; color: var(--sub); }
+.fact .k { color: var(--key); font-weight: 500; }
+.fact .k::after { content: ":"; }
+.fact .v { color: var(--sub); }
+.legend-title { font-size: 15px; font-weight: 700; line-height: 20px; }
+.legend-text { font-size: 12.5px; line-height: 18px; color: var(--sub); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main id="architecture-page">
+  <nav id="page-tabs" aria-label="Diagram versions"><a id="page-tab-original" href="index.html">Original</a><a id="page-tab-v2" href="v2.html" aria-current="page">v2</a></nav>
+  <div id="diagram-sizer">
+    <div id="diagram-canvas">
+<svg id="diagram-shapes" width="2000" height="2160" viewBox="-520 -40 2000 2160" role="img" aria-label="Attaire system architecture: admin, marketing, mobile and web surfaces call the Hono API, which owns the outfit engine, the database, storage, AI vendors and the Python AI service.">
+<g id="section-shapes">
+<rect id="staff-surface-section-box" class="box-section" x="-490" y="-10" width="430" height="350" rx="22"/>
+<rect id="customer-surface-section-box" class="box-section" x="0" y="-10" width="1340" height="350" rx="22"/>
+<rect id="third-party-providers-section-box" class="box-section" x="780" y="440" width="210" height="700" rx="22"/>
+<rect id="db-state-section-box" class="box-section" x="-100" y="1220" width="690" height="260" rx="22"/>
+<rect id="shared-packages-section-box" class="box-section" x="-490" y="1590" width="920" height="500" rx="22"/>
+</g><g id="repository-shapes">
+<rect id="admin-panel-repo-box" class="box-repo" x="-450" y="100" width="340" height="190" rx="14"/>
+<rect id="marketing-site-repo-box" class="box-repo" x="50" y="100" width="320" height="190" rx="14"/>
+<rect id="mobile-app-repo-box" class="box-repo" x="500" y="100" width="320" height="190" rx="14"/>
+<rect id="web-app-repo-box" class="box-repo" x="955" y="100" width="320" height="190" rx="14"/>
+<rect id="api-hono-repo-box" class="box-repo" x="185" y="520" width="440" height="630" rx="22"/>
+<rect id="ai-service-repo-box" class="box-repo" x="610" y="1170" width="240" height="170" rx="14"/>
+</g><g id="item-shapes">
+<rect id="outfit-engine-item-box" class="box-item" x="270" y="590" width="270" height="80" rx="10"/>
+<rect id="admin-route-item-box" class="box-item" x="270" y="680" width="270" height="90" rx="10"/>
+<rect id="webhooks-route-item-box" class="box-item" x="270" y="790" width="270" height="90" rx="10"/>
+<rect id="v1-route-item-box" class="box-item" x="270" y="900" width="270" height="90" rx="10"/>
+<rect id="v1-ai-route-item-box" class="box-item" x="270" y="1020" width="270" height="90" rx="10"/>
+<rect id="admob-provider-item-box" class="box-item" x="825" y="570" width="120" height="60" rx="10"/>
+<rect id="adsense-provider-item-box" class="box-item" x="825" y="650" width="120" height="60" rx="10"/>
+<rect id="revenuecat-provider-item-box" class="box-item" x="825" y="730" width="120" height="60" rx="10"/>
+<rect id="ai-vendors-provider-item-box" class="box-item" x="825" y="1035" width="120" height="60" rx="10"/>
+<rect id="schema-package-item-box" class="box-item" x="-437.5" y="1700" width="355" height="110" rx="10"/>
+<rect id="i18n-package-item-box" class="box-item" x="-437.5" y="1825" width="355" height="105" rx="10"/>
+<rect id="client-package-item-box" class="box-item" x="-437.5" y="1940" width="355" height="100" rx="10"/>
+<rect id="schema-note-item-box" class="box-item box-note" x="-2.5" y="1725" width="400" height="60" rx="10"/>
+<rect id="i18n-note-item-box" class="box-item box-note" x="-2.5" y="1847.5" width="400" height="60" rx="10"/>
+<rect id="client-note-item-box" class="box-item box-note" x="-2.5" y="1960" width="400" height="60" rx="10"/>
+<path id="neon-postgresql-db-item-body" class="box-item" d="M-50 1335 A95 15 0 0 1 140 1335 L140 1425 A95 15 0 0 1 -50 1425 Z"/>
+<path id="neon-postgresql-db-item-rim" class="box-rim" d="M-50 1335 A95 15 0 0 0 140 1335"/>
+<path id="cloudflare-r2-db-item-body" class="box-item" d="M340 1335 A95 15 0 0 1 530 1335 L530 1425 A95 15 0 0 1 340 1425 Z"/>
+<path id="cloudflare-r2-db-item-rim" class="box-rim" d="M340 1335 A95 15 0 0 0 530 1335"/>
+</g><g id="arrows">
+<g id="web-app-to-v1-route-arrow" class="arrow arrow-request">
+<path id="web-app-to-v1-route-arrow-line" d="M1275 242.5 L1370 242.5 L1370 922.51 L550.5 922.51" stroke="#e6e6ea" stroke-width="1.6"/>
+<polygon id="web-app-to-v1-route-arrow-head" points="540,922.51 551,917.01 551,928.01" fill="#e6e6ea"/>
+</g>
+<g id="web-app-to-cloudflare-r2-arrow" class="arrow arrow-directApi">
+<path id="web-app-to-cloudflare-r2-arrow-line" d="M1275 147.5 L1395 147.5 L1395 1357.52 L547.5 1357.52" stroke="#D79B00" stroke-width="5" stroke-dasharray="16 10"/>
+<polygon id="web-app-to-cloudflare-r2-arrow-head" points="530,1357.52 548,1347.52 548,1367.52" fill="#D79B00"/>
+</g>
+<line id="crossing-gap mobile-app-over-web-app-r2-arrow" x1="1386" y1="967.45" x2="1404" y2="967.45" stroke="var(--page)" stroke-width="7"/>
+<g id="mobile-app-to-v1-route-arrow" class="arrow arrow-request">
+<path id="mobile-app-to-v1-route-arrow-line" d="M820 147.5 L920 147.5 L920 60 L1420 60 L1420 967.45 L550.5 967.45" stroke="#e6e6ea" stroke-width="1.6"/>
+<polygon id="mobile-app-to-v1-route-arrow-head" points="540,967.45 551,961.95 551,972.95" fill="#e6e6ea"/>
+</g>
+<g id="mobile-app-to-cloudflare-r2-arrow" class="arrow arrow-directApi">
+<path id="mobile-app-to-cloudflare-r2-arrow-line" d="M820 120 L895 120 L895 30 L1445 30 L1445 1402.48 L547.5 1402.48" stroke="#D79B00" stroke-width="5" stroke-dasharray="16 10"/>
+<polygon id="mobile-app-to-cloudflare-r2-arrow-head" points="530,1402.48 548,1392.48 548,1412.48" fill="#D79B00"/>
+</g>
+<g id="admin-panel-to-admin-route-arrow" class="arrow arrow-request">
+<path id="admin-panel-to-admin-route-arrow-line" d="M-280 290 L-280 500 L640 500 L640 725 L550.5 725" stroke="#e6e6ea" stroke-width="1.6"/>
+<polygon id="admin-panel-to-admin-route-arrow-head" points="540,725 551,719.5 551,730.5" fill="#e6e6ea"/>
+</g>
+<g id="mobile-app-to-admob-arrow" class="arrow arrow-client">
+<path id="mobile-app-to-admob-arrow-line" d="M740 290 L740 600.04 L813.5 600.04" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="7 6"/>
+<polygon id="mobile-app-to-admob-arrow-head" points="825,600.04 813,605.54 813,594.54" fill="#9aa0a8"/>
+</g>
+<g id="mobile-app-to-revenuecat-arrow" class="arrow arrow-client">
+<path id="mobile-app-to-revenuecat-arrow-line" d="M660 290 L660 760 L813.5 760" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="7 6"/>
+<polygon id="mobile-app-to-revenuecat-arrow-head" points="825,760 813,765.5 813,754.5" fill="#9aa0a8"/>
+</g>
+<g id="web-app-to-adsense-arrow" class="arrow arrow-client">
+<path id="web-app-to-adsense-arrow-line" d="M1035 290 L1035 680 L956.5 680" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="7 6"/>
+<polygon id="web-app-to-adsense-arrow-head" points="945,680 957,674.5 957,685.5" fill="#9aa0a8"/>
+</g>
+<g id="web-app-to-revenuecat-arrow" class="arrow arrow-client">
+<path id="web-app-to-revenuecat-arrow-line" d="M1120.05 290 L1120.05 760 L956.5 760" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="7 6"/>
+<polygon id="web-app-to-revenuecat-arrow-head" points="945,760 957,754.5 957,765.5" fill="#9aa0a8"/>
+</g>
+<g id="revenuecat-to-webhooks-route-arrow" class="arrow arrow-pipeRed">
+<path id="revenuecat-to-webhooks-route-arrow-outline" d="M885 790 L885 830 L557.5 830" stroke="#b85450" stroke-width="10"/>
+<polygon id="revenuecat-to-webhooks-route-arrow-head" points="540,830 558,818 558,842" fill="#5c2b29" stroke="#b85450" stroke-width="1.6" stroke-linejoin="miter"/>
+<path id="revenuecat-to-webhooks-route-arrow-core" d="M885 790 L885 830 L557.5 830" stroke="#5c2b29" stroke-width="6"/>
+</g>
+<g id="v1-ai-route-to-ai-vendors-arrow" class="arrow arrow-request">
+<path id="v1-ai-route-to-ai-vendors-arrow-line" d="M540 1070 L814.5 1070" stroke="#e6e6ea" stroke-width="1.6"/>
+<polygon id="v1-ai-route-to-ai-vendors-arrow-head" points="825,1070 814,1075.5 814,1064.5" fill="#e6e6ea"/>
+</g>
+<g id="v1-ai-route-to-ai-service-arrow" class="arrow arrow-request">
+<path id="v1-ai-route-to-ai-service-arrow-line" d="M540 1096.5 L730 1096.5 L730 1159.5" stroke="#e6e6ea" stroke-width="1.6"/>
+<polygon id="v1-ai-route-to-ai-service-arrow-head" points="730,1170 724.5,1159 735.5,1159" fill="#e6e6ea"/>
+</g>
+<g id="webhooks-route-to-neon-arrow" class="arrow arrow-pipeRed">
+<path id="webhooks-route-to-neon-arrow-outline" d="M270 835 L-150 835 L-150 1380 L-67.5 1380" stroke="#b85450" stroke-width="10"/>
+<polygon id="webhooks-route-to-neon-arrow-head" points="-50,1380 -68,1392 -68,1368" fill="#5c2b29" stroke="#b85450" stroke-width="1.6" stroke-linejoin="miter"/>
+<path id="webhooks-route-to-neon-arrow-core" d="M270 835 L-150 835 L-150 1380 L-67.5 1380" stroke="#5c2b29" stroke-width="6"/>
+</g>
+<g id="admin-route-to-neon-arrow" class="arrow arrow-pipeYellow">
+<path id="admin-route-to-neon-arrow-outline" d="M270 725 L-190 725 L-190 1425 L-67.5 1425" stroke="#d79b00" stroke-width="10"/>
+<polygon id="admin-route-to-neon-arrow-head" points="-50,1425 -68,1437 -68,1413" fill="#5a4320" stroke="#d79b00" stroke-width="1.6" stroke-linejoin="miter"/>
+<path id="admin-route-to-neon-arrow-core" d="M270 725 L-190 725 L-190 1425 L-67.5 1425" stroke="#5a4320" stroke-width="6"/>
+</g>
+<g id="v1-route-to-neon-arrow" class="arrow arrow-pipeYellow">
+<path id="v1-route-to-neon-arrow-outline" d="M270 922.5 L-109.97 922.5 L-109.97 1334.97 L-67.5 1334.97" stroke="#d79b00" stroke-width="10"/>
+<polygon id="v1-route-to-neon-arrow-head" points="-50,1334.97 -68,1346.97 -68,1322.97" fill="#5a4320" stroke="#d79b00" stroke-width="1.6" stroke-linejoin="miter"/>
+<path id="v1-route-to-neon-arrow-core" d="M270 922.5 L-109.97 922.5 L-109.97 1334.97 L-67.5 1334.97" stroke="#5a4320" stroke-width="6"/>
+</g>
+<g id="v1-route-to-cloudflare-r2-arrow" class="arrow arrow-pipeYellow">
+<path id="v1-route-to-cloudflare-r2-arrow-outline" d="M270 967.5 L230.03 967.5 L230.03 1357.52 L322.5 1357.52" stroke="#d79b00" stroke-width="10"/>
+<polygon id="v1-route-to-cloudflare-r2-arrow-head" points="340,1357.52 322,1369.52 322,1345.52" fill="#5a4320" stroke="#d79b00" stroke-width="1.6" stroke-linejoin="miter"/>
+<path id="v1-route-to-cloudflare-r2-arrow-core" d="M270 967.5 L230.03 967.5 L230.03 1357.52 L322.5 1357.52" stroke="#5a4320" stroke-width="6"/>
+</g>
+<g id="schema-package-to-note-arrow" class="arrow arrow-request">
+<path id="schema-package-to-note-arrow-line" d="M-82.5 1755 L-13 1755" stroke="#e6e6ea" stroke-width="1.6"/>
+<polygon id="schema-package-to-note-arrow-head" points="-2.5,1755 -13.5,1760.5 -13.5,1749.5" fill="#e6e6ea"/>
+</g>
+<g id="i18n-package-to-note-arrow" class="arrow arrow-request">
+<path id="i18n-package-to-note-arrow-line" d="M-82.5 1877.5 L-13 1877.5" stroke="#e6e6ea" stroke-width="1.6"/>
+<polygon id="i18n-package-to-note-arrow-head" points="-2.5,1877.5 -13.5,1883 -13.5,1872" fill="#e6e6ea"/>
+</g>
+<g id="client-package-to-note-arrow" class="arrow arrow-request">
+<path id="client-package-to-note-arrow-line" d="M-82.5 1990 L-13 1990" stroke="#e6e6ea" stroke-width="1.6"/>
+<polygon id="client-package-to-note-arrow-head" points="-2.5,1990 -13.5,1995.5 -13.5,1984.5" fill="#e6e6ea"/>
+</g>
+</g><g id="edge-labels">
+<text id="signed-url-label web-app-r2" class="edge-label" x="1000" y="1357.52" text-anchor="middle" dominant-baseline="central">Signed URL</text>
+<text id="signed-url-label mobile-app-r2" class="edge-label" x="1000" y="1402.48" text-anchor="middle" dominant-baseline="central">Signed URL</text>
+<text id="web-billing-label" class="edge-label" x="1032" y="760" text-anchor="middle" dominant-baseline="central">Web Billing</text>
+<text id="sdk-label" class="edge-label" x="740" y="760" text-anchor="middle" dominant-baseline="central">SDK</text>
+<text id="text-label" class="edge-label" x="660" y="345" text-anchor="middle" dominant-baseline="central">Text</text>
+<text id="http-label" class="edge-label" x="645" y="1096.5" text-anchor="middle" dominant-baseline="central">HTTP</text>
+</g>
+<g id="primary-badge mobile-app-primary-badge">
+<rect id="primary-badge-box" x="722" y="89" width="86" height="22" rx="11" fill="#1f2e1f" stroke="#82b366" stroke-width="1.4"/>
+<polygon id="primary-badge-star" points="737,93.5 738.9,98.4 744.2,98.6 740,101.9 741.5,107 737,104 732.5,107 734,101.9 729.8,98.6 735.1,98.4" fill="#82b366"/>
+<text id="primary-badge-text" x="750" y="100.5" dominant-baseline="central" fill="#b7e3a4" font-size="12" font-weight="700">Primary</text>
+</g>
+<g id="legend">
+<rect id="arrows-legend-box" class="box-legend" x="480" y="1600" width="390" height="210" rx="16"/>
+<line id="arrows-legend-divider" x1="496" y1="1632" x2="854" y2="1632" class="legend-divider"/>
+<g id="legend-arrow-solid" class="arrow arrow-request">
+<path id="legend-arrow-solid-line" d="M502 1650 L547.5 1650" stroke="#e6e6ea" stroke-width="1.6"/>
+<polygon id="legend-arrow-solid-head" points="558,1650 547,1655.5 547,1644.5" fill="#e6e6ea"/>
+</g>
+<g id="legend-arrow-dashed" class="arrow arrow-client">
+<path id="legend-arrow-dashed-line" d="M502 1677 L546.5 1677" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="7 6"/>
+<polygon id="legend-arrow-dashed-head" points="558,1677 546,1682.5 546,1671.5" fill="#9aa0a8"/>
+</g>
+<g id="legend-arrow-thick" class="arrow arrow-pipeGray">
+<path id="legend-arrow-thick-outline" d="M502 1704 L540.5 1704" stroke="#8b909a" stroke-width="10"/>
+<polygon id="legend-arrow-thick-head" points="558,1704 540,1716 540,1692" fill="#2b2d33" stroke="#8b909a" stroke-width="1.6" stroke-linejoin="miter"/>
+<path id="legend-arrow-thick-core" d="M502 1704 L540.5 1704" stroke="#2b2d33" stroke-width="6"/>
+</g>
+<g id="legend-arrow-dashed-thick" class="arrow arrow-directApi">
+<path id="legend-arrow-dashed-thick-line" d="M502 1731 L540.5 1731" stroke="#D79B00" stroke-width="5" stroke-dasharray="16 10"/>
+<polygon id="legend-arrow-dashed-thick-head" points="558,1731 540,1741 540,1721" fill="#D79B00"/>
+</g>
+<g id="legend-arrow-red" class="arrow arrow-pipeRed">
+<path id="legend-arrow-red-outline" d="M502 1758 L540.5 1758" stroke="#b85450" stroke-width="10"/>
+<polygon id="legend-arrow-red-head" points="558,1758 540,1770 540,1746" fill="#5c2b29" stroke="#b85450" stroke-width="1.6" stroke-linejoin="miter"/>
+<path id="legend-arrow-red-core" d="M502 1758 L540.5 1758" stroke="#5c2b29" stroke-width="6"/>
+</g>
+<g id="legend-arrow-yellow" class="arrow arrow-pipeYellow">
+<path id="legend-arrow-yellow-outline" d="M502 1785 L540.5 1785" stroke="#d79b00" stroke-width="10"/>
+<polygon id="legend-arrow-yellow-head" points="558,1785 540,1797 540,1773" fill="#5a4320" stroke="#d79b00" stroke-width="1.6" stroke-linejoin="miter"/>
+<path id="legend-arrow-yellow-core" d="M502 1785 L540.5 1785" stroke="#5a4320" stroke-width="6"/>
+</g>
+<rect id="containers-legend-box" class="box-legend" x="480" y="1860" width="390" height="120" rx="16"/>
+<line id="containers-legend-divider" x1="496" y1="1892" x2="854" y2="1892" class="legend-divider"/>
+<rect id="legend-swatch-repo" class="box-repo" x="502" y="1902" width="56" height="16" rx="4"/>
+<rect id="legend-swatch-section" class="box-section" x="502" y="1926" width="56" height="16" rx="4"/>
+<rect id="legend-swatch-item" class="box-item" x="502" y="1950" width="56" height="16" rx="4"/>
+</g>
+</svg>
+<div id="diagram-labels">
+<div id="staff-surface-section-label" class="section-label" style="left:64px;top:60px;max-width:370px">Staff Surface - seperate deploy</div>
+<div id="customer-surface-section-label" class="section-label" style="left:554px;top:60px;max-width:1280px">Customer Surface</div>
+<div id="third-party-providers-section-label" class="section-label" style="left:1334px;top:510px;max-width:150px">Third Party Providers</div>
+<div id="db-state-section-label" class="section-label" style="left:454px;top:1290px;max-width:630px">DB / Sate</div>
+<div id="shared-packages-section-label" class="section-label" style="left:64px;top:1660px;max-width:860px">Shared Packages</div>
+<div id="admin-panel-repo-card" class="card card-repo" style="left:70px;top:140px;width:340px;height:190px"><div id="admin-panel-repo-title" class="card-title">Admin Panel (NEXTjs):</div><div id="admin-panel-repo-facts" class="facts"><p id="admin-panel-repo-name" class="fact"><span id="admin-panel-repo-name-value" class="v">Admin Panel (NEXTjs):</span></p><p id="admin-panel-repo-route-group" class="fact"><span id="admin-panel-repo-route-group-key" class="k">Route group</span> <span id="admin-panel-repo-route-group-value" class="v">none</span></p><p id="admin-panel-repo-auth" class="fact"><span id="admin-panel-repo-auth-key" class="k">Auth</span> <span id="admin-panel-repo-auth-value" class="v">session (staff) + 2FA</span></p><p id="admin-panel-repo-rendering" class="fact"><span id="admin-panel-repo-rendering-key" class="k">Rendering</span> <span id="admin-panel-repo-rendering-value" class="v">dynamic, noindex</span></p><p id="admin-panel-repo-deployment" class="fact"><span id="admin-panel-repo-deployment-key" class="k">Deployment</span> <span id="admin-panel-repo-deployment-value" class="v">admin.domain</span></p><p id="admin-panel-repo-handles" class="fact"><span id="admin-panel-repo-handles-key" class="k">Handles</span> <span id="admin-panel-repo-handles-value" class="v">[billing, support, customers, feature flags]</span></p></div></div>
+<div id="marketing-site-repo-card" class="card card-repo" style="left:570px;top:140px;width:320px;height:190px"><div id="marketing-site-repo-title" class="card-title">Marketing Site (NEXTjs):</div><div id="marketing-site-repo-facts" class="facts"><p id="marketing-site-repo-route-group" class="fact"><span id="marketing-site-repo-route-group-key" class="k">Route group</span> <span id="marketing-site-repo-route-group-value" class="v">/(marketing)</span></p><p id="marketing-site-repo-auth" class="fact"><span id="marketing-site-repo-auth-key" class="k">Auth</span> <span id="marketing-site-repo-auth-value" class="v">none</span></p><p id="marketing-site-repo-rendering" class="fact"><span id="marketing-site-repo-rendering-key" class="k">Rendering</span> <span id="marketing-site-repo-rendering-value" class="v">Static, prerendered</span></p><p id="marketing-site-repo-deployment" class="fact"><span id="marketing-site-repo-deployment-key" class="k">Deployment</span> <span id="marketing-site-repo-deployment-value" class="v">main.domain</span></p><p id="marketing-site-repo-handles" class="fact"><span id="marketing-site-repo-handles-key" class="k">Handles</span> <span id="marketing-site-repo-handles-value" class="v">[landing, blog, SEO, AEO]</span></p></div></div>
+<div id="mobile-app-repo-card" class="card card-repo" style="left:1020px;top:140px;width:320px;height:190px"><div id="mobile-app-repo-title" class="card-title">Mobile app (Expo - React Native):</div><div id="mobile-app-repo-facts" class="facts"><p id="mobile-app-repo-route-group" class="fact"><span id="mobile-app-repo-route-group-key" class="k">Route group</span> <span id="mobile-app-repo-route-group-value" class="v">none</span></p><p id="mobile-app-repo-auth" class="fact"><span id="mobile-app-repo-auth-key" class="k">Auth</span> <span id="mobile-app-repo-auth-value" class="v">session (user) +- 2FA</span></p><p id="mobile-app-repo-rendering" class="fact"><span id="mobile-app-repo-rendering-key" class="k">Rendering</span> <span id="mobile-app-repo-rendering-value" class="v">native (iOS + Android)</span></p><p id="mobile-app-repo-deployment" class="fact"><span id="mobile-app-repo-deployment-key" class="k">Deployment</span> <span id="mobile-app-repo-deployment-value" class="v">App Store + Google Play</span></p><p id="mobile-app-repo-handles" class="fact"><span id="mobile-app-repo-handles-key" class="k">Handles</span> <span id="mobile-app-repo-handles-value" class="v">[home, outfit planner, closet, calendar, profile, add-item, AI stylist (premium), background removal (pro), ads (free tier)]</span></p></div></div>
+<div id="web-app-repo-card" class="card card-repo" style="left:1475px;top:140px;width:320px;height:190px"><div id="web-app-repo-title" class="card-title">Web App (NEXTjs):</div><div id="web-app-repo-facts" class="facts"><p id="web-app-repo-route-group" class="fact"><span id="web-app-repo-route-group-key" class="k">Route group</span> <span id="web-app-repo-route-group-value" class="v">/(app)</span></p><p id="web-app-repo-auth" class="fact"><span id="web-app-repo-auth-key" class="k">Auth</span> <span id="web-app-repo-auth-value" class="v">session (user) +- 2FA</span></p><p id="web-app-repo-rendering" class="fact"><span id="web-app-repo-rendering-key" class="k">Rendering</span> <span id="web-app-repo-rendering-value" class="v">dynamic, noindex</span></p><p id="web-app-repo-deployment" class="fact"><span id="web-app-repo-deployment-key" class="k">Deployment</span> <span id="web-app-repo-deployment-value" class="v">main.domain</span></p><p id="web-app-repo-handles" class="fact"><span id="web-app-repo-handles-key" class="k">Handles</span> <span id="web-app-repo-handles-value" class="v">[home, outfit planner, closet, calendar, profile, add-item, AI stylist (premium), background removal (pro), ads (free tier)]]</span></p></div></div>
+<div id="api-hono-repo-card" class="card card-repo card-container" style="left:705px;top:560px;width:440px;height:630px"><div id="api-hono-repo-title" class="card-title">API (Hono)</div></div>
+<div id="ai-service-repo-card" class="card card-repo" style="left:1130px;top:1210px;width:240px;height:170px"><div id="ai-service-repo-title" class="card-title">AI service (Python):</div><div id="ai-service-repo-facts" class="facts"><p id="ai-service-repo-repo" class="fact"><span id="ai-service-repo-repo-key" class="k">Repo</span> <span id="ai-service-repo-repo-value" class="v">ai</span></p><p id="ai-service-repo-access" class="fact"><span id="ai-service-repo-access-key" class="k">Access</span> <span id="ai-service-repo-access-value" class="v">API only, over HTTP</span></p><p id="ai-service-repo-deployment" class="fact"><span id="ai-service-repo-deployment-key" class="k">Deployment</span> <span id="ai-service-repo-deployment-value" class="v">Docker, RunPod</span></p><p id="ai-service-repo-handles" class="fact"><span id="ai-service-repo-handles-key" class="k">Handles</span> <span id="ai-service-repo-handles-value" class="v">[embeddings, outfit score, try-on worker]</span></p></div></div>
+<div id="outfit-engine-item-card" class="card card-item" style="left:790px;top:630px;width:270px;height:80px"><div id="outfit-engine-item-title" class="card-title">outfit engine (TypeScript)</div><div id="outfit-engine-item-facts" class="facts"><p id="outfit-engine-item-role" class="fact"><span id="outfit-engine-item-role-key" class="k">Role</span> <span id="outfit-engine-item-role-value" class="v">domain logic, API only</span></p><p id="outfit-engine-item-lives-in" class="fact"><span id="outfit-engine-item-lives-in-key" class="k">Lives in</span> <span id="outfit-engine-item-lives-in-value" class="v">api/src/modules/outfits/engine</span></p><p id="outfit-engine-item-handles" class="fact"><span id="outfit-engine-item-handles-key" class="k">Handles</span> <span id="outfit-engine-item-handles-value" class="v">[generate, rules, score, thermal, rain]</span></p></div></div>
+<div id="admin-route-item-card" class="card card-item" style="left:790px;top:720px;width:270px;height:90px"><div id="admin-route-item-title" class="card-title">/admin/</div><div id="admin-route-item-facts" class="facts"><p id="admin-route-item-serves" class="fact"><span id="admin-route-item-serves-key" class="k">Serves</span> <span id="admin-route-item-serves-value" class="v">admin panel</span></p><p id="admin-route-item-auth" class="fact"><span id="admin-route-item-auth-key" class="k">Auth</span> <span id="admin-route-item-auth-value" class="v">staff session + 2FA</span></p><p id="admin-route-item-handles" class="fact"><span id="admin-route-item-handles-key" class="k">Handles</span> <span id="admin-route-item-handles-value" class="v">[billing, support, customers, feat. flags]</span></p></div></div>
+<div id="webhooks-route-item-card" class="card card-item" style="left:790px;top:830px;width:270px;height:90px"><div id="webhooks-route-item-title" class="card-title">/webhooks/</div><div id="webhooks-route-item-facts" class="facts"><p id="webhooks-route-item-serves" class="fact"><span id="webhooks-route-item-serves-key" class="k">Serves</span> <span id="webhooks-route-item-serves-value" class="v">RevenueCat</span></p><p id="webhooks-route-item-auth" class="fact"><span id="webhooks-route-item-auth-key" class="k">Auth</span> <span id="webhooks-route-item-auth-value" class="v">webhook signature</span></p><p id="webhooks-route-item-handles" class="fact"><span id="webhooks-route-item-handles-key" class="k">Handles</span> <span id="webhooks-route-item-handles-value" class="v">[subscription events — source of truth]</span></p></div></div>
+<div id="v1-route-item-card" class="card card-item" style="left:790px;top:940px;width:270px;height:90px"><div id="v1-route-item-title" class="card-title">/v1/</div><div id="v1-route-item-facts" class="facts"><p id="v1-route-item-serves" class="fact"><span id="v1-route-item-serves-key" class="k">Serves</span> <span id="v1-route-item-serves-value" class="v">mobile, web</span></p><p id="v1-route-item-auth" class="fact"><span id="v1-route-item-auth-key" class="k">Auth</span> <span id="v1-route-item-auth-value" class="v">customer session</span></p><p id="v1-route-item-handles" class="fact"><span id="v1-route-item-handles-key" class="k">Handles</span> <span id="v1-route-item-handles-value" class="v">[all customer features]</span></p></div></div>
+<div id="v1-ai-route-item-card" class="card card-item" style="left:790px;top:1060px;width:270px;height:90px"><div id="v1-ai-route-item-title" class="card-title">/v1/ai/</div><div id="v1-ai-route-item-facts" class="facts"><p id="v1-ai-route-item-serves" class="fact"><span id="v1-ai-route-item-serves-key" class="k">Serves</span> <span id="v1-ai-route-item-serves-value" class="v">mobile, web</span></p><p id="v1-ai-route-item-auth" class="fact"><span id="v1-ai-route-item-auth-key" class="k">Auth</span> <span id="v1-ai-route-item-auth-value" class="v">customer session</span></p><p id="v1-ai-route-item-handles" class="fact"><span id="v1-ai-route-item-handles-key" class="k">Handles</span> <span id="v1-ai-route-item-handles-value" class="v">[AI requests via provider adapter]</span></p></div></div>
+<div id="admob-provider-item-card" class="card card-provider" style="left:1345px;top:610px;width:120px;height:60px"><div id="admob-provider-item-title" class="card-title">AdMob</div></div>
+<div id="adsense-provider-item-card" class="card card-provider" style="left:1345px;top:690px;width:120px;height:60px"><div id="adsense-provider-item-title" class="card-title">AdSense</div></div>
+<div id="revenuecat-provider-item-card" class="card card-provider" style="left:1345px;top:770px;width:120px;height:60px"><div id="revenuecat-provider-item-title" class="card-title">RevenueCat</div></div>
+<div id="ai-vendors-provider-item-card" class="card card-provider" style="left:1345px;top:1075px;width:120px;height:60px"><div id="ai-vendors-provider-item-title" class="card-title">AI Vendors</div></div>
+<div id="schema-package-item-card" class="card card-item" style="left:82.5px;top:1740px;width:355px;height:110px"><div id="schema-package-item-title" class="card-title">Schema (Zod):</div><div id="schema-package-item-facts" class="facts"><p id="schema-package-item-role" class="fact"><span id="schema-package-item-role-key" class="k">Role</span> <span id="schema-package-item-role-value" class="v">contracts</span></p><p id="schema-package-item-contains" class="fact"><span id="schema-package-item-contains-key" class="k">Contains</span> <span id="schema-package-item-contains-value" class="v">data shape definitions (garment, outfit, user...)</span></p><p id="schema-package-item-used-by" class="fact"><span id="schema-package-item-used-by-key" class="k">Used by</span> <span id="schema-package-item-used-by-value" class="v">API, mobile, web, admin</span></p><p id="schema-package-item-handles" class="fact"><span id="schema-package-item-handles-key" class="k">Handles</span> <span id="schema-package-item-handles-value" class="v">[validation, TypeScript types]</span></p></div></div>
+<div id="i18n-package-item-card" class="card card-item" style="left:82.5px;top:1865px;width:355px;height:105px"><div id="i18n-package-item-title" class="card-title">i18n (JSON locales):</div><div id="i18n-package-item-facts" class="facts"><p id="i18n-package-item-role" class="fact"><span id="i18n-package-item-role-key" class="k">Role</span> <span id="i18n-package-item-role-value" class="v">content</span></p><p id="i18n-package-item-contains" class="fact"><span id="i18n-package-item-contains-key" class="k">Contains</span> <span id="i18n-package-item-contains-value" class="v">translations (nb, en)</span></p><p id="i18n-package-item-used-by" class="fact"><span id="i18n-package-item-used-by-key" class="k">Used by</span> <span id="i18n-package-item-used-by-value" class="v">mobile, web, marketing, admin</span></p><p id="i18n-package-item-handles" class="fact"><span id="i18n-package-item-handles-key" class="k">Handles</span> <span id="i18n-package-item-handles-value" class="v">[all user-facing text]</span></p></div></div>
+<div id="client-package-item-card" class="card card-item" style="left:82.5px;top:1980px;width:355px;height:100px"><div id="client-package-item-title" class="card-title">client (typed fetch):</div><div id="client-package-item-facts" class="facts"><p id="client-package-item-role" class="fact"><span id="client-package-item-role-key" class="k">Role</span> <span id="client-package-item-role-value" class="v">contracts</span></p><p id="client-package-item-contains" class="fact"><span id="client-package-item-contains-key" class="k">Contains</span> <span id="client-package-item-contains-value" class="v">typed fetch wrapper + routes.ts (the one URL list)</span></p><p id="client-package-item-used-by" class="fact"><span id="client-package-item-used-by-key" class="k">Used by</span> <span id="client-package-item-used-by-value" class="v">mobile, web, admin</span></p><p id="client-package-item-handles" class="fact"><span id="client-package-item-handles-key" class="k">Handles</span> <span id="client-package-item-handles-value" class="v">[all API calls from frontends]</span></p></div></div>
+<div id="schema-note-item-card" class="card card-note" style="left:517.5px;top:1765px;width:400px;height:60px"><p id="schema-note-item-line-1">Data shape definitions (garment, outfit, user...) as Zod schemas.</p><p id="schema-note-item-line-2">One definition → API validates with it, clients get TypeScript types from it.</p><p id="schema-note-item-line-3">Change shape in one place, every surface updates.</p></div>
+<div id="i18n-note-item-card" class="card card-note" style="left:517.5px;top:1887.5px;width:400px;height:60px"><p id="i18n-note-item-line-1">Translations. Norsk bokmål + English.</p><p id="i18n-note-item-line-2">All surfaces pull strings from here — no hardcoded text.</p></div>
+<div id="client-note-item-card" class="card card-note" style="left:517.5px;top:2000px;width:400px;height:60px"><p id="client-note-item-line-1">Typed fetch wrapper for calling the API.</p><p id="client-note-item-line-2">routes.ts = the single URL list every client compiles against.</p><p id="client-note-item-line-3">Depends on Zod only, no Hono import. Frontends never hand-write fetch.</p></div>
+<div id="neon-postgresql-db-item-card" class="card card-item card-cylinder" style="left:470px;top:1389px;width:190px;height:92px"><div id="neon-postgresql-db-item-title" class="card-title">Neon PostgreSQL</div><div id="neon-postgresql-db-item-facts" class="facts"><p id="neon-postgresql-db-item-region" class="fact"><span id="neon-postgresql-db-item-region-key" class="k">Region</span> <span id="neon-postgresql-db-item-region-value" class="v">EU</span></p><p id="neon-postgresql-db-item-access" class="fact"><span id="neon-postgresql-db-item-access-key" class="k">Access</span> <span id="neon-postgresql-db-item-access-value" class="v">API only</span></p><p id="neon-postgresql-db-item-handles" class="fact"><span id="neon-postgresql-db-item-handles-key" class="k">Handles</span> <span id="neon-postgresql-db-item-handles-value" class="v">[all app data]</span></p></div></div>
+<div id="cloudflare-r2-db-item-card" class="card card-item card-cylinder" style="left:860px;top:1389px;width:190px;height:92px"><div id="cloudflare-r2-db-item-title" class="card-title">Cloudflare R2</div><div id="cloudflare-r2-db-item-facts" class="facts"><p id="cloudflare-r2-db-item-region" class="fact"><span id="cloudflare-r2-db-item-region-key" class="k">Region</span> <span id="cloudflare-r2-db-item-region-value" class="v">EU</span></p><p id="cloudflare-r2-db-item-access" class="fact"><span id="cloudflare-r2-db-item-access-key" class="k">Access</span> <span id="cloudflare-r2-db-item-access-value" class="v">API + clients via signed URL</span></p><p id="cloudflare-r2-db-item-handles" class="fact"><span id="cloudflare-r2-db-item-handles-key" class="k">Handles</span> <span id="cloudflare-r2-db-item-handles-value" class="v">[images, variants]</span></p></div></div>
+<div id="arrows-legend-title" class="legend-title" style="left:1022px;top:1646px">Arrows</div>
+<div id="legend-text-solid" class="legend-text" style="left:1103px;top:1681px">Solid = Request</div>
+<div id="legend-text-dashed" class="legend-text" style="left:1103px;top:1708px">Dashed = Direct client access (bypasses API)</div>
+<div id="legend-text-thick" class="legend-text" style="left:1103px;top:1735px">Thick = DB connection</div>
+<div id="legend-text-dashed-thick" class="legend-text" style="left:1103px;top:1762px">Dashed+thick = Direct API access</div>
+<div id="legend-text-red" class="legend-text" style="left:1103px;top:1789px">Red = Privileged / Authoritative path</div>
+<div id="legend-text-yellow" class="legend-text" style="left:1103px;top:1816px">Yellow = Normal DB Access</div>
+<div id="containers-legend-title" class="legend-title" style="left:1022px;top:1906px">Containers</div>
+<div id="legend-text-repo" class="legend-text" style="left:1103px;top:1941px">Purple box = repositories</div>
+<div id="legend-text-section" class="legend-text" style="left:1103px;top:1965px">Outer black box = sections</div>
+<div id="legend-text-item" class="legend-text" style="left:1103px;top:1989px">Inner gray box = items</div>
+</div>
+    </div>
+  </div>
+</main>
+<script>
+{
+  const W = 2000, H = 2160;
+  const page = document.getElementById('architecture-page');
+  const sizer = document.getElementById('diagram-sizer');
+  const canvas = document.getElementById('diagram-canvas');
+  const fit = () => {
+    const scale = Math.min(1, (page.clientWidth - 32) / W);
+    canvas.style.transform = 'scale(' + scale + ')';
+    sizer.style.width = Math.floor(W * scale) + 'px';
+    sizer.style.height = Math.ceil(H * scale) + 'px';
+  };
+  window.addEventListener('resize', fit);
+  fit();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attaire - [maps] ERD — core tables</title>
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;background:#121212;color:#f2f2f2;font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif}
+#erd-page{padding:16px}
+#erd-figure{margin:0}
+#erd-svg{display:block;width:100%;height:auto;min-width:1100px}
+#erd-scroll{overflow-x:auto}
+.erd-table rect{stroke-width:1.6}
+.erd-table text{font-size:13px;font-weight:700;fill:#f4f4f4}
+.erd-group-identity rect{fill:#1d2a42;stroke:#6c8ebf}
+.erd-group-closet rect{fill:#1f2e1f;stroke:#82b366}
+.erd-group-outfit rect{fill:#33283a;stroke:#9673a6}
+.erd-group-ai rect{fill:#3a2a10;stroke:#d79b00}
+.erd-group-admin rect{fill:#4a2826;stroke:#b85450}
+#erd-table-box-user_account,#erd-table-box-garment{stroke-width:3}
+.erd-link path{fill:none}
+.erd-link-M path{stroke:#dfe5f0;stroke-width:2.4}
+.erd-link-O path{stroke:#93a5ba;stroke-width:1.2}
+.erd-link-D path{stroke:#9aa0a6;stroke-width:1.2;stroke-dasharray:6 4}
+.erd-link-S path{stroke:#b08cc4;stroke-width:1.4;stroke-dasharray:1 4}
+.erd-arrow-M path{fill:#dfe5f0;stroke:none}
+.erd-arrow-O path{stroke:#93a5ba;stroke-width:1.4}
+.erd-arrow-D path{stroke:#9aa0a6;stroke-width:1.4}
+.erd-arrow-S path{fill:#b08cc4;stroke:none}
+.erd-link-label{font-size:11px;fill:#f2f2f2}
+.erd-link-label-bg{fill:#121212}
+.erd-legend-box{fill:#1a1a1a;stroke:#5a5a5a;stroke-width:1.2}
+.erd-legend-title{font-size:20px;font-weight:700;fill:#f2f2f2}
+.erd-legend-group-name{font-size:11px;font-weight:700}
+.erd-legend-group-tables{font-size:10px;font-weight:400!important}
+.erd-legend-text{font-size:11px;fill:#e6e6e6}
+#erd-title{font-size:56px;font-weight:800;fill:#f2f2f2}
+#erd-subtitle{font-size:17px;font-style:italic;fill:#b9c0cc}
+#erd-caption{font-size:13px;color:#b9c0cc;padding:10px 4px}
+</style></head>
+<body><main id="erd-page"><figure id="erd-figure"><div id="erd-scroll">
+<svg id="erd-svg" viewBox="0 0 1920 1160" role="img" aria-label="Attaire entity relationship diagram: 23 core tables and one view, with their foreign key links">
+<defs id="erd-defs"><marker id="erd-arrow-M" class="erd-arrow-M" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12 Z"/></marker><marker id="erd-arrow-O" class="erd-arrow-O" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11" fill="none"/></marker><marker id="erd-arrow-D" class="erd-arrow-D" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11" fill="none"/></marker><marker id="erd-arrow-S" class="erd-arrow-S" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12 Z"/></marker></defs>
+<text id="erd-title" x="60" y="110">Core</text><text id="erd-title-line-2" x="60" y="170" style="font-size:56px;font-weight:800;fill:#f2f2f2">tables</text>
+<text id="erd-subtitle" x="60" y="205">auth, flags and job rows omitted</text>
+<g id="erd-links">
+<g id="erd-link-session-to-user_account-0" class="erd-link erd-link-M"><path id="erd-link-session-to-user_account-0-line" d="M420 126 L420 240" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-auth_identifier-to-user_account-1" class="erd-link erd-link-M"><path id="erd-link-auth_identifier-to-user_account-1-line" d="M580 126 L580 240" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-credential-to-user_account-2" class="erd-link erd-link-M"><path id="erd-link-credential-to-user_account-2-line" d="M740 126 L740 240" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-persona-to-user_account-3" class="erd-link erd-link-M"><path id="erd-link-persona-to-user_account-3-line" d="M910 126 L910 240" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-subscription-to-user_account-4" class="erd-link erd-link-M"><path id="erd-link-subscription-to-user_account-4-line" d="M1075 126 L1075 240" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-subscription-to-plan-5" class="erd-link erd-link-M"><path id="erd-link-subscription-to-plan-5-line" d="M1140 98 L1190 98" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-image-to-user_account-6" class="erd-link erd-link-M"><path id="erd-link-image-to-user_account-6-line" d="M400 470 L400 340" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-user_account-to-image-7" class="erd-link erd-link-O"><path id="erd-link-user_account-to-image-7-line" d="M480 340 L480 470" marker-end="url(#erd-arrow-O)"/><rect id="erd-link-user_account-to-image-7-label-bg" class="erd-link-label-bg" x="425.5" y="396" width="109" height="18" rx="4"/><text id="erd-link-user_account-to-image-7-label" class="erd-link-label" x="480" y="409" text-anchor="middle">avatar_image_id</text></g>
+<g id="erd-link-garment-to-user_account-8" class="erd-link erd-link-M"><path id="erd-link-garment-to-user_account-8-line" d="M760 640 L760 340" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-tag-to-user_account-9" class="erd-link erd-link-O"><path id="erd-link-tag-to-user_account-9-line" d="M900 470 L900 340" marker-end="url(#erd-arrow-O)"/></g>
+<g id="erd-link-ai_job-to-user_account-10" class="erd-link erd-link-M"><path id="erd-link-ai_job-to-user_account-10-line" d="M1150 470 L1150 340" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-credit_ledger-to-user_account-11" class="erd-link erd-link-M"><path id="erd-link-credit_ledger-to-user_account-11-line" d="M1330 470 L1330 400 L1215 400 L1215 340" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-credit_ledger-to-ai_job-12" class="erd-link erd-link-O"><path id="erd-link-credit_ledger-to-ai_job-12-line" d="M1290 498 L1210 498" marker-end="url(#erd-arrow-O)"/></g>
+<g id="erd-link-credit_ledger-to-staff_account-13" class="erd-link erd-link-O"><path id="erd-link-credit_ledger-to-staff_account-13-line" d="M1420 498 L1520 498 L1520 356" marker-end="url(#erd-arrow-O)"/></g>
+<g id="erd-link-staff_account-to-user_account-14" class="erd-link erd-link-M"><path id="erd-link-staff_account-to-user_account-14-line" d="M1480 315 L1240 315" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-ban-to-user_account-15" class="erd-link erd-link-M"><path id="erd-link-ban-to-user_account-15-line" d="M1480 198 L1400 198 L1400 285 L1240 285" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-ban-to-staff_account-16" class="erd-link erd-link-O"><path id="erd-link-ban-to-staff_account-16-line" d="M1520 226 L1520 300" marker-end="url(#erd-arrow-O)"/><rect id="erd-link-ban-to-staff_account-16-label-bg" class="erd-link-label-bg" x="1488.6" y="254" width="62.8" height="18" rx="4"/><text id="erd-link-ban-to-staff_account-16-label" class="erd-link-label" x="1520" y="267" text-anchor="middle">staff_id</text></g>
+<g id="erd-link-ban-to-staff_account-17" class="erd-link erd-link-O"><path id="erd-link-ban-to-staff_account-17-line" d="M1580 226 L1580 300" marker-end="url(#erd-arrow-O)"/><rect id="erd-link-ban-to-staff_account-17-label-bg" class="erd-link-label-bg" x="1545.3" y="254" width="69.4" height="18" rx="4"/><text id="erd-link-ban-to-staff_account-17-label" class="erd-link-label" x="1580" y="267" text-anchor="middle">lifted_by</text></g>
+<g id="erd-link-ban-to-ban-18" class="erd-link erd-link-S"><path id="erd-link-ban-to-ban-18-line" d="M1510 170 L1510 138 L1590 138 L1590 170" marker-end="url(#erd-arrow-S)"/><rect id="erd-link-ban-to-ban-18-label-bg" class="erd-link-label-bg" x="1502.1" y="129" width="95.8" height="18" rx="4"/><text id="erd-link-ban-to-ban-18-label" class="erd-link-label" x="1550" y="142" text-anchor="middle">parent_ban_id</text></g>
+<g id="erd-link-ban_identifier-to-ban-19" class="erd-link erd-link-M"><path id="erd-link-ban_identifier-to-ban-19-line" d="M1680 198 L1620 198" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-staff_session-to-staff_account-20" class="erd-link erd-link-M"><path id="erd-link-staff_session-to-staff_account-20-line" d="M1680 328 L1620 328" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-audit_log-to-user_account-21" class="erd-link erd-link-O"><path id="erd-link-audit_log-to-user_account-21-line" d="M1700 98 L1360 98 L1360 262 L1240 262" marker-end="url(#erd-arrow-O)"/><rect id="erd-link-audit_log-to-user_account-21-label-bg" class="erd-link-label-bg" x="1478.8" y="89" width="102.39999999999999" height="18" rx="4"/><text id="erd-link-audit_log-to-user_account-21-label" class="erd-link-label" x="1530" y="102" text-anchor="middle">target_user_id</text></g>
+<g id="erd-link-audit_log-to-staff_account-22" class="erd-link erd-link-M"><path id="erd-link-audit_log-to-staff_account-22-line" d="M1830 98 L1870 98 L1870 400 L1590 400 L1590 356" marker-end="url(#erd-arrow-M)"/><rect id="erd-link-audit_log-to-staff_account-22-label-bg" class="erd-link-label-bg" x="1838.6" y="240" width="62.8" height="18" rx="4"/><text id="erd-link-audit_log-to-staff_account-22-label" class="erd-link-label" x="1870" y="253" text-anchor="middle">staff_id</text></g>
+<g id="erd-link-calendar_entry-to-user_account-23" class="erd-link erd-link-M"><path id="erd-link-calendar_entry-to-user_account-23-line" d="M170 470 L170 310 L340 310" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-outfit-to-user_account-24" class="erd-link erd-link-M"><path id="erd-link-outfit-to-user_account-24-line" d="M700 1064 L700 1110 L60 1110 L60 270 L340 270" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-calendar_entry-to-image-25" class="erd-link erd-link-O"><path id="erd-link-calendar_entry-to-image-25-line" d="M270 498 L370 498" marker-end="url(#erd-arrow-O)"/><rect id="erd-link-calendar_entry-to-image-25-label-bg" class="erd-link-label-bg" x="265.5" y="489" width="109" height="18" rx="4"/><text id="erd-link-calendar_entry-to-image-25-label" class="erd-link-label" x="320" y="502" text-anchor="middle">selfie_image_id</text></g>
+<g id="erd-link-calendar_entry-to-garment-26" class="erd-link erd-link-O"><path id="erd-link-calendar_entry-to-garment-26-line" d="M230 526 L230 700 L630 700" marker-end="url(#erd-arrow-O)"/><rect id="erd-link-calendar_entry-to-garment-26-label-bg" class="erd-link-label-bg" x="192" y="604" width="76" height="18" rx="4"/><text id="erd-link-calendar_entry-to-garment-26-label" class="erd-link-label" x="230" y="617" text-anchor="middle">garment_id</text></g>
+<g id="erd-link-calendar_entry-to-outfit-27" class="erd-link erd-link-M"><path id="erd-link-calendar_entry-to-outfit-27-line" d="M150 526 L150 1032 L640 1032" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-outfit-to-image-28" class="erd-link erd-link-O"><path id="erd-link-outfit-to-image-28-line" d="M670 1000 L670 965 L440 965 L440 526" marker-end="url(#erd-arrow-O)"/><rect id="erd-link-outfit-to-image-28-label-bg" class="erd-link-label-bg" x="523.6" y="956" width="62.8" height="18" rx="4"/><text id="erd-link-outfit-to-image-28-label" class="erd-link-label" x="555" y="969" text-anchor="middle">image_id</text></g>
+<g id="erd-link-garment-to-image-29" class="erd-link erd-link-O"><path id="erd-link-garment-to-image-29-line" d="M660 640 L660 590 L495 590 L495 526" marker-end="url(#erd-arrow-O)"/><rect id="erd-link-garment-to-image-29-label-bg" class="erd-link-label-bg" x="546.1" y="581" width="62.8" height="18" rx="4"/><text id="erd-link-garment-to-image-29-label" class="erd-link-label" x="577.5" y="594" text-anchor="middle">image_id</text></g>
+<g id="erd-link-garment-to-category-30" class="erd-link erd-link-M"><path id="erd-link-garment-to-category-30-line" d="M630 818 L590 818" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-garment_tag-to-tag-31" class="erd-link erd-link-M"><path id="erd-link-garment_tag-to-tag-31-line" d="M925 590 L925 526" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-garment_tag-to-garment-32" class="erd-link erd-link-M"><path id="erd-link-garment_tag-to-garment-32-line" d="M970 640 L970 720 L890 720" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-outfit_tag-to-tag-33" class="erd-link erd-link-M"><path id="erd-link-outfit_tag-to-tag-33-line" d="M1070 880 L1070 498 L960 498" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-outfit_tag-to-outfit-34" class="erd-link erd-link-M"><path id="erd-link-outfit_tag-to-outfit-34-line" d="M1005 905 L850 905 L850 1000" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-ai_job-to-garment-35" class="erd-link erd-link-O"><path id="erd-link-ai_job-to-garment-35-line" d="M1120 526 L1120 780 L890 780" marker-end="url(#erd-arrow-O)"/></g>
+<g id="erd-link-ai_job-to-outfit-36" class="erd-link erd-link-O"><path id="erd-link-ai_job-to-outfit-36-line" d="M1160 526 L1160 1020 L880 1020" marker-end="url(#erd-arrow-O)"/></g>
+<g id="erd-link-outfit-to-ai_job-37" class="erd-link erd-link-O"><path id="erd-link-outfit-to-ai_job-37-line" d="M880 1045 L1190 1045 L1190 526" marker-end="url(#erd-arrow-O)"/><rect id="erd-link-outfit-to-ai_job-37-label-bg" class="erd-link-label-bg" x="1000.3" y="1036" width="69.4" height="18" rx="4"/><text id="erd-link-outfit-to-ai_job-37-label" class="erd-link-label" x="1035" y="1049" text-anchor="middle">ai_job_id</text></g>
+<g id="erd-link-outfit_item-to-garment-38" class="erd-link erd-link-M"><path id="erd-link-outfit_item-to-garment-38-line" d="M760 905 L760 860" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-outfit_item-to-outfit-39" class="erd-link erd-link-M"><path id="erd-link-outfit_item-to-outfit-39-line" d="M760 955 L760 1000" marker-end="url(#erd-arrow-M)"/></g>
+<g id="erd-link-image_tag-to-image-40" class="erd-link erd-link-D"><path id="erd-link-image_tag-to-image-40-line" d="M560 498 L510 498" marker-end="url(#erd-arrow-D)"/></g>
+<g id="erd-link-image_tag-to-tag-41" class="erd-link erd-link-D"><path id="erd-link-image_tag-to-tag-41-line" d="M710 498 L840 498" marker-end="url(#erd-arrow-D)"/></g>
+</g>
+<g id="erd-tables">
+<g id="erd-table-session" class="erd-table erd-group-identity"><rect id="erd-table-box-session" x="360" y="70" width="120" height="56" rx="10"/><text id="erd-table-name-session" x="420" y="103" text-anchor="middle">session</text></g>
+<g id="erd-table-auth_identifier" class="erd-table erd-group-identity"><rect id="erd-table-box-auth_identifier" x="510" y="70" width="140" height="56" rx="10"/><text id="erd-table-name-auth_identifier" x="580" y="103" text-anchor="middle">auth_identifier</text></g>
+<g id="erd-table-credential" class="erd-table erd-group-identity"><rect id="erd-table-box-credential" x="680" y="70" width="120" height="56" rx="10"/><text id="erd-table-name-credential" x="740" y="103" text-anchor="middle">credential</text></g>
+<g id="erd-table-persona" class="erd-table erd-group-ai"><rect id="erd-table-box-persona" x="850" y="70" width="120" height="56" rx="10"/><text id="erd-table-name-persona" x="910" y="103" text-anchor="middle">persona</text></g>
+<g id="erd-table-subscription" class="erd-table erd-group-ai"><rect id="erd-table-box-subscription" x="1010" y="70" width="130" height="56" rx="10"/><text id="erd-table-name-subscription" x="1075" y="103" text-anchor="middle">subscription</text></g>
+<g id="erd-table-plan" class="erd-table erd-group-ai"><rect id="erd-table-box-plan" x="1190" y="70" width="110" height="56" rx="10"/><text id="erd-table-name-plan" x="1245" y="103" text-anchor="middle">plan</text></g>
+<g id="erd-table-user_account" class="erd-table erd-group-identity"><rect id="erd-table-box-user_account" x="340" y="240" width="900" height="100" rx="26"/><text id="erd-table-name-user_account" x="790" y="295" text-anchor="middle">user_account</text></g>
+<g id="erd-table-calendar_entry" class="erd-table erd-group-outfit"><rect id="erd-table-box-calendar_entry" x="110" y="470" width="160" height="56" rx="10"/><text id="erd-table-name-calendar_entry" x="190" y="503" text-anchor="middle">calendar_entry</text></g>
+<g id="erd-table-image" class="erd-table erd-group-closet"><rect id="erd-table-box-image" x="370" y="470" width="140" height="56" rx="10"/><text id="erd-table-name-image" x="440" y="503" text-anchor="middle">image</text></g>
+<g id="erd-table-image_tag" class="erd-table erd-group-identity"><rect id="erd-table-box-image_tag" x="560" y="470" width="150" height="56" rx="10"/><text id="erd-table-name-image_tag" x="635" y="503" text-anchor="middle">image_tag (view)</text></g>
+<g id="erd-table-tag" class="erd-table erd-group-closet"><rect id="erd-table-box-tag" x="840" y="470" width="120" height="56" rx="10"/><text id="erd-table-name-tag" x="900" y="503" text-anchor="middle">tag</text></g>
+<g id="erd-table-ai_job" class="erd-table erd-group-ai"><rect id="erd-table-box-ai_job" x="1090" y="470" width="120" height="56" rx="10"/><text id="erd-table-name-ai_job" x="1150" y="503" text-anchor="middle">ai_job</text></g>
+<g id="erd-table-credit_ledger" class="erd-table erd-group-ai"><rect id="erd-table-box-credit_ledger" x="1290" y="470" width="130" height="56" rx="10"/><text id="erd-table-name-credit_ledger" x="1355" y="503" text-anchor="middle">credit_ledger</text></g>
+<g id="erd-table-garment" class="erd-table erd-group-closet"><rect id="erd-table-box-garment" x="630" y="640" width="260" height="220" rx="26"/><text id="erd-table-name-garment" x="760" y="755" text-anchor="middle">garment</text></g>
+<g id="erd-table-category" class="erd-table erd-group-closet"><rect id="erd-table-box-category" x="470" y="790" width="120" height="56" rx="10"/><text id="erd-table-name-category" x="530" y="823" text-anchor="middle">category</text></g>
+<g id="erd-table-garment_tag" class="erd-table erd-group-closet"><rect id="erd-table-box-garment_tag" x="905" y="590" width="130" height="50" rx="10"/><text id="erd-table-name-garment_tag" x="970" y="620" text-anchor="middle">garment_tag</text></g>
+<g id="erd-table-outfit_item" class="erd-table erd-group-outfit"><rect id="erd-table-box-outfit_item" x="700" y="905" width="120" height="50" rx="10"/><text id="erd-table-name-outfit_item" x="760" y="935" text-anchor="middle">outfit_item</text></g>
+<g id="erd-table-outfit" class="erd-table erd-group-outfit"><rect id="erd-table-box-outfit" x="640" y="1000" width="240" height="64" rx="10"/><text id="erd-table-name-outfit" x="760" y="1037" text-anchor="middle">outfit</text></g>
+<g id="erd-table-outfit_tag" class="erd-table erd-group-outfit"><rect id="erd-table-box-outfit_tag" x="1005" y="880" width="130" height="50" rx="10"/><text id="erd-table-name-outfit_tag" x="1070" y="910" text-anchor="middle">outfit_tag</text></g>
+<g id="erd-table-ban" class="erd-table erd-group-admin"><rect id="erd-table-box-ban" x="1480" y="170" width="140" height="56" rx="10"/><text id="erd-table-name-ban" x="1550" y="203" text-anchor="middle">ban</text></g>
+<g id="erd-table-staff_account" class="erd-table erd-group-admin"><rect id="erd-table-box-staff_account" x="1480" y="300" width="140" height="56" rx="10"/><text id="erd-table-name-staff_account" x="1550" y="333" text-anchor="middle">staff_account</text></g>
+<g id="erd-table-ban_identifier" class="erd-table erd-group-admin"><rect id="erd-table-box-ban_identifier" x="1680" y="170" width="150" height="56" rx="10"/><text id="erd-table-name-ban_identifier" x="1755" y="203" text-anchor="middle">ban_identifier</text></g>
+<g id="erd-table-staff_session" class="erd-table erd-group-outfit"><rect id="erd-table-box-staff_session" x="1680" y="300" width="150" height="56" rx="10"/><text id="erd-table-name-staff_session" x="1755" y="333" text-anchor="middle">staff_session</text></g>
+<g id="erd-table-audit_log" class="erd-table erd-group-admin"><rect id="erd-table-box-audit_log" x="1700" y="70" width="130" height="56" rx="10"/><text id="erd-table-name-audit_log" x="1765" y="103" text-anchor="middle">audit_log</text></g>
+</g>
+<g id="erd-legend"><rect id="erd-legend-box" class="erd-legend-box" x="1310" y="600" width="550" height="510" rx="40"/>
+<text id="erd-legend-groups-title" class="erd-legend-title" x="1350" y="652">LEGEND — table groups</text>
+<g id="erd-legend-group-identity" class="erd-table erd-group-identity"><rect id="erd-legend-group-box-identity" x="1350" y="672" width="470" height="44" rx="6"/><text id="erd-legend-group-name-identity" class="erd-legend-group-name" x="1364" y="690">IDENTITY &amp; AUTH</text><text id="erd-legend-group-tables-identity" class="erd-legend-group-tables" x="1364" y="706">user_account · credential · auth_identifier · session</text></g>
+<g id="erd-legend-group-closet" class="erd-table erd-group-closet"><rect id="erd-legend-group-box-closet" x="1350" y="726" width="470" height="44" rx="6"/><text id="erd-legend-group-name-closet" class="erd-legend-group-name" x="1364" y="744">CLOSET</text><text id="erd-legend-group-tables-closet" class="erd-legend-group-tables" x="1364" y="760">garment · category · tag · garment_tag · image</text></g>
+<g id="erd-legend-group-outfit" class="erd-table erd-group-outfit"><rect id="erd-legend-group-box-outfit" x="1350" y="780" width="470" height="44" rx="6"/><text id="erd-legend-group-name-outfit" class="erd-legend-group-name" x="1364" y="798">OUTFITS &amp; PLANNING</text><text id="erd-legend-group-tables-outfit" class="erd-legend-group-tables" x="1364" y="814">outfit · outfit_item · outfit_tag · calendar_entry</text></g>
+<g id="erd-legend-group-ai" class="erd-table erd-group-ai"><rect id="erd-legend-group-box-ai" x="1350" y="834" width="470" height="44" rx="6"/><text id="erd-legend-group-name-ai" class="erd-legend-group-name" x="1364" y="852">AI · CREDITS · BILLING</text><text id="erd-legend-group-tables-ai" class="erd-legend-group-tables" x="1364" y="868">ai_job · persona · credit_ledger · subscription · plan</text></g>
+<g id="erd-legend-group-admin" class="erd-table erd-group-admin"><rect id="erd-legend-group-box-admin" x="1350" y="888" width="470" height="44" rx="6"/><text id="erd-legend-group-name-admin" class="erd-legend-group-name" x="1364" y="906">ADMIN · STAFF · MODERATION</text><text id="erd-legend-group-tables-admin" class="erd-legend-group-tables" x="1364" y="922">staff_account · audit_log · ban · ban_identifier</text></g>
+<text id="erd-legend-connections-title" class="erd-legend-title" x="1350" y="980">LEGEND — connections</text>
+<g id="erd-legend-connection-M" class="erd-link erd-link-M"><path id="erd-legend-connection-line-M" d="M1350 1008 L1420 1008" marker-end="url(#erd-arrow-M)"/><text id="erd-legend-connection-text-M" class="erd-legend-text" x="1436" y="1012">Mandatory FK (NOT NULL) — child must have parent</text></g>
+<g id="erd-legend-connection-O" class="erd-link erd-link-O"><path id="erd-legend-connection-line-O" d="M1350 1034 L1420 1034" marker-end="url(#erd-arrow-O)"/><text id="erd-legend-connection-text-O" class="erd-legend-text" x="1436" y="1038">Optional FK (nullable / ON DELETE SET NULL)</text></g>
+<g id="erd-legend-connection-D" class="erd-link erd-link-D"><path id="erd-legend-connection-line-D" d="M1350 1060 L1420 1060" marker-end="url(#erd-arrow-D)"/><text id="erd-legend-connection-text-D" class="erd-legend-text" x="1436" y="1064">Logical link — no FK constraint</text></g>
+<g id="erd-legend-connection-S" class="erd-link erd-link-S"><path id="erd-legend-connection-line-S" d="M1350 1086 L1420 1086" marker-end="url(#erd-arrow-S)"/><text id="erd-legend-connection-text-S" class="erd-legend-text" x="1436" y="1090">Self-reference (row → same table)</text></g></g>
+</svg></div>
+<figcaption id="erd-caption">Attaire database — 23 core tables and one view. Arrows point from the table holding the foreign key to the table it references.</figcaption>
+</figure></main></body></html>

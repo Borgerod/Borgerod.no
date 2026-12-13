@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Attaire - [maps] Structure map</title><style>:root{color-scheme:dark}html,body{margin:0;background:#121212;scrollbar-width:none}body::-webkit-scrollbar{display:none}#structure-map{margin:0;padding:24px;font:min(14px,1.12vw)/1.45 "Cascadia Code",Consolas,Menlo,monospace;white-space:pre;overflow:hidden;color:#e6e6e6}.map-tree{color:#5a6472}.map-dir{color:#8ab4f8;font-weight:700}.map-file{color:#e6e6e6}.map-note{color:#8b949e}</style></head><body><pre id="structure-map"><span class="map-tree"></span><span class="map-dir">attaire/</span><span class="map-note">                            working folder, not a repo</span>
+<span class="map-tree">├── </span><span class="map-file">CLAUDE.md</span><span class="map-note">                       folder-level agent notes; imports shared/CLAUDE.md</span>
+<span class="map-tree">├── </span><span class="map-file">knowledge.yaml</span><span class="map-note">                  KCP manifest indexing everything below</span>
+<span class="map-tree">├── </span><span class="map-file">LEARNINGS.md</span><span class="map-note">                    session learnings log</span>
+<span class="map-tree">├── </span><span class="map-file">.mcp.json</span><span class="map-note">                       project MCP servers: heroui-react, next-devtools</span>
+<span class="map-tree">├── </span><span class="map-file">package.json</span><span class="map-note">                    the commit / merge-dev / publish scripts</span>
+<span class="map-tree"></span><span class="map-file">│</span>
+<span class="map-tree">├── </span><span class="map-dir">.github/</span><span class="map-note">                        org repo Attaire/.github — PUBLIC, only what GitHub reads</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">.github/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">ISSUE_TEMPLATE/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">PULL_REQUEST_TEMPLATE.md</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">dependabot.yml</span>
+<span class="map-tree">│   │   └── </span><span class="map-dir">workflows/</span><span class="map-note">              reusable ci, commit-rules, security; every repo calls them @production</span>
+<span class="map-tree">│   ├── </span><span class="map-file">CODE_OF_CONDUCT.md</span>
+<span class="map-tree">│   ├── </span><span class="map-file">CONTRIBUTING.md</span>
+<span class="map-tree">│   ├── </span><span class="map-file">SECURITY.md</span>
+<span class="map-tree">│   └── </span><span class="map-file">SUPPORT.md</span>
+<span class="map-tree"></span><span class="map-file">│</span>
+<span class="map-tree">├── </span><span class="map-dir">shared/</span><span class="map-note">                         @attaire/shared — the contracts and the org config</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">src/</span><span class="map-note">                        contracts only; zod allowed, nothing server-side</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">types/</span><span class="map-note">                  z.infer of every schema</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">schemas/</span><span class="map-note">                Zod wire schemas, both sides of the call</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">client/</span><span class="map-note">                 typed fetch; routes.ts is the single URL surface</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">i18n/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-file">locale.ts</span>
+<span class="map-tree">│   │   │   └── </span><span class="map-dir">messages/</span>
+<span class="map-tree">│   │   │       ├── </span><span class="map-file">en.ts</span>
+<span class="map-tree">│   │   │       └── </span><span class="map-file">nb.ts</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">constants/</span><span class="map-note">              every closed value set</span>
+<span class="map-tree">│   │   └── </span><span class="map-file">index.ts</span><span class="map-note">                the public surface</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">scripts/</span><span class="map-note">                    org tooling, published as files, never built</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">commit-pattern.mjs</span><span class="map-note">      THE commit grammar</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">structure.mjs</span><span class="map-note">           THE folder shape; check-structure.mjs reads it</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">check-version.mjs</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">commit.mjs · merge-dev.mjs · publish.mjs · publish-package.mjs · lib.mjs</span>
+<span class="map-tree">│   │   └── </span><span class="map-file">openapi.ts</span><span class="map-note">              regenerates docs/api/openapi.yaml</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">husky/</span><span class="map-note">                      canonical hook bodies the app repos' .husky/ files call</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">deploy/</span>
+<span class="map-tree">│   │   └── </span><span class="map-file">app.yaml</span><span class="map-note">                DigitalOcean App Platform spec</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">tests/</span>
+<span class="map-tree">│   ├── </span><span class="map-file">CLAUDE.md</span><span class="map-note">                   THE shared agent contract</span>
+<span class="map-tree">│   ├── </span><span class="map-file">tsconfig.base.json · tsconfig.build.json</span>
+<span class="map-tree">│   ├── </span><span class="map-file">eslint.config.mjs · prettier.config.mjs · commitlint.config.js</span>
+<span class="map-tree">│   └── </span><span class="map-file">package.json</span>
+<span class="map-tree"></span><span class="map-file">│</span>
+<span class="map-tree">├── </span><span class="map-dir">api/</span><span class="map-note">                            Hono + Drizzle (Neon Postgres) + Zod; owns the DB and every AI key</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">src/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">index.ts</span><span class="map-note">                entry</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">app.ts</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">config/</span>
+<span class="map-tree">│   │   │   └── </span><span class="map-file">env.ts</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">db/</span><span class="map-note">                     never leaves the api</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-file">client.ts</span><span class="map-note">           only *.repo.ts may import it</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">schema/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">migrations/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-file">migrate.ts</span>
+<span class="map-tree">│   │   │   └── </span><span class="map-file">seed.ts</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">modules/</span><span class="map-note">                one folder per domain: &lt;name>.routes.ts · &lt;name>.service.ts · &lt;name>.repo.ts</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">admin/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">ai/</span><span class="map-note">                 vendor-neutral AI seam</span>
+<span class="map-tree">│   │   │   │   ├── </span><span class="map-dir">providers/</span><span class="map-note">      anthropic, grok, gradio, runpod</span>
+<span class="map-tree">│   │   │   │   └── </span><span class="map-file">registry.ts</span><span class="map-note">     picks a provider per job</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">auth/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">billing/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">calendar/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">gaps/</span><span class="map-note">               closet gaps and trends</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">garments/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">gdpr/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">inspiration/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">marketplace/</span><span class="map-note">        suggested buys, Tise</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">outfits/</span>
+<span class="map-tree">│   │   │   │   └── </span><span class="map-dir">engine/</span><span class="map-note">         the one outfit engine</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">pantone/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">persona/</span><span class="map-note">            who the user is; the AIs read through read.ts</span>
+<span class="map-tree">│   │   │   │   ├── </span><span class="map-dir">calibration/</span>
+<span class="map-tree">│   │   │   │   ├── </span><span class="map-dir">lexicon/</span>
+<span class="map-tree">│   │   │   │   └── </span><span class="map-dir">sources/</span>
+<span class="map-tree">│   │   │   │       ├── </span><span class="map-dir">app/</span><span class="map-note">        in-app estimators</span>
+<span class="map-tree">│   │   │   │       └── </span><span class="map-dir">google/</span><span class="map-note">     Data Portability ingest</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">places/</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">storage/</span>
+<span class="map-tree">│   │   │   │   └── </span><span class="map-dir">providers/</span><span class="map-note">      local, r2, s3</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">users/</span>
+<span class="map-tree">│   │   │   └── </span><span class="map-file">index.ts</span><span class="map-note">            assembles the v1 router</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">middleware/</span><span class="map-note">             auth, error, locale, logging, rate-limit, staff-auth, validate</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">lib/</span><span class="map-note">                    session-token, sigv4, storage-token, totp, weather</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">workers/</span><span class="map-note">                cron.routes.ts + erase-users, persona, purge-images, sets-mining, trend-scrape</span>
+<span class="map-tree">│   │   └── </span><span class="map-dir">types/</span>
+<span class="map-tree">│   │       └── </span><span class="map-file">context.ts</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">tests/</span><span class="map-note">                      mirrors src/; fixtures in tests/fixtures/</span>
+<span class="map-tree">│   ├── </span><span class="map-file">Dockerfile</span>
+<span class="map-tree">│   ├── </span><span class="map-file">drizzle.config.ts</span>
+<span class="map-tree">│   ├── </span><span class="map-file">.env.example</span>
+<span class="map-tree">│   └── </span><span class="map-file">package.json</span>
+<span class="map-tree"></span><span class="map-file">│</span>
+<span class="map-tree">├── </span><span class="map-dir">web/</span><span class="map-note">                            Next.js 16 customer app, port 3000 — no src/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">app/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">[lang]/</span><span class="map-note">                 (marketing), app, demo, builder, log-in, sign-up, auth, checkout</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">api/</span><span class="map-note">                    exactly three BFF handlers</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">v1/[...path]/</span><span class="map-note">       httpOnly cookie to bearer header</span>
+<span class="map-tree">│   │   │   ├── </span><span class="map-dir">auth/vipps/token/</span><span class="map-note">   holds the client secret</span>
+<span class="map-tree">│   │   │   └── </span><span class="map-dir">weather/</span><span class="map-note">            MET Norway User-Agent</span>
+<span class="map-tree">│   │   └── </span><span class="map-file">providers.tsx</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">components/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">ui/</span><span class="map-note">                     presentational, no data fetching</span>
+<span class="map-tree">│   │   └── </span><span class="map-dir">features/&lt;domain>/</span><span class="map-note">      ai, auth, billing, calendar, closet, demo, home, inspiration,</span>
+<span class="map-tree">│   │                               </span><span class="map-file">marketplace, nav, outfit-builder, persona, users, weather</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">lib/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">api.ts</span><span class="map-note">                  the ONE configured @attaire/shared client</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">env.ts</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">auth/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">i18n/</span><span class="map-note">                   locale config and dictionary loader; strings live in shared</span>
+<span class="map-tree">│   │   └── </span><span class="map-dir">utils/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">hooks/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">styles/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">globals.css</span>
+<span class="map-tree">│   │   └── </span><span class="map-dir">themes/</span><span class="map-note">                 the accent themes</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">public/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">tests/</span><span class="map-note">                      mirrors app/</span>
+<span class="map-tree">│   ├── </span><span class="map-file">proxy.ts</span>
+<span class="map-tree">│   ├── </span><span class="map-file">next.config.ts · postcss.config.mjs · vitest.config.ts</span>
+<span class="map-tree">│   ├── </span><span class="map-file">.env.example</span>
+<span class="map-tree">│   └── </span><span class="map-file">package.json</span>
+<span class="map-tree"></span><span class="map-file">│</span>
+<span class="map-tree">├── </span><span class="map-dir">admin/</span><span class="map-note">                          Next.js 16 staff app, port 3001 — same shape as web, no src/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">app/</span><span class="map-note">                        English only, no [lang]: ai, billing, compliance, config, customers,</span>
+<span class="map-tree">│   │                               </span><span class="map-file">denied, docs, financials, login, plans, profile, settings, staff, support, trends</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">components/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">ui/</span>
+<span class="map-tree">│   │   │   └── </span><span class="map-dir">shell/</span>
+<span class="map-tree">│   │   └── </span><span class="map-dir">features/</span>
+<span class="map-tree">│   │       ├── </span><span class="map-dir">demo/</span>
+<span class="map-tree">│   │       └── </span><span class="map-dir">docs/</span><span class="map-note">               diagram/, schema/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">lib/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">api.ts</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">env.ts</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">auth/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-dir">docs/</span>
+<span class="map-tree">│   │   └── </span><span class="map-dir">utils/</span>
+<span class="map-tree">│   │       └── </span><span class="map-dir">docs/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">hooks/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">styles/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">public/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">generated/</span>
+<span class="map-tree">│   │   └── </span><span class="map-dir">maps/</span><span class="map-note">                   machine-written by the map-generation workflow; never hand-edit</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">tests/</span>
+<span class="map-tree">│   ├── </span><span class="map-file">middleware.ts</span>
+<span class="map-tree">│   ├── </span><span class="map-file">AGENTS.md</span><span class="map-note">                   Next.js managed block</span>
+<span class="map-tree">│   ├── </span><span class="map-file">next.config.ts · postcss.config.mjs · vitest.config.ts</span>
+<span class="map-tree">│   └── </span><span class="map-file">package.json</span>
+<span class="map-tree"></span><span class="map-file">│</span>
+<span class="map-tree">├── </span><span class="map-dir">mobile/</span><span class="map-note">                         Expo SDK 54 (pinned) + Expo Router + Uniwind; skeleton, no src/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">app/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">components/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">hooks/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">lib/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">api.ts</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">auth.ts</span>
+<span class="map-tree">│   │   └── </span><span class="map-file">storage.ts</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">assets/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">types/</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">plugins/</span><span class="map-note">                    Expo config plugins</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">tests/</span>
+<span class="map-tree">│   ├── </span><span class="map-file">app.config.ts · app.json · eas.json · metro.config.cjs · expo-env.d.ts</span>
+<span class="map-tree">│   └── </span><span class="map-file">package.json</span>
+<span class="map-tree"></span><span class="map-file">│</span>
+<span class="map-tree">├── </span><span class="map-dir">ai/</span><span class="map-note">                             Python inference service, port 8100, deployed to RunPod</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">serve/</span>
+<span class="map-tree">│   │   ├── </span><span class="map-file">main.py</span><span class="map-note">                 FastAPI entry</span>
+<span class="map-tree">│   │   └── </span><span class="map-file">outfit.py</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">tryon-worker/</span><span class="map-note">               IDM-VTON RunPod handler, kept but unused</span>
+<span class="map-tree">│   ├── </span><span class="map-dir">samples/</span>
+<span class="map-tree">│   ├── </span><span class="map-file">Dockerfile</span>
+<span class="map-tree">│   └── </span><span class="map-file">requirements.txt</span>
+<span class="map-tree"></span><span class="map-file">│</span>
+<span class="map-tree">└── </span><span class="map-dir">docs/</span><span class="map-note">                           markdown only; eight folders, everything has a home in one</span>
+<span class="map-tree">    ├── </span><span class="map-file">README.md</span><span class="map-note">                   product spec and the ONLY roadmap/TODO list</span>
+<span class="map-tree">    ├── </span><span class="map-dir">architecture/</span><span class="map-note">               overview.md, draw.io diagrams, vision, naming, subscription plans</span>
+<span class="map-tree">    │   ├── </span><span class="map-dir">ai/</span><span class="map-note">                     model choices, persona and try-on plans</span>
+<span class="map-tree">    │   ├── </span><span class="map-dir">brand/</span><span class="map-note">                  logo master, icon generator</span>
+<span class="map-tree">    │   └── </span><span class="map-file">structure.md</span><span class="map-note">            this map</span>
+<span class="map-tree">    ├── </span><span class="map-dir">adr/</span><span class="map-note">                        decision records</span>
+<span class="map-tree">    ├── </span><span class="map-dir">api/</span>
+<span class="map-tree">    │   └── </span><span class="map-file">openapi.yaml</span><span class="map-note">            generated by `pnpm openapi` in shared</span>
+<span class="map-tree">    ├── </span><span class="map-dir">db/</span><span class="map-note">                         ERD, schema.sql, conventions</span>
+<span class="map-tree">    ├── </span><span class="map-dir">guides/</span><span class="map-note">                     setup, contributing, branching, versioning, scripts, mobile, e2e, maps</span>
+<span class="map-tree">    ├── </span><span class="map-dir">plans/</span><span class="map-note">                      work plans, open and closed; not a roadmap</span>
+<span class="map-tree">    ├── </span><span class="map-dir">runbooks/</span><span class="map-note">                   deploy, rollback, incidents, secrets</span>
+<span class="map-tree">    └── </span><span class="map-dir">scripts/</span><span class="map-note">                    this repo's own tooling</span></pre></body></html>

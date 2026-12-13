@@ -2,20 +2,20 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { Card, cn } from "@heroui/react";
+import { Card, cn, Separator } from "@heroui/react";
 import { Button } from "@heroui/react";
+import { useLightbox } from "@/app/components/content.components/Lightbox";
 
 export default function PhotoPreview({
   assets,
-  slug,
+  caption,
 }: {
   assets: string[];
-  slug: string;
+  caption: string;
 }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const openLightbox = useLightbox(assets, caption);
   if (!assets.length) return null; // job without images yet
-  const filename = assets[selectedIndex].split("/").pop();
 
   return (
     <Card
@@ -31,9 +31,12 @@ export default function PhotoPreview({
         "md:glass",
       )}
     >
-      <Link
-        id="main-preview — clicking opens carousel"
-        href={`/work-experience/job/${slug}/photo/${filename}`}
+      <Separator variant="tertiary" className="md:hidden" />
+      <h3 className="text-lg font-semibold mb-3 md:hidden">Showcase</h3>
+      <button
+        type="button"
+        id="main-preview — clicking opens lightbox"
+        onClick={() => openLightbox(selectedIndex)}
         className={cn(
           "relative w-full overflow-hidden rounded-lg block",
           "transition-transform duration-200 hover:scale-[1.02]",
@@ -44,6 +47,7 @@ export default function PhotoPreview({
           src={assets[selectedIndex]}
           alt={`Preview ${selectedIndex + 1}`}
           fill
+          preload
           className="object-cover hover:brightness-90"
         />
         <div
@@ -54,7 +58,7 @@ export default function PhotoPreview({
         >
           {selectedIndex + 1} / {assets.length}
         </div>
-      </Link>
+      </button>
 
       <div
         id="thumbnail-strip"
