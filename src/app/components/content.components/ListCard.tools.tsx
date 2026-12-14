@@ -18,7 +18,7 @@ export default function ToolCard({
         "sm:glass-white",
         "px-0",
         "sm:px-5",
-        "sm:py-3",
+        // top/bottom padding = card padding (from .card), so the title lines up with the expand button
         "sm:gap-1",
         className,
         "",

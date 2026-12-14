@@ -48,14 +48,16 @@ function ExpandButton({
       variant="tertiary"
       className={cn(
         "hidden md:flex",
-        // size-6 = title line height (leading-6); top/right = card padding (sm:py-3 sm:px-5)
-        "absolute top-3 right-5",
+        // size-6 = title line height (leading-6)
+        // top/right = card padding, same as the card title and #word-history toggle
+        "absolute top-card right-card",
         // "!" is needed: the Button's own size and colour rules win over plain classes
         "size-6! min-w-0 p-0",
         // icon only: no background in any state
         "bg-transparent! text-glass-black! hover:text-foreground!",
         // hidden until the card is hovered; always visible for keyboard focus and touch screens
-        "opacity-0 transition-opacity",
+        "opacity-0 transition", // transition: opacity + hover scale
+        "hover:scale-105", // grow whole button on hover
         "group-hover/list:opacity-100",
         "focus-visible:opacity-100",
         "pointer-coarse:opacity-100",

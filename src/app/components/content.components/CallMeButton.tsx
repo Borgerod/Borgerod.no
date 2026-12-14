@@ -42,6 +42,8 @@ export default function CallMeButton() {
           variant="tertiary"
           className={cn(
             "bg-glass-gray-dark hover:bg-glass-gray-dark-hover",
+            "rounded-card-inset", // inner corner: card corner - card padding
+            "transition hover:scale-105", // grow whole button on hover
             "text-sm",
             "font-thin",
             "lg:min-w-10",

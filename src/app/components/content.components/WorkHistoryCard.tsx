@@ -97,7 +97,8 @@ export default function WorkHistoryCard({ className }: ComponentBaseProps) {
             >
               <div
                 id="date-col"
-                className="text-normal md:text-[9px] md:text-accent-foreground/90 text-primary  self-start font-normal md:font-thin text-nowrap w-fit sm:mr-2"
+                className="text-normal md:text-[9px] md:text-accent-foreground/90 text-primary  self-start font-normal md:font-thin w-fit sm:mr-[clamp(0.125rem,1vw,0.5rem)]"
+                /* dynamic: gap shrinks with width; when still too tight the end date wraps under the start date (spans stay nowrap) */
               >
                 <span className="text-nowrap">{job.period.start}</span>
                 <span className="text-nowrap"> -</span>
@@ -162,6 +163,7 @@ export default function WorkHistoryCard({ className }: ComponentBaseProps) {
                     "w-fit",
                     // "md:px-1 md:py-2",
                     "md:w-5",
+                    "transition hover:scale-105", // grow whole button on hover
                     "lg:w-fit",
 
                     /* 

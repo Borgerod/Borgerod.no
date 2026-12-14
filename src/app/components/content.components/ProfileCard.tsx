@@ -15,9 +15,8 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
     <Card
       id="profile-card"
       className={cn(
-        "gap-1",
-        "2xl:gap-2",
         "gap-5",
+        "md:gap-1", // small fixed gap; extra space is spread inside #bio-row
 
         "left-0",
         "w-full",
@@ -142,37 +141,34 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
           "row-span-1",
           "md:col-span-",
           "md:row-span-2",
+          // dynamic spacing: free space spreads around paragraphs, shrinks to the base gap when tight
+          "md:justify-evenly",
+          "gap-4", // same as the old blank line between paragraphs
+          "md:gap-1", // minimum gap when tight
           "",
           "",
         )}
       >
-        <p className="font-light">
-          With a broad knowledge within
+        <p id="bio-intro-paragraph" className="font-light">
+          With a broad knowledge in
           <span className="text-green-dark"> development</span> and
-          <span className="text-green-dark"> business</span>, that
-          stretches over statistics, marketing and design; makes me the perfect
-          fit for your company.
-          <br />
-          <br />A <span className="text-green-dark">
-            diligent
-          </span>{" "}
-          worker that strives for flourishing profit margins,
-          {/* <span className="text-green-dark"> committed </span> */}
-          <span className="text-green-dark"> eager </span>
-          to make a meaningful impact and grow alongside your team.
-          {/* As a social man, I wish to build relations,   */}
-          {/* As an aspiring family man, I seek the stability of a long term */}
-          As someone who plans for the long run, I seek the stability of a long
-          term employment. Social by nature, I love building lasting
-          connections. Life is better in good company.
-          <br />
-          <br />
+          <span className="text-green-dark"> business</span>, spanning
+          statistics, marketing and design, I am the perfect fit for your
+          company.
         </p>
-        <p className="tracking-wide font-light text-green-dark">
+        <p id="bio-worker-paragraph" className="font-light">
+          A <span className="text-green-dark">diligent</span> worker,
+          <span className="text-green-dark"> eager </span>
+          to make a meaningful impact and grow alongside your team. Planning
+          for the long run, I seek the stability of long-term employment.
+          Social by nature, I thrive on building lasting connections. Life is
+          better in good company.
+        </p>
+        <p id="bio-closing-paragraph" className="tracking-wide font-light text-green-dark">
           So, with{" "}
           <span className="text-green-dark">good solutions</span>{" "}
-          and <span className="text-green-dark">driven vigor</span>,
-          I am confident that I am the one you are looking for.
+          and a <span className="text-green-dark">driven vigor</span>,
+          I am confident I am the one you are looking for.
         </p>
       </Card.Content>
 
@@ -203,6 +199,8 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
           isIconOnly
           className={cn(
             "bg-glass-gray-dark hover:bg-glass-gray-dark-hover",
+            "rounded-card-inset", // inner corner: card corner - card padding
+            "transition hover:scale-105", // grow whole button on hover
             "text-accent-foreground", //*due to the thin weight, the color of "text-accent-foreground" visually looks identical to "text-accent-foreground-muted"
             "text-sm!",
             "font-light",

@@ -2,7 +2,6 @@
 import { ComponentBaseProps, ProjectItem } from "@/lib/types";
 import { cn } from "@heroui/react";
 import { Card } from "@heroui/react";
-import { Separator } from "@heroui/react";
 import projects from "@data/projects.json";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,7 +56,6 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
           Portfolio
         </Card.Title>
       </Card.Header>
-      <Separator variant="secondary" className="pb-0" />
 
       <Card.Content
         id="project container grid"

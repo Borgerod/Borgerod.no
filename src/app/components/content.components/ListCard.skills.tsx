@@ -19,7 +19,7 @@ export default function SkillCard({
         "sm:glass-white",
         "px-0",
         "sm:px-5",
-        "sm:py-3",
+        // top/bottom padding = card padding (from .card), so the title lines up with the expand button
         "sm:gap-1",
         // not a fan of static values but switching between hard and soft skills made both ListCards expand which was annoying to look at.
         "sm:h-76",
