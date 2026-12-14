@@ -41,17 +41,26 @@ export default function RepoRef({ className }: ComponentBaseProps) {
         "md:outline-none",
         "md:flex",
         "md:fixed",
-
+        "flex-col",
         "",
         "",
         className,
       )}
     >
-      <Card.Header className="text-accent-foreground-muted text-nowrap">
-        Check out the project
+      <Card.Header
+        className={cn(
+          "text-accent-foreground-muted",
+          "text-nowrap",
+          "",
+          "",
+          "",
+        )}
+      >
+        Check out this project
       </Card.Header>
       <Card.Content
         className={cn(
+          // "flex flex-cols",
           "flex flex-row",
           "ml-auto", // keeps the buttons right-aligned when they wrap to their own line
           "gap-5",
@@ -71,14 +80,19 @@ export default function RepoRef({ className }: ComponentBaseProps) {
             size="lg"
             id={`Figma redirect`}
             className={cn(
-              "items-center",
-              "justify-center",
-              "select-none",
+              // "items-center",
+              // "justify-center",
+              // "select-none",
+              // "font-light",
+              // "md:bg-glass-green-base md:hover:bg-glass-green-base-hover",
+              // "bg-glass-gray-light hover:bg-glass-gray-dark",
+              // "text-accent-foreground",
+              // "text-shadow-accent-soft-hover",
+              // "backdrop-blur-lg",
+              "glass",
               "font-light",
-              "md:bg-glass-green-base md:hover:bg-glass-green-base-hover",
-              "bg-glass-gray-light hover:bg-glass-gray-dark",
-              "text-accent-foreground",
-              "text-shadow-accent-soft-hover",
+              "text-white",
+              "glass-offwhite hover:bg-glass-gray-light-2",
               "",
             )}
           >
@@ -93,14 +107,18 @@ export default function RepoRef({ className }: ComponentBaseProps) {
             size="lg"
             id={`github redirect`}
             className={cn(
-              "items-center",
-              "justify-center",
-              "select-none",
+              // "items-center",
+              // "justify-center",
+              // "select-none",
+              // "md:bg-glass-green-base md:hover:bg-glass-green-base-hover",
+              // "bg-glass-gray-light hover:bg-glass-gray-dark",
+              // "text-accent-foreground",
+              // "text-shadow-accent-soft-hover",
+              // "backdrop-blur-lg",
+              "glass",
               "font-light",
-              "md:bg-glass-green-base md:hover:bg-glass-green-base-hover",
-              "bg-glass-gray-light hover:bg-glass-gray-dark",
-              "text-accent-foreground",
-              "text-shadow-accent-soft-hover",
+              "text-white",
+              "glass-offwhite hover:bg-glass-gray-light-2",
               "",
             )}
           >

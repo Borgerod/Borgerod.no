@@ -7,6 +7,16 @@ import Link from "next/link";
 import { TbBrandGithubFilled } from "react-icons/tb";
 import RepoRef from "./RepoRef";
 
+// one look for every social link button.
+// grows on hover: about 4px, same as the portfolio buttons
+// (small button, so 110% here = 105% on the bigger portfolio tiles)
+const SOCIAL_BUTTON = cn(
+  "group bg-glass-gray-light hover:bg-glass-gray-dark",
+  "grid justify-center items-center content-center justify-items-center text-center",
+  "min-w-11 min-h-11 rounded-card-inset",
+  "transition hover:scale-110",
+);
+
 export default function COMPONENTNAME({ className }: ComponentBaseProps) {
   return (
     <Card
@@ -50,7 +60,7 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
           id="linkedin-button url-redirect social-button"
           href={"https://www.linkedin.com/in/borgerod/"}
           aria-label="Redirect to LinkedIn profile"
-          className="group bg-glass-gray-light hover:bg-glass-gray-dark grid justify-center items-center content-center justify-items-center text-center min-w-11 min-h-11 rounded-full"
+          className={SOCIAL_BUTTON}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -64,7 +74,7 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
           id="facebook-button url-redirect social-button"
           href={"https://www.facebook.com/aleksander.borgerod/"}
           aria-label="Redirect to Facebook profile"
-          className="group bg-glass-gray-light hover:bg-glass-gray-dark grid justify-center items-center content-center justify-items-center text-center min-w-11 min-h-11 rounded-full"
+          className={SOCIAL_BUTTON}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -78,7 +88,7 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
           id="github-button url-redirect social-button"
           href={"http://github.com/Borgerod"}
           aria-label="Redirect to GitHub profile"
-          className="group bg-glass-gray-light hover:bg-glass-gray-dark grid justify-center items-center content-center justify-items-center text-center min-w-11 min-h-11 rounded-full"
+          className={SOCIAL_BUTTON}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -92,7 +102,7 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
           id="leetcode-button url-redirect social-button"
           href={"https://leetcode.com/u/Borgerod/"}
           aria-label="Redirect to Leetcode profile"
-          className="group bg-glass-gray-light hover:bg-glass-gray-dark grid justify-center items-center content-center justify-items-center text-center min-w-11 min-h-11 rounded-full"
+          className={SOCIAL_BUTTON}
           target="_blank"
           rel="noopener noreferrer"
         >

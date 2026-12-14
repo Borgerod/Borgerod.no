@@ -26,6 +26,18 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
     return () => window.removeEventListener("resize", update);
   }, []);
 
+  /* The grid is always 2 full rows (projects + "See all"), so it has (maxProjects + 1) / 2 columns.
+     The 4 corner tiles get the inner corner (card corner - card padding), so a tile that
+     grows on hover keeps its corner and is not cut off by the grid. */
+  const columns = (maxProjects + 1) / 2;
+  const cornerOf = (index: number) =>
+    cn(
+      index === 0 && "rounded-tl-card-inset",
+      index === columns - 1 && "rounded-tr-card-inset",
+      index === columns && "rounded-bl-card-inset",
+      index === maxProjects && "rounded-br-card-inset",
+    );
+
   return (
     <Card
       id="project-display"
@@ -53,8 +65,7 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
           "bg-transparent",
           "p-0",
           "gap-1",
-          "rounded-xl",
-          "overflow-hidden",
+          "rounded-card-inset", // inner corner: card corner - card padding
           ////* grid
           "grid",
           "grid-cols-3",
@@ -67,7 +78,7 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
           "shadow-md",
         )}
       >
-        {projects.slice(0, maxProjects).map((project: ProjectItem) => (
+        {projects.slice(0, maxProjects).map((project: ProjectItem, index) => (
           <Link
             id={`${project.id} portfolio-grid-button url-redirect portfolio-page-route`}
             href={project.url}
@@ -78,7 +89,7 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
               "font-light",
               "p-2",
               "gap-0",
-              "rounded-none",
+              cornerOf(index),
               "group",
               "bg-transparent",
               "hover:shadow-md",
@@ -89,6 +100,10 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
               "inset-shadow-[1px_1px_0_0_rgb(255_255_255/0.08)]",
               "bg-linear-to-b from-white/6 to-transparent to-50%",
               "hover:bg-glass-gray-light-2-hover",
+              // grows a little on hover (same as the job page project buttons)
+              "transition",
+              "hover:scale-105",
+              "hover:z-10", // grown tile sits above its neighbours
               "grid",
               "grid-rows-2",
               "aspect-square",
@@ -153,7 +168,7 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
             "font-light",
             "p-2",
             "gap-0",
-            "rounded-none",
+            cornerOf(maxProjects),
             "group",
             "bg-transparent",
             "shadow-md",
@@ -167,6 +182,10 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
             "inset-shadow-[1px_1px_0_0_rgb(255_255_255/0.08)]",
             "bg-linear-to-b from-white/6 to-transparent to-50%",
             "hover:bg-glass-gray-light-2-hover",
+            // grows a little on hover (same as the job page project buttons)
+            "transition",
+            "hover:scale-105",
+            "hover:z-10", // grown tile sits above its neighbours
             "grid",
             "grid-rows-2",
             "",

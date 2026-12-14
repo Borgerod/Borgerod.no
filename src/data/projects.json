@@ -2,10 +2,12 @@
   {
     "id": "Attaire",
     "name": "Attaire",
+    "start": "2026-06",
+    "labels": { "who": "Hired", "type": "Web + mobile app", "code": "Private code" },
     "icon": "/assets/images/project-logos/logo_attaire.svg",
     "alt": "Attaire logo icon",
     "url": "https://github.com/Attaire",
-    "description": "AI-driven fashion platform that builds a personal style profile for each user and uses it to suggest, plan and visualise outfits. Built at Link Utvikling AS, where I am project lead and sole developer across web, mobile, admin and API. note: the repos are private, so the link goes to the GitHub organization. Demonstrates capabilities of: project lead, architecture and framework design, front-end design, LLM integration, self-hosted open-source models, vector database, data mining, data scraping, GDPR handling, shared type package across repos",
+    "description": "AI-driven fashion platform that builds a personal style profile for each user and uses it to suggest, plan and visualise outfits. Built at Link Utvikling AS, where I am project lead and sole developer across web, mobile, admin and API. note: the repos are private, so the link goes to the GitHub organization. Demonstrates capabilities of: project lead, architecture and framework design, front-end design, LLM integration, vector database, data mining, self-hosted open-source models, data scraping, GDPR handling, shared type package across repos",
     "coretool": "TypeScript | Next.js | React Native | Python",
     "subtools": [
       "Claude",
@@ -32,6 +34,8 @@
   {
     "id": "Kulturjakten",
     "name": "Kulturjakten",
+    "start": "2026-06",
+    "labels": { "who": "Hired", "type": "Mobile app", "code": "Private code" },
     "icon": "/assets/images/project-logos/logo_kulturjakten.png",
     "alt": "Kulturjakten logo icon",
     "url": "https://github.com/Svippin-AS",
@@ -51,6 +55,8 @@
   {
     "id": "ProSpector",
     "name": "ProSpector",
+    "start": "2024-04",
+    "labels": { "who": "Hired", "type": "Desktop app", "code": "Public code" },
     "icon": "/assets/images/project-logos/logo_prospector.png",
     "alt": "ProSpector logo icon",
     "url": "https://github.com/Borgerod/ProSpector",
@@ -61,6 +67,8 @@
   {
     "id": "Oppdragsmarkedet.no",
     "name": "Oppdrags-markedet",
+    "start": "2025-05",
+    "labels": { "who": "Hired", "type": "Web app", "code": "Public code" },
     "icon": "/assets/images/project-logos/logo_oppdragsmarkedet.png",
     "alt": "Oppdragsmarkedet logo icon",
     "url": "https://github.com/Borgerod/Oppdragsmarkedet.no",
@@ -71,6 +79,8 @@
   {
     "id": "Barnibus",
     "name": "Barnibus",
+    "start": "2022-06",
+    "labels": { "who": "Hired", "type": "Desktop app", "code": "Public code" },
     "icon": "/assets/images/project-logos/logo_barnibus.png",
     "alt": "Barnibus logo icon",
     "url": "https://github.com/Borgerod/Barnibus",
@@ -88,6 +98,8 @@
   {
     "id": "Telegram Survailence",
     "name": "Telegram Survailence",
+    "start": "2022-08",
+    "labels": { "who": "Hired", "type": "CLI tool", "code": "Public code" },
     "icon": "/assets/images/project-logos/logo_telegram-survailance.png",
     "alt": "Telegram Survailence logo icon",
     "url": "https://github.com/Borgerod/Telegram_surveillance",
@@ -98,16 +110,20 @@
   {
     "id": "Leetcode Submissions",
     "name": "Leetcode Submissions",
+    "start": "2022-09",
+    "labels": { "who": "Independent", "type": "Code library", "code": "Public code" },
     "icon": "/assets/images/project-logos/logo_leetcode.png",
     "alt": "Leetcode Submissions logo icon",
     "url": "https://github.com/Borgerod/leetcode_submissions",
-    "description": "Library of all my personal leetcode submisstions.  Demonstrates capabilities of: code optimization, personal coding benchmarks, Dynamic Programming, Backtracking, Divide and Conquer, QuickSelect, Monotonic Stack, Math, Hash Table, Binary Search,Greedy, Bit Manipulation, Recursion, Tree, Binary tree, Array, Strng, Sorting, Two Pointers, Simulation, Stack, Linked List, Matrix",
+    "description": "Library of all my personal leetcode submisstions.  Demonstrates capabilities of: code optimization, personal coding benchmarks, Dynamic Programming, Backtracking, Divide and Conquer, QuickSelect, Tree, Monotonic Stack, Math, Hash Table, Binary Search,Greedy, Bit Manipulation, Recursion, Binary tree, Array, Strng, Sorting, Two Pointers, Simulation, Stack, Linked List, Matrix",
     "coretool": "Python",
     "subtools": ["Typescript", "Javascript"]
   },
   {
     "id": "Proppy",
     "name": "Proppy",
+    "start": "2026-06",
+    "labels": { "who": "Hired", "type": "Web app", "code": "Private code" },
     "icon": "/assets/images/project-logos/logo_proppy.svg",
     "alt": "Proppy logo icon",
     "url": "https://github.com/proppy-property-platform",
@@ -126,6 +142,8 @@
   {
     "id": "2Do (backend focus)",
     "name": "2Do (backend focus)",
+    "start": "2026-01",
+    "labels": { "who": "Independent", "type": "Web app", "code": "Public code" },
     "icon": "/assets/images/project-logos/logo_2do.png",
     "alt": "2Do (backend focus) logo icon",
     "url": "https://github.com/Borgerod/module-4-bygg-et-api-med-express",
@@ -136,6 +154,8 @@
   {
     "id": "2Do (frontend focus)",
     "name": "2Do (fornt end focus)",
+    "start": "2025-11",
+    "labels": { "who": "Independent", "type": "Web app", "code": "Public code" },
     "icon": "/assets/images/project-logos/logo_2do.png",
     "alt": "2Do (fornt end focus) logo icon",
     "url": "https://github.com/Borgerod/react-oppgave-3",
@@ -146,6 +166,8 @@
   {
     "id": "GutenDex",
     "name": "GutenDex",
+    "start": "2025-12",
+    "labels": { "who": "Independent", "type": "Web app", "code": "Public code" },
     "icon": "/assets/images/project-logos/logo_gutendex.png",
     "alt": "GutenDex logo icon",
     "url": "https://github.com/Borgerod/react-oppgave-4",
@@ -162,6 +184,8 @@
   {
     "id": "digital resume",
     "name": "digital resume",
+    "start": "2026-01",
+    "labels": { "who": "Independent", "type": "Website", "code": "Private code" },
     "icon": "/assets/images/project-logos/logo_digital_resume.svg",
     "alt": "digital resume logo icon",
     "url": "https://github.com/Borgerod/digital-resume",
@@ -172,6 +196,8 @@
   {
     "id": "Demo business page",
     "name": "Demo business page",
+    "start": "2024-01",
+    "labels": { "who": "Independent", "type": "Website", "code": "Public code" },
     "icon": "/assets/images/project-logos/logo_demo_business_page.svg",
     "alt": "Demo business page logo icon",
     "url": "https://github.com/Borgerod/Demo_Business_Page",
@@ -182,25 +208,30 @@
   {
     "id": "Cap’n",
     "name": "Cap’n",
+    "start": "2023-08",
+    "labels": { "who": "Independent", "type": "Script", "code": "Public code" },
+    "listAfter": "2Do (frontend focus)",
     "icon": "/assets/images/project-logos/logo_captn.png",
     "alt": "Cap’n logo icon",
     "url": "https://github.com/Borgerod/business-valuation-model",
-    "description": "Evaluates marked capital of a business, based of different finance formulas (WACC) and then compares them to other competitors or similar businesses in the market. (Work in progress). Demonstrates capabilities of: more-complex math, finance knowledge,  implementation of both finance and coding, data-extraction, third-party-api",
+    "description": "Evaluates marked capital of a business, based of different finance formulas (WACC) and then compares them to other competitors or similar businesses in the market. (Work in progress). Demonstrates capabilities of: more-complex math, finance knowledge, data-extraction, third-party-api, implementation of both finance and coding",
     "coretool": "Python",
     "subtools": [
       "Pandas",
       "Yfinance",
       "skatteetaten.no",
       "regjeringen.no",
+      "re",
       "worldgovernmentbondscom",
       "tradingeconomics.com",
-      "BeautifulSoup",
-      "re"
+      "BeautifulSoup"
     ]
   },
   {
     "id": "leetcode Tool",
     "name": "leetcode Tool",
+    "start": "2025-10",
+    "labels": { "who": "Independent", "type": "Package", "code": "Open source" },
     "icon": "/assets/images/project-logos/logo_leetcode_tool.png",
     "alt": "leetcode Tool logo icon",
     "url": "https://github.com/Borgerod/leetcode_organizer_and_generator",
@@ -211,6 +242,8 @@
   {
     "id": "Fieldwire Label Printer",
     "name": "Fieldwire Label Printer",
+    "start": "2024-05",
+    "labels": { "who": "Independent", "type": "Web app", "code": "Public code" },
     "icon": "/assets/images/project-logos/logo_frieldwire-label-printer.png",
     "alt": "Fieldwire Label Printer logo icon",
     "url": "https://github.com/Borgerod/fieldwire_label_printer",
@@ -228,10 +261,12 @@
   {
     "id": "Investerings Kalkulator",
     "name": "Investerings Kalkulator",
+    "start": "2022-06",
+    "labels": { "who": "Independent", "type": "Mobile app", "code": "Public code" },
     "icon": "/assets/images/project-logos/logo_investerings_kalkulator.png",
     "alt": "Investerings Kalkulator logo icon",
     "url": "https://github.com/Borgerod/Investerings_Kalkulator",
-    "description": " Compound interest calculator mobile app (iOS/Android) - Made for calculating and visualising the development of an investment based on compound interest. Demonstrates capabilities of: multi-platform dev, iOS/Android build and compilation, Apple/Android appstore publishing,mobile ad implementation, data visualization, cashflow, pie chart, line chart, compound-interest",
+    "description": " Compound interest calculator mobile app (iOS/Android) - Made for calculating and visualising the development of an investment based on compound interest. Demonstrates capabilities of: mobile ad implementation, multi-platform dev, compound-interest, data visualization, line chart, pie chart, cashflow, iOS/Android build and compilation, Apple/Android appstore publishing",
     "coretool": "Flutter (Dart)",
     "subtools": ["flutterflow", "googleAds", "cupertino", "fl_chart"]
   }

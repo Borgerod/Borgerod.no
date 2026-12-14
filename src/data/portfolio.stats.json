@@ -1,0 +1,85 @@
+{
+  "projectGroups": ["Hired", "Independent", "Open source"],
+  "stats": [
+    {
+      "id": "projects",
+      "label": "Projects",
+      "search": false,
+      "info": "Every project in this portfolio, grouped by who it was made for."
+    },
+    {
+      "id": "languages",
+      "label": "Languages",
+      "search": false,
+      "info": "The main languages and frameworks the projects are built on. ×N = how many projects use it."
+    },
+    {
+      "id": "capabilities",
+      "label": "Capabilities",
+      "search": true,
+      "info": "Skills the projects show. ×N = how many projects show it."
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "search": true,
+      "info": "Libraries, services and tools the projects use. ×N = how many projects use it."
+    }
+  ],
+  "searchCategories": {
+    "capabilities": {
+      "Ads": ["mobile ad implementation"],
+      "AI": ["LLM integration", "self-hosted open-source models", "vector database", "AI-assisted writing"],
+      "Algorithms": ["code optimization", "personal coding benchmarks", "Dynamic Programming", "Backtracking", "Divide and Conquer", "QuickSelect", "Monotonic Stack", "Math", "Hash Table", "Binary Search", "Greedy", "Bit Manipulation", "Recursion", "Tree", "Binary tree", "Array", "Strng", "Sorting", "Two Pointers", "Simulation", "Stack", "Linked List", "Matrix", "minor algorithmic logic", "dynamic logic", "more-complex math"],
+      "API": ["basic API modeling", "REST-ful API and API handling", "construction of rest-API (maybe", "written before finishing app)", "thirdparty-API-usage", "third-party-api", "API-usage", "SolgtAPI integration", "dynamic data fetching", "Telethon", "Vipps login", "LLM integration"],
+      "Auth": ["authorization", "Auth", "Authentication", "Vipps login"],
+      "Backend": ["basic API modeling", "REST-ful API and API handling", "Node + Express", "construction of rest-API (maybe", "caching", "Multi-processing", "multi-threading", "cloud storage", "multi-language app", "Database", "PostgreSQL", "data ingest", "architecture and framework design", "shared type package across repos"],
+      "Charts": ["pie chart", "line chart", "data visualization"],
+      "Data": ["data mining", "data scraping", "data ingest", "scrapers for 10-20 sources", "data cleanup", "data extraction", "dataset distrubution to users", "construction-material scraper", "dataset-generators", "CSV-download", "quality checks", "dynamic data fetching"],
+      "Database": ["vector database", "PostgreSQL", "Database", "cloud storage", "localstorage"],
+      "Desktop": ["compiling .py -> .exe", "python-frontend (tkinter)"],
+      "DevOps": ["compiling .py -> .exe", "iOS/Android build and compilation", "Apple/Android appstore publishing", "shared type package across repos"],
+      "Filter": ["advanced search filter", "filterlogic", "sorting"],
+      "Finance": ["finance knowledge", "implementation of both finance and coding", "cashflow", "compound-interest", "more-complex math"],
+      "Frontend": ["front-end design", "admin UI", "responsive design", "storybook", "python-frontend (tkinter)", "semi-complex fronend design", "js- semi-complex frontend-solutions", "pure JS", "context", "localstorage", "onboarding guide", "messaging inbox", "geo-location"],
+      "Hosting": ["cloud storage", "self-hosted open-source models"],
+      "Languages": ["pure JS", "multi-language app"],
+      "Leadership": ["project lead", "architecture and framework design"],
+      "Login": ["Vipps login", "Auth", "Authentication"],
+      "Mobile": ["multi-platform dev", "iOS/Android build and compilation", "Apple/Android appstore publishing", "mobile ad implementation", "geo-location"],
+      "Quality": ["quality checks", "code optimization", "data cleanup", "personal coding benchmarks"],
+      "Scraping": ["data scraping", "scrapers for 10-20 sources", "construction-material scraper", "data extraction", "data mining", "reCAPTCHA bypass", "Telethon"],
+      "Search": ["advanced search filter", "Binary Search"],
+      "Security": ["GDPR handling", "authorization", "Auth", "Authentication", "reCAPTCHA bypass"],
+      "Testing": ["storybook", "quality checks"],
+      "UI": ["admin UI", "front-end design", "responsive design", "messaging inbox", "onboarding guide", "storybook", "python-frontend (tkinter)", "semi-complex fronend design", "js- semi-complex frontend-solutions"],
+      "Visualization": ["data visualization", "pie chart", "line chart"]
+    },
+    "tools": {
+      "Ads": ["Google AdMob", "googleAds"],
+      "AI": ["Claude", "Hugging Face", "RunPod", "Jupyter", "pgvector"],
+      "Analytics": ["Google Analytics", "Lighthouse"],
+      "API": ["SolgtAPI", "Gutendex-API", "Wikipedia-API", "fieldwire-API", "rest-API", "GraphQL", "axios", "fastAPI", "Hono", "Express", "Yfinance", "Telethon", "openstreetmap", "Vipps Login"],
+      "Auth": ["Vipps Login", "Firebase"],
+      "Backend": ["Hono", "fastAPI", "Express", "Node.js", "uvicorn", "Firebase", "rest-API", "GraphQL", "batch", "Prisma", "Drizzle"],
+      "Charts": ["Recharts", "fl_chart"],
+      "Data": ["pandas", "numpy", "cv2", "Jupyter", "Yfinance", "csvUtils", "re", "skatteetaten.no", "regjeringen.no", "worldgovernmentbondscom", "tradingeconomics.com", "Gutendex-API", "Wikipedia-API", "openstreetmap", "SolgtAPI"],
+      "Database": ["PostgreSQL", "Neon", "pgvector", "Drizzle", "Prisma", "SQLite", "Firebase"],
+      "Desktop": ["tkinter", "batch"],
+      "DevOps": ["Docker", "GitHub Actions", "batch"],
+      "Finance": ["Yfinance", "skatteetaten.no", "regjeringen.no", "worldgovernmentbondscom", "tradingeconomics.com", "RevenueCat"],
+      "Frontend": ["Tailwind", "HeroUI", "shadcn/ui", "ShadUI", "Storybook", "colorthief", "axios", "Javascript", "Typescript"],
+      "Hosting": ["DigitalOcean", "RunPod", "Neon", "Firebase", "Docker"],
+      "Languages": ["Typescript", "Javascript", "Python", "Go", "Java", "C++"],
+      "Login": ["Vipps Login", "Firebase"],
+      "Mobile": ["Expo", "flutterflow", "cupertino", "fl_chart", "RevenueCat", "Google AdMob", "googleAds"],
+      "Payments": ["RevenueCat"],
+      "Quality": ["Lighthouse", "Zod", "Vitest", "Storybook"],
+      "Scraping": ["selenium", "BeautifulSoup", "beautifulsoup4", "cfscrape", "Cheerio", "Telethon", "re"],
+      "Security": ["Vipps Login", "Zod"],
+      "Testing": ["Vitest", "Storybook", "selenium", "Lighthouse"],
+      "UI": ["Tailwind", "HeroUI", "shadcn/ui", "ShadUI", "Storybook", "tkinter", "cupertino", "colorthief"],
+      "Visualization": ["Recharts", "fl_chart", "Jupyter"]
+    }
+  }
+}

@@ -121,13 +121,11 @@ export default function EmbedPreview({ embeds }: { embeds: EmbedItem[] }) {
       id="embed-preview-card"
       className={cn(
         "space-y-6",
-        "col-span-full",
         "h-fit",
         "w-full",
-        "md:glass",
-        "md:glass-white",
-        "m-0",
+        "m-0 p-7",
         "unset-glass",
+        "bg-glass-white border border-glass-gray-2 shadow-none",
       )}
     >
       {embeds.map((embed) => (

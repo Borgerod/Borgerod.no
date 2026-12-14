@@ -251,7 +251,7 @@ export default function Home() {
         />
       </div>
       <RepoRef
-        className={cn("hidden", "sm:flex", "row-start-", "col-span-full")}
+        className={cn("hidden", "sm:flex", "md:hidden", "2xl:flex", "row-start-", "col-span-full")}
       />
     </main>
   );

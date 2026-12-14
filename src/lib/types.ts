@@ -7,12 +7,43 @@ export type TagItem = {
   url: string;
 };
 
+export type ProjectLabels = {
+  who: string; // who it was made for
+  type: string; // what it is
+  code: string; // repo access
+};
+
 export type ProjectItem = TagItem & {
   icon: string;
   alt: string;
   description: string;
   coretool: string;
   subtools: string[];
+  start: string; // YYYY-MM
+  labels: ProjectLabels;
+  listAfter?: string; // id of the project to list this one after in the Projects stat
+};
+
+export type PortfolioProject = ProjectItem & {
+  year: string;
+  summary: string;
+  capabilities: string[];
+};
+
+export type TallyItem = { key: string; name: string; count: number };
+
+export type PortfolioStatGroup = {
+  title: string;
+  items: { name: string; count?: number; search?: string }[];
+};
+
+export type PortfolioStat = {
+  id: string;
+  label: string;
+  search: boolean;
+  info: string;
+  count: number;
+  groups: PortfolioStatGroup[];
 };
 
 export type JobItem = {
@@ -63,13 +94,6 @@ export type JobProject = Pick<
   name: string;
   repo: string;
   page: string; // project page on this site, "" until the page exists
-};
-
-export type LayoutType = {
-  mainLayout: string;
-  jobCardLayout: string;
-  achiCardLayout: string;
-  respCardLayout: string;
 };
 
 export type Stats = {

@@ -1,74 +1,45 @@
-"use client";
 import { JobItem } from "@/lib/types";
-import { Card, cn, Separator } from "@heroui/react";
-import { BentoBoxBuilder, BentoRow } from "./BentoBoxBuilder";
-import BentoCard from "./BentoCard";
+import { Card, cn } from "@heroui/react";
 
-export default function AchievementsCard({
-  job,
-  achiCardLayout,
-}: {
-  job: JobItem;
-  isLongLayout?: boolean;
-  achiCardLayout: string;
-}) {
-  const isHalved = achiCardLayout
-    ? !achiCardLayout.includes("col-span-2")
-    : true;
-  const rows: BentoRow[] = BentoBoxBuilder(job.achievements, isHalved);
+/* Achievements as a bento grid (design: Bento-yvui): longer text gets a bigger tile.
+   Phones: one column. Numbers keep the original order. */
+
+// tile size per rank (longest text first), so a 4-column grid fills with no holes for any count:
+// the longest is 2x2 (from 3 items), the next ones 2x1 until the cells fill whole rows, the rest 1x1
+function bentoSpan(rank: number, count: number) {
+  const big = count >= 3 ? 1 : 0;
+  const wide = (4 - ((count + 3 * big) % 4)) % 4;
+  if (rank < big) return "md:col-span-2 md:row-span-2";
+  if (rank < big + wide) return "md:col-span-2";
+  return "";
+}
+
+export default function AchievementsCard({ job }: { job: JobItem }) {
+  if (!job.achievements.length) return null;
+
+  const bySize = job.achievements
+    .map((text, i) => ({ text, number: String(i + 1).padStart(2, "0") }))
+    .sort((a, b) => b.text.length - a.text.length);
 
   return (
-    <Card
-      className={cn(
-        "bg-transparent md:bg-glass-white shadow-none md:shadow w-full h-full p-4",
-        "rounded-none md:rounded-3xl",
-        "border-none md:border",
-        "shadow-none md:shadow",
-        "md:glass",
-        // "md:glass-white",
-        "m-0",
-        "unset-glass",
-        "md:glass",
-        achiCardLayout,
-      )}
-    >
-      <Separator variant="tertiary" className="md:hidden" />
-      <h3 className="text-lg font-semibold mb-3">Achievements</h3>
-
-      {rows.map((row, rowIdx) => (
-        <div
-          key={rowIdx}
-          className={cn(
-            // grow (not h-full): percent heights made rows overlap on iPhone Safari
-            "grid gap-2 items-stretch grow last:mb-0 grid-cols-(--cols)",
-            // phones: rows with 3+ columns do not fit, fold them into 2 columns (odd leftover spans both)
-            row.items.length > 2 &&
-              "max-md:grid-cols-[repeat(2,minmax(min-content,1fr))] max-md:[&>*:last-child:nth-child(odd)]:col-span-2",
-          )}
-          style={{ "--cols": row.gridTemplateColumns } as React.CSSProperties}
-        >
-          {row.items.map((item, i) => {
-            if (Array.isArray(item.span)) {
-              // Nested group: vertical stack inside this column
-              const nestedTexts = item.text as string[];
-              return (
-                // cells keep their text height; spare height is shared by span ([3, 1] = 3x the share)
-                <div key={i} className="flex flex-col gap-2">
-                  {nestedTexts.map((text, idx) => (
-                    <BentoCard
-                      key={idx}
-                      text={text}
-                      grow={(item.span as number[])[idx]}
-                    />
-                  ))}
-                </div>
-              );
-            }
-            // Regular single cell
-            return <BentoCard key={i} text={item.text as string} />;
-          })}
-        </div>
-      ))}
-    </Card>
+    <section id="achievements-section" className="flex flex-col gap-4 pt-6">
+      <h2 className="section-label">Achievements</h2>
+      <ol
+        id="achievements-grid"
+        className={cn("grid gap-3.5", bySize.length > 1 && "md:grid-cols-4 md:auto-rows-fr")}
+      >
+        {bySize.map((achievement, rank) => (
+          <li key={achievement.number} className={bentoSpan(rank, bySize.length)}>
+            <Card
+              id="achievement-tile"
+              className="h-full bg-glass-white border border-glass-gray-2 shadow-none p-6 gap-3"
+            >
+              <span className="font-mono text-xs text-secondary">ACHIEVEMENT {achievement.number}</span>
+              <p className="text-lg leading-snug">{achievement.text}</p>
+            </Card>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

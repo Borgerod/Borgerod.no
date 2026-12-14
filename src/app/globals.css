@@ -145,6 +145,48 @@
   }
 }
 
+/* squircle corners, site wide: every rounded corner gets the squircle shape.
+   corner-shape works in Chrome/Edge 139+; other browsers keep normal round corners. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    corner-shape: squircle;
+  }
+}
+
+/* rounded-full means a circle or pill: keep it round, not squircle
+   (adds to Tailwind's own rounded-full, so @apply rounded-full gets it too) */
+@utility rounded-full {
+  corner-shape: round;
+}
+
+@theme {
+  --radius-5xl: 4rem;
+  /* card padding (p-card), used by the card utility */
+  --spacing-card: 1.25rem;
+  /* inner corner for things inside a card: outer corner - card padding (rounded-card-inset) */
+  --radius-card-inset: calc(var(--radius-5xl) - var(--spacing-card));
+}
+/* component shape, site wide (HeroUI): one corner size for all.
+   A component that needs another shape overrides it (e.g. btn-round: rounded-full). */
+@layer components {
+  .card,
+  .avatar,
+  .avatar__fallback,
+  .chip,
+  .button {
+    /* @apply rounded-4xl; */
+    @apply rounded-5xl;
+    corner-shape: squircle; /* HeroUI avatar uses rounded-full, which is kept round */
+  }
+}
+/* HeroUI card padding = card padding (p-card), so rounded-card-inset matches every card */
+@layer components {
+  .card {
+    @apply p-card;
+  }
+}
 body {
   display: flex;
   flex-direction: row;
@@ -178,9 +220,11 @@ main {
   z-index: 1;
 }
 
+/* card look as a utility: same corner as the HeroUI .card rule above,
+   so unset-card + md:card / sm:card brings the corner back */
 @utility card {
-  @apply rounded-3xl;
-  @apply p-5;
+  @apply rounded-5xl;
+  @apply p-card;
 }
 
 /* round icon button: one size and look for every icon-only button (e.g. image viewer) */
@@ -189,6 +233,14 @@ main {
   @apply inline-flex items-center justify-center;
   @apply bg-glass-black-dark text-accent-foreground-muted backdrop-blur-lg transition;
   @apply hover:bg-glass-gray hover:text-accent-foreground hover:contrast-110;
+}
+
+/* scrollable without a visible scrollbar (e.g. gallery thumbnail strip) */
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @utility unset-card {
@@ -288,6 +340,11 @@ main {
   @apply bg-glass-offwhite;
 }
 
+/* small uppercase section label (job page) */
+@utility section-label {
+  @apply font-mono text-xs font-medium uppercase tracking-widest text-secondary;
+}
+
 @utility borderless {
   @apply border-0;
   @apply shadow-none;
@@ -295,6 +352,625 @@ main {
   border-color: transparent;
   outline-color: transparent;
 }
+/** PORTFOLIO PAGE + BASE COMPONENTS */
+:root {
+  /* colours */
+  --portfolio-ink: #1b1d1a;
+  --portfolio-ink-on-green: #171a16;
+  --portfolio-muted: #5e6259;
+  --portfolio-subtitle: #44483f;
+  --portfolio-body: #33362f;
+  --portfolio-hover-text: #2c3329;
+  --portfolio-link: #3b4238;
+  --portfolio-chip-bg: #eef0ea;
+  --portfolio-chip-sub: #7a7e74;
+  --portfolio-input-bg: #f7f7f3;
+  --portfolio-placeholder: #757575;
+  --portfolio-glass-padding: clamp(2.5rem, 10vw, 12rem); /* space inside the glass card: grows with screen width */
+  --portfolio-page-bg: #f2f2ec;
+  --portfolio-surface: #ffffff;
+  --portfolio-glass: oklch(97.015% 0.00011 271.152 / 0.55);
+  --portfolio-hairline: color-mix(in srgb, var(--portfolio-ink) 9%, transparent);
+  --portfolio-input-border: color-mix(in srgb, var(--portfolio-ink) 18%, transparent);
+  --portfolio-ghost-hover: color-mix(in srgb, var(--portfolio-ink) 7%, transparent);
+  --portfolio-label-bg: color-mix(in srgb, var(--green-light) 55%, transparent);
+  --portfolio-more-border: color-mix(in srgb, var(--green-base) 50%, transparent);
+  --portfolio-chip-hover-bg: color-mix(in srgb, var(--portfolio-surface) 60%, transparent);
+  --portfolio-scrim: color-mix(in srgb, var(--green-dark) 30%, transparent);
+  --portfolio-shadow: 0 30px 80px color-mix(in srgb, var(--green-dark) 25%, transparent);
+
+  /* shapes: squircle corners, box controls */
+  --corner-shape: squircle;
+  --portfolio-radius-card: 40px;
+  --portfolio-radius-tile: 32px;
+  --portfolio-chip-shape: var(--corner-shape);
+  --portfolio-radius-chip: 14px;
+}
+
+/* fonts: set on body, because next/font puts the Geist vars on body (not on :root) */
+body {
+  --portfolio-font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --portfolio-font-mono: var(--font-geist-mono), monospace;
+  --portfolio-font-glyph: Arial, sans-serif; /* glyph buttons like × */
+}
+
+@keyframes portfolio-stat-in {
+  from {
+    opacity: 0.5;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer components {
+  /* * base shapes */
+  .base-card {
+    border-radius: var(--portfolio-radius-card);
+    corner-shape: var(--corner-shape);
+  }
+  .base-tile {
+    border-radius: var(--portfolio-radius-tile);
+    corner-shape: var(--corner-shape);
+  }
+  .base-chip {
+    border-radius: var(--portfolio-radius-chip);
+    corner-shape: var(--portfolio-chip-shape);
+  }
+
+  /* * base label */
+  .base-label {
+    margin: 0;
+    font-family: var(--portfolio-font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--portfolio-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* * base chips */
+  .base-chip-tag {
+    padding: 5px 10px;
+    background: var(--portfolio-chip-bg);
+    color: var(--portfolio-body);
+    font-family: var(--portfolio-font-mono);
+    font-size: 12px;
+  }
+  .base-chip-tag.base-chip-small {
+    padding: 3px 8px;
+    display: inline-flex;
+    gap: 6px;
+  }
+  .base-chip-sub {
+    color: var(--portfolio-chip-sub);
+  }
+  .base-chip-label {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--portfolio-label-bg);
+    color: var(--portfolio-hover-text);
+  }
+  .base-chip-label.base-chip-strong {
+    background: var(--green-base);
+    color: var(--portfolio-surface);
+  }
+  .base-chip-more {
+    position: relative;
+    z-index: 1;
+    padding: 5px 10px;
+    border: 1px dashed var(--portfolio-more-border);
+    background: transparent;
+    color: var(--portfolio-link);
+    font-family: var(--portfolio-font-mono);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* * base ghost icon button */
+  .base-icon-button {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    border: none;
+    background: transparent;
+    color: var(--portfolio-ink);
+    font-family: var(--portfolio-font-glyph);
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .base-icon-button:hover {
+    background: var(--portfolio-ghost-hover);
+  }
+  .base-icon-button.base-icon-button-accent {
+    color: var(--green-base);
+  }
+
+  /* * page shell */
+  .portfolio-page {
+    flex: 1;
+    min-width: 0;
+    align-self: stretch;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    background: var(--portfolio-page-bg)
+      url(@public/assets/images/bg_upscaled_4.png) top / cover no-repeat;
+    color: var(--portfolio-ink);
+    font-family: var(--portfolio-font-sans);
+    line-height: normal;
+  }
+  :where(.portfolio-page) a {
+    color: var(--portfolio-link);
+  }
+  :where(.portfolio-page) a:hover {
+    color: var(--portfolio-ink);
+  }
+  /* glass blur sits on ::before so fixed dialogs inside stay fixed to the screen */
+  .portfolio-glass {
+    position: relative;
+    flex: 1;
+    box-sizing: border-box;
+    padding: var(--portfolio-glass-padding) var(--portfolio-glass-padding) 6rem;
+  }
+  .portfolio-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--portfolio-glass);
+    backdrop-filter: blur(24px) saturate(1.5);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  }
+  .portfolio-inner {
+    position: relative;
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* * topbar */
+  .portfolio-topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+    font-family: var(--portfolio-font-mono);
+    font-size: 13px;
+    color: var(--portfolio-muted);
+  }
+  .portfolio-crumb-current {
+    color: var(--portfolio-ink);
+  }
+
+  /* * hero row */
+  .portfolio-hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .portfolio-hero {
+    flex: 2 1 560px;
+    box-sizing: content-box;
+    min-width: 0;
+    padding: 16px 8px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: flex-end;
+  }
+  .portfolio-hero-title {
+    margin: 0;
+    font-size: 72px;
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+  .portfolio-hero-text {
+    margin: 0;
+    font-size: 19px;
+    color: var(--portfolio-subtitle);
+  }
+
+  /* * stats grid */
+  .portfolio-stats {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    flex: 1 1 300px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    transition:
+      grid-template-columns 0.35s ease,
+      grid-template-rows 0.35s ease;
+  }
+  .portfolio-stat {
+    border: 1px solid var(--portfolio-hairline);
+    background: var(--portfolio-surface);
+    color: var(--portfolio-ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    gap: 18px;
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--portfolio-font-sans);
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease,
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .portfolio-stat[aria-expanded="true"] {
+    border-color: var(--green-light);
+    background: var(--green-light);
+  }
+  .portfolio-stat:hover {
+    transform: scale(1.04);
+    border-color: var(--green-light);
+  }
+  /* open card grows over the grid: the other cards shrink and fade */
+  .portfolio-stats[data-expanded="true"] .portfolio-stat {
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
+  }
+  .portfolio-stat-value {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--green-base);
+    line-height: 1;
+    font-size: 44px;
+  }
+  .portfolio-stat-label {
+    color: var(--portfolio-muted);
+    font-size: 13px;
+  }
+
+  /* * stat info dialog */
+  .portfolio-info-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: var(--portfolio-scrim);
+    backdrop-filter: blur(4px);
+  }
+  .portfolio-info-modal {
+    position: fixed;
+    z-index: 21;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: min(440px, calc(100vw - 40px));
+    box-sizing: border-box;
+    background: var(--portfolio-surface);
+    border: 1px solid var(--portfolio-hairline);
+    padding: 24px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--portfolio-shadow);
+  }
+  .portfolio-dialog-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .portfolio-push-end {
+    margin-left: auto;
+  }
+  .portfolio-info-modal-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--portfolio-body);
+  }
+
+  /* * stat detail panel: grows left by --stat-reach (measured empty space next to the hero text) */
+  .portfolio-stat-detail {
+    background: var(--portfolio-surface);
+    border: 1px solid var(--portfolio-hairline);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: calc(var(--stat-reach, 0px) * -1);
+    z-index: 2;
+    animation: portfolio-stat-in 0.3s ease;
+  }
+  .portfolio-stat-detail[data-corner="top-left"] {
+    transform-origin: var(--stat-reach, 0px) top;
+  }
+  .portfolio-stat-detail[data-corner="top-right"] {
+    transform-origin: right top;
+  }
+  .portfolio-stat-detail[data-corner="bottom-left"] {
+    transform-origin: var(--stat-reach, 0px) bottom;
+  }
+  .portfolio-stat-detail[data-corner="bottom-right"] {
+    transform-origin: right bottom;
+  }
+  .portfolio-stat-detail-title-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .portfolio-stat-detail-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .portfolio-stat-detail-search {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    border: 1px solid var(--portfolio-input-border);
+    background: var(--portfolio-input-bg);
+    font: 14px var(--portfolio-font-sans);
+    color: var(--portfolio-ink);
+    outline-color: var(--green-base);
+  }
+  .portfolio-stat-detail-search::placeholder {
+    color: var(--portfolio-placeholder);
+  }
+  .portfolio-stat-detail-actions {
+    margin-left: auto;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .portfolio-stat-detail-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 0;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 18px,
+      #000 calc(100% - 18px),
+      transparent
+    );
+  }
+  .portfolio-stat-detail-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .portfolio-stat-detail-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .portfolio-stat-detail-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .portfolio-stat-detail-empty {
+    margin: 0;
+    font-size: 15px;
+    color: var(--portfolio-muted);
+  }
+
+  /* * projects */
+  .portfolio-projects {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 36px;
+  }
+  .portfolio-projects-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .portfolio-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+    gap: 14px;
+  }
+  .portfolio-project-tile {
+    position: relative;
+    background: var(--portfolio-surface);
+    border: 1px solid var(--portfolio-hairline);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: var(--portfolio-ink);
+    transition:
+      transform 0.3s ease,
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .portfolio-project-tile:hover {
+    transform: scale(1.03);
+    z-index: 2;
+    background: var(--green-light);
+    border-color: var(--green-light);
+  }
+  .portfolio-project-tile:hover .base-chip {
+    background: var(--portfolio-chip-hover-bg);
+  }
+  .portfolio-project-tile:hover .base-chip-strong,
+  .portfolio-project-tile:hover .base-label,
+  .portfolio-project-tile:hover .portfolio-project-sub {
+    color: var(--portfolio-hover-text);
+  }
+  .portfolio-project-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .portfolio-project-icon {
+    width: 56px;
+    height: 56px;
+    flex: none;
+    background: var(--green-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .portfolio-project-icon-image {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+  /* home logo: same box as the project icons (.portfolio-project-icon), own colour; after it so the colour wins */
+  .portfolio-home-link,
+  .portfolio-home-link:hover {
+    background: var(--green-light);
+    text-decoration: none;
+  }
+  .portfolio-home-link {
+    transition: transform 0.2s ease;
+  }
+  .portfolio-home-link:hover {
+    transform: scale(1.1); /* logo card grows on hover */
+  }
+  .portfolio-project-name-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  /* whole tile is clickable through the name link */
+  .portfolio-project-name {
+    color: inherit;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .portfolio-project-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .portfolio-project-sub {
+    font-family: var(--portfolio-font-mono);
+    font-size: 12px;
+    color: var(--portfolio-muted);
+  }
+  .portfolio-project-arrow {
+    margin-left: auto;
+    align-self: flex-start;
+    flex: none;
+  }
+  .portfolio-project-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .portfolio-project-summary {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--portfolio-body);
+  }
+  .portfolio-project-chips {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .portfolio-chip-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .portfolio-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  /* hidden copy of every chip, used to measure the two-row cap */
+  .portfolio-chip-measure {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+  .portfolio-chip-measure-row {
+    display: flex;
+    width: max-content;
+  }
+
+  /* * github tile */
+  .portfolio-github-tile {
+    margin-top: 36px;
+    background: var(--green-light);
+    color: var(--portfolio-ink-on-green);
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .portfolio-github-tile:hover {
+    background: var(--green-base);
+    color: var(--portfolio-surface);
+  }
+  .portfolio-github-icon {
+    flex: none;
+  }
+  .portfolio-github-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .portfolio-github-kicker {
+    font-family: var(--portfolio-font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+  }
+  .portfolio-github-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .portfolio-github-arrow {
+    margin-left: auto;
+    flex: none;
+  }
+}
+
 /** SCROLLBAR RELATED CSS */
 :root {
   /* background of the track */
@@ -307,33 +983,36 @@ main {
   --scrollbar-corner: var(--color-glass-gray-undertone);
 }
 
-* {
-  scrollbar-width: thin; /* Firefox: auto | thin | none */
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); /* Firefox */
-}
+/* in base layer, so utilities (e.g. scrollbar-hidden) can override it */
+@layer base {
+  * {
+    scrollbar-width: thin; /* Firefox: auto | thin | none */
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); /* Firefox */
+  }
 
-/* Chrome, Edge, Safari */
-*::-webkit-scrollbar {
-  width: 8px; /* vertical scrollbar width */
-  height: 8px; /* horizontal scrollbar height */
-}
+  /* Chrome, Edge, Safari */
+  *::-webkit-scrollbar {
+    width: 8px; /* vertical scrollbar width */
+    height: 8px; /* horizontal scrollbar height */
+  }
 
-*::-webkit-scrollbar-track {
-  background: var(--scrollbar-track);
-}
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
 
-*::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
-  border-radius: 9999px; /* rounded thumb */
-  border: 2px solid var(--scrollbar-track); /* gives a "floating" look */
-}
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px; /* rounded thumb */
+    border: 2px solid var(--scrollbar-track); /* gives a "floating" look */
+  }
 
-*::-webkit-scrollbar-thumb:hover {
-  background: var(--scrollbar-thumb-hover);
-}
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
 
-*::-webkit-scrollbar-corner {
-  background: var(--scrollbar-corner);
+  *::-webkit-scrollbar-corner {
+    background: var(--scrollbar-corner);
+  }
 }
 
 @layer utilities {
@@ -355,7 +1034,15 @@ main {
   initial-value: 0px;
 }
 
+/* fade-top-restart: same fade under a second name. Switching name restarts the fade.
+   Needed when a list stops scrolling (e.g. expanded list card): Chrome then keeps
+   the old top fade, and a restart clears it. */
 @keyframes fade-top {
+  to {
+    --fade-top: calc(var(--spacing) * 6);
+  }
+}
+@keyframes fade-top-restart {
   to {
     --fade-top: calc(var(--spacing) * 6);
   }
@@ -367,4 +1054,27 @@ main {
     animation-timeline: scroll(self);
     animation-range: 0 calc(var(--spacing) * 6);
   }
+}
+
+/* lightbox (PhotoSwipe) background: blurs the page behind it.
+   Its see-through level is the lightbox's bgOpacity option (Lightbox.tsx).
+   Set on the root, not .pswp__bg: the root's opacity / will-change makes it a
+   backdrop root, so a blur inside it would only see the lightbox, not the page.
+   The root's open/close fade also fades the blur. */
+.pswp--blur {
+  backdrop-filter: blur(16px);
+}
+
+/* lightbox "scroll down" hint for tall images (Lightbox.tsx, scroll-hint) */
+.pswp__scroll-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 14px;
+  pointer-events: none;
 }

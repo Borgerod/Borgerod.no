@@ -69,6 +69,9 @@ export default function GlassParentCardCard({
           "hidden",
           "md:glass",
           "md:card",
+          // narrower than its corners: round only the left side (the side that shows),
+          // else the browser shrinks the corners and they stick out behind ProfileCard
+          "md:rounded-r-none",
           "",
           "",
           className,

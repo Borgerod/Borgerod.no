@@ -148,26 +148,30 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
       >
         <p className="font-light">
           With a broad knowledge within
-          <span className="font-medium text-green-dark"> development</span> and
-          <span className="font-medium text-green-dark"> business</span>, that
+          <span className="text-green-dark"> development</span> and
+          <span className="text-green-dark"> business</span>, that
           stretches over statistics, marketing and design; makes me the perfect
           fit for your company.
           <br />
-          <br />A <span className="font-medium text-green-dark">
+          <br />A <span className="text-green-dark">
             diligent
           </span>{" "}
           worker that strives for flourishing profit margins,
-          {/* <span className="font-medium text-green-dark"> committed </span> */}
-          <span className="font-medium text-green-dark"> eager </span>
-          to make a meaningful impact and grow alongside your team. As an
-          aspiring family man, I seek the stability of a long term employment.
+          {/* <span className="text-green-dark"> committed </span> */}
+          <span className="text-green-dark"> eager </span>
+          to make a meaningful impact and grow alongside your team.
+          {/* As a social man, I wish to build relations,   */}
+          {/* As an aspiring family man, I seek the stability of a long term */}
+          As someone who plans for the long run, I seek the stability of a long
+          term employment. Social by nature, I love building lasting
+          connections. Life is better in good company.
           <br />
           <br />
         </p>
         <p className="tracking-wide font-light text-green-dark">
           So, with{" "}
-          <span className="font-medium text-green-dark">good solutions</span>{" "}
-          and <span className="font-medium text-green-dark">driven vigor</span>,
+          <span className="text-green-dark">good solutions</span>{" "}
+          and <span className="text-green-dark">driven vigor</span>,
           I am confident that I am the one you are looking for.
         </p>
       </Card.Content>

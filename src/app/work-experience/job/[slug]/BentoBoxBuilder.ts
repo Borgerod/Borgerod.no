@@ -1,5 +1,7 @@
 /*
-Description: 
+Status: kept for later use. Not used by any page right now (same for BentoCard.tsx).
+
+Description:
   This is basicly a brute force solution to the problem. 
   The purpose of this function is organizing a dataset of strings into a dynamic bentobox grid,
   it does this through a try-and-see-if-it-fits approach (hence why i call it brute force).

@@ -173,7 +173,7 @@
     "text": "I planned the staff panel as the highest-risk part of the product. It runs as a separate deployment with two-factor login, staff roles and an audit log of every change."
   },
   "/assets/images/jobs/link-utvikling/attaire/map_architecture.png": {
-    "live": "/assets/maps/attaire/architecture/index.html",
+    "live": "/assets/maps/attaire/architecture/v2.html",
     "title": "System architecture",
     "text": "My architecture for the whole platform: web, mobile, admin and marketing in front of one API that owns the database and every AI key. A separate Python service runs the models."
   },
@@ -196,6 +196,11 @@
     "live": "/assets/maps/attaire/ai_panel.html",
     "title": "AI panel",
     "text": "My full analysis view for one account: persona, every model weight and every rule behind the outfit builder. It makes the AI's choices explainable and tunable."
+  },
+  "/assets/images/jobs/link-utvikling/attaire/research_tryon_serving_options.png": {
+    "live": "/assets/embeds/attaire-tryon-serving-options.html",
+    "title": "Research: try-on serving options",
+    "text": "A comparison of ways to run the virtual try-on: cost per image at three volumes, hardware needs and licenses. It ended with try-on outsourced to an image-edit API."
   },
   "/assets/images/jobs/link-utvikling/attaire/map_data_pipeline.png": {
     "title": "Persona data flow",

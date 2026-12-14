@@ -24,6 +24,10 @@ const COLLAPSED = cn(
   "md:**:data-[slot=tabs-list-container]:hidden",
 );
 
+// expanded card: restart the list's top fade (fade-top-restart in globals.css),
+// else a list that no longer scrolls keeps the fade it had when scrolled down
+const EXPANDED = "md:**:data-[slot=card-content]:[animation-name:fade-top-restart]";
+
 function ExpandButton({
   label,
   isExpanded,
@@ -89,7 +93,7 @@ export default function ListCards({ className }: ComponentBaseProps) {
           "col-span-full",
           "row-start-1",
           "row-span-2",
-          expanded === "tools" && "md:row-span-4",
+          expanded === "tools" && cn("md:row-span-4", EXPANDED),
           expanded === "skills" && cn("md:row-span-1", COLLAPSED),
         )}
       >
@@ -110,7 +114,7 @@ export default function ListCards({ className }: ComponentBaseProps) {
           "row-start-4",
           "sm:row-start-3",
           "row-span-3",
-          expanded === "skills" && "md:row-start-2 md:row-span-4",
+          expanded === "skills" && cn("md:row-start-2 md:row-span-4", EXPANDED),
           expanded === "tools" && cn("md:row-start-5 md:row-span-1", COLLAPSED),
         )}
       >

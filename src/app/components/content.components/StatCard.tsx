@@ -162,7 +162,8 @@ export default async function StatCard({ className }: ComponentBaseProps) {
           "grid-cols-2",
           "grid-cols-[2fr_1fr]",
           "bg-cover",
-          "rounded-t-2xl",
+          // top-right sits in the parent card's corner: inner corner (card corner - card padding)
+          "rounded-tr-card-inset",
           "text-primary",
           "sm:text-secondary",
           className,

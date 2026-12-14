@@ -125,35 +125,6 @@ export default function WorkHistoryCard({ className }: ComponentBaseProps) {
 
                     <Card.Description className="md:text-accent-foreground-muted text-primary text-xs text-nowrap flex items-start text-[11px]  ">
                       {job.employer}
-                      <span
-                        className={cn(
-                          job.isProject ? "flex gap-0.5" : "hidden",
-                        )}
-                      >
-                        ,{" "}
-                        <Chip
-                          size="sm"
-                          variant="soft"
-                          className={cn(
-                            "font-light px-2 py-0 h-4 w-fit",
-                            "select-none",
-                            "self-center",
-                            "",
-                            "",
-                            "font-medium",
-                            "md:font-thin",
-                            "md:font-thin",
-                            "bg-glass-offwhite",
-                            "md:bg-glass-green-base",
-                            "text-secondary",
-                            "md:text-accent-foreground-muted",
-                            "",
-                            "",
-                          )}
-                        >
-                          <Chip.Label>Project</Chip.Label>
-                        </Chip>
-                      </span>
                     </Card.Description>
                   </Card.Header>
                 </Link>
