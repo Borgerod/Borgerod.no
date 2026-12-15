@@ -1,5 +1,6 @@
 import { JobItem } from "@/lib/types";
-import { Avatar, Card, Chip, cn } from "@heroui/react";
+import { Avatar, Chip } from "@heroui/react";
+import StatTile from "@/app/components/base.components/StatTile";
 
 // work_history.json marks a job that has not ended with this period end
 const ONGOING_PERIOD_END = "DD";
@@ -9,10 +10,11 @@ const ONGOING_PERIOD_END = "DD";
 export default function JobHeader({ job, view }: { job: JobItem; view: JobItem }) {
   const isCurrent = job.period.end === ONGOING_PERIOD_END;
   const stats = [
-    { value: job.projects?.length ?? 0, label: "Projects" },
-    { value: view.achievements.length, label: "Achievements" },
-    { value: view.languages.length, label: "Core languages" },
-    { value: view.tools.length, label: "Tools used" },
+    // href: the section the stat counts (jump link)
+    { value: job.projects?.length ?? 0, label: "Projects", href: "#project-tabs" },
+    { value: view.achievements.length, label: "Achievements", href: "#achievements-section" },
+    { value: view.languages.length, label: "Core languages", href: "#stack-card" },
+    { value: view.tools.length, label: "Tools used", href: "#stack-card" },
   ].filter((stat) => stat.value > 0);
 
   return (
@@ -69,19 +71,13 @@ export default function JobHeader({ job, view }: { job: JobItem; view: JobItem }
         className="flex-[1_1_280px] grid grid-cols-2 gap-3.5"
       >
         {stats.map((stat) => (
-          <Card
+          <StatTile
             key={stat.label}
             id="job-header-stat-tile"
-            className={cn(
-              "bg-glass-white border border-glass-gray-2 shadow-none",
-              "justify-between gap-4",
-            )}
-          >
-            <span className="text-4xl md:text-5xl font-bold tracking-tight text-green-base leading-none">
-              {stat.value}
-            </span>
-            <span className="text-sm text-secondary">{stat.label}</span>
-          </Card>
+            value={stat.value}
+            label={stat.label}
+            href={stat.href}
+          />
         ))}
       </div>
     </div>

@@ -4,6 +4,7 @@ import Chip from "@/app/components/base.components/Chip";
 import IconButton from "@/app/components/base.components/IconButton";
 import { InfoIcon, SearchIcon } from "@/app/components/base.components/Icons";
 import Label from "@/app/components/base.components/Label";
+import StatTile from "@/app/components/base.components/StatTile";
 import { portfolioStats } from "@/lib/portfolio";
 
 /* empty space between the hero text and the stats grid: the open stat grows left into it */
@@ -87,21 +88,14 @@ export default function PortfolioHeroRow() {
         data-expanded={!!current}
       >
         {portfolioStats.map((stat) => (
-          <button
+          <StatTile
             key={stat.id}
             id="portfolio-stat"
-            type="button"
-            aria-expanded={stat.id === openId}
+            value={stat.count}
+            label={stat.label}
+            expanded={stat.id === openId}
             onClick={() => pickStat(stat.id)}
-            className="base-tile portfolio-stat"
-          >
-            <span id="portfolio-stat-value" className="portfolio-stat-value">
-              {stat.count}
-            </span>
-            <span id="portfolio-stat-label" className="portfolio-stat-label">
-              {stat.label}
-            </span>
-          </button>
+          />
         ))}
 
         {current && infoOpen && (

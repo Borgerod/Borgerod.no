@@ -136,7 +136,7 @@ export default function WorkHistoryCard({ className }: ComponentBaseProps) {
                 key={job.id}
                 aria-label={`Read more about ${job.title} at ${job.employer} (${job.period.start}-${job.period.end})`}
                 href={`work-experience/job/${job.id}`}
-                className="justify-self-end"
+                className="justify-self-end pl-2" // min space between job title and button
               >
                 <Chip
                   size="sm"
