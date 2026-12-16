@@ -7,8 +7,10 @@ import SocialLinksCard from "./components/content.components/SocialLinksCard";
 import ListCards from "./components/content.components/ListCards";
 import GlassParentCard from "./components/content.components/GlassParentCard.container";
 import RepoRef from "./components/content.components/RepoRef";
+import { headers } from "next/headers";
 
-export default function Home() {
+export default async function Home() {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <main
       id="main container grid"
@@ -252,6 +254,14 @@ export default function Home() {
       </div>
       <RepoRef
         className={cn("hidden", "sm:flex", "md:hidden", "2xl:flex", "row-start-", "col-span-full")}
+      />
+      {/* Turnstile bot check for CallMeButton (in ProfileCard). Loaded here with the CSP nonce, as Cloudflare recommends */}
+      <script
+        id="cf-turnstile-script"
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+        nonce={nonce}
+        async
+        defer
       />
     </main>
   );

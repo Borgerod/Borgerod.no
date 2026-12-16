@@ -1,7 +1,8 @@
 "use client";
 import { Handset } from "@gravity-ui/icons";
 import { Button, cn } from "@heroui/react";
-import { useCallback } from "react";
+import { Turnstile } from "@marsidev/react-turnstile";
+import { useCallback, useState } from "react";
 import { useDevice } from "@/lib/Providers";
 import { Modal } from "@heroui/react";
 export const phoneNumberAutoFormat = (phoneNumber: string): string => {
@@ -11,32 +12,48 @@ export const phoneNumberAutoFormat = (phoneNumber: string): string => {
   return (hasPlus ? "+ " : "") + formatted;
 };
 
-export const phoneNumberBinToString = (binaryString: string): string => {
-  const bytes = binaryString.split(" ").filter((byte) => byte.length > 0);
-  return bytes.map((bin) => String.fromCharCode(parseInt(bin, 2))).join("");
-};
+/* Turnstile api.js is loaded by a nonce'd <script> in app/page.tsx (CSP), so the widget must not inject its own */
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+
+type PhoneStatus = "idle" | "loading" | "error";
+
 export default function CallMeButton() {
-  const phoneNumberBin: string =
-    "00101011 00110100 00110111 00111001 00111001 00110011 00110011 00110111 00110110 00110110 00110001";
-  const phoneNumber: string = phoneNumberBinToString(phoneNumberBin);
+  /* number only arrives from /api/phone after a passed bot check */
+  const [phoneNumber, setPhoneNumber] = useState<string | null>(null);
+  const [status, setStatus] = useState<PhoneStatus>("idle");
 
   const device = useDevice();
-  const handleClick = useCallback(() => {
-    const url =
-      device === "mobile"
-        ? `tel:${phoneNumber}`
-        : `https://web.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent("")}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  }, [phoneNumber, device]);
+  const phoneUrl = phoneNumber
+    ? device === "mobile"
+      ? `tel:${phoneNumber}`
+      : `https://web.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent("")}`
+    : undefined;
+
+  const fetchPhoneNumber = useCallback(async (token: string) => {
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/phone", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: { phoneNumber: string } = await res.json();
+      setPhoneNumber(data.phoneNumber);
+      setStatus("idle");
+    } catch {
+      setStatus("error");
+    }
+  }, []);
+
   /*
-    !BUG (3.0): (which also applies here, unverified if it is still the case) when it is open and you click out of the windows, then back in again. it becomes unclosable. 
+    !BUG (3.0): (which also applies here, unverified if it is still the case) when it is open and you click out of the windows, then back in again. it becomes unclosable.
   */
   return (
     <div id="call-me-button" className="group relative inline-flex">
       <Modal>
         <Button
-          aria-label="Open phone app and display phone number"
-          onPress={handleClick}
+          aria-label="Show phone number"
           size="sm"
           isIconOnly
           variant="tertiary"
@@ -64,14 +81,47 @@ export default function CallMeButton() {
         <Modal.Backdrop>
           <Modal.Container>
             <Modal.Dialog
+              id="call-me-dialog"
               className={cn(
                 "glass",
                 "glass-white",
-                "h-20 flex content-center justify-self-center",
+                "min-h-20 flex flex-col content-center justify-self-center gap-2",
               )}
             >
-              <Modal.CloseTrigger className="bg-transparent text-secondary hover:text-primary" />{" "}
-              Call me on: {phoneNumberAutoFormat(phoneNumber)}
+              <Modal.CloseTrigger className="bg-transparent text-secondary hover:text-primary" />
+              {phoneNumber ? (
+                <span id="call-me-number">
+                  Call me on:{" "}
+                  <a
+                    id="call-me-number-link"
+                    href={phoneUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    {phoneNumberAutoFormat(phoneNumber)}
+                  </a>
+                </span>
+              ) : (
+                <>
+                  <span id="call-me-status">
+                    {status === "error"
+                      ? "Could not verify. Please try again later."
+                      : "Checking that you are human…"}
+                  </span>
+                  <Turnstile
+                    id="call-me-turnstile"
+                    siteKey={TURNSTILE_SITE_KEY}
+                    injectScript={false}
+                    options={{
+                      action: "phone-number",
+                      appearance: "interaction-only",
+                    }}
+                    onSuccess={fetchPhoneNumber}
+                    onError={() => setStatus("error")}
+                  />
+                </>
+              )}
             </Modal.Dialog>
           </Modal.Container>
         </Modal.Backdrop>
