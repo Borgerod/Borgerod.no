@@ -8,6 +8,7 @@
     "prebuild": "node scripts/make-tiles.mjs",
     "build": "next build",
     "start": "next start",
+    "firewall:sync-google": "node scripts/sync-googlebot-ranges.mjs",
     "lint": "eslint"
   },
   "dependencies": {
