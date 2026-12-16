@@ -1,0 +1,32 @@
+{
+  "domain": "borgerod.no",
+  "phone": "+4793626041",
+  "separator": ".",
+  "names": ["a", "aleksander", "alek", "aleks"],
+  "words": [
+    "jobb", "job", "work", "arbeid", "karriere", "career", "cv", "resume",
+    "portfolio", "prosjekt", "project", "dev", "utvikler", "developer",
+    "kode", "code", "web", "design", "kontakt", "contact", "post", "mail",
+    "epost", "hei", "hello", "hi", "info", "team", "studio", "lab",
+    "freelance", "frilans", "konsulent", "consulting", "oppdrag", "tilbud",
+    "offer", "hire", "ansettelse", "intervju", "interview", "hr", "admin",
+    "faktura", "invoice", "regnskap", "salg", "sales", "support", "hjelp",
+    "help", "privat", "personal", "office", "kontor", "bergen", "norge",
+    "norway", "meeting", "booking", "avtale", "samarbeid", "collab",
+    "partner", "nyheter", "news", "presse", "press", "media", "inquiry",
+    "henvendelse", "request", "business", "firma", "kunde", "client",
+    "service", "tjenester", "it", "tech", "data", "app", "frontend",
+    "backend", "fullstack", "ux", "ui", "seo", "drift", "ops", "kurs",
+    "mentor", "referanse", "reference", "nettverk", "network"
+  ],
+  "reserved": ["aleksander", "rekruttering", "recruiting", "application", "søknad"],
+  "neverAlone": [
+    "a", "info", "post", "mail", "epost", "kontakt", "contact", "admin",
+    "support", "sales", "salg", "hei", "hello", "hi", "hr", "help", "hjelp",
+    "office", "kontor", "jobb", "job", "cv", "it", "news", "press", "presse",
+    "media", "service", "team", "web", "dev", "app", "data", "faktura",
+    "invoice", "booking", "business", "firma"
+  ],
+  "tierWeights": [5, 35, 60],
+  "reuseAfterDays": 365
+}

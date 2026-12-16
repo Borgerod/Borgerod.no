@@ -101,7 +101,7 @@ _Goal: keep my phone number away from scrapers, and protect the site._
 | Rate limit | Max 5 phone requests per visitor per 10 min. | [Vercel WAF Rate Limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting-sdk) |
 | Region block | Whole site. Only allowed countries get in. | [Vercel WAF Custom Rules](https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules) |
 | CSP + nonce | Blocks injected scripts (XSS). | [Next.js CSP](https://nextjs.org/docs/app/guides/content-security-policy) |
-| Honeypot _(planned)_ | Unique hidden bait email + fake number per visitor. Spam to a bait reveals the scraper. | [Project Honey Pot](https://www.projecthoneypot.org/) method |
+| Honeypot | Unique hidden bait email per page view plus a fake phone number, logged with visitor IP and country. Spam to a bait reveals the scraper. Live counters are shown in the "My numbers" card. | [Project Honey Pot](https://www.projecthoneypot.org/) method, [Upstash Redis](https://upstash.com/), [Forward Email](https://forwardemail.net/) webhook |
 
 <details>
 <summary>Region block: allowed and blocked countries</summary>

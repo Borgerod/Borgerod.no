@@ -99,6 +99,12 @@ export type JobProject = Pick<
 export type Stats = {
   github: GitHubStats | null;
   leetCode: LeetCodeStats | null;
+  honeypot: HoneypotStats | null;
+};
+
+export type HoneypotStats = {
+  issued: number;
+  caught: number;
 };
 
 export type BentoItem = {

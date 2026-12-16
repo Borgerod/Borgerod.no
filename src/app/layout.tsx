@@ -8,6 +8,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { headers } from "next/headers";
 import type { ProfilePage, WithContext } from "schema-dts";
 import Script from "next/script";
+import HoneypotBait from "./components/content.components/HoneypotBait";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -200,6 +201,7 @@ export default async function RootLayout({
           which i do not want to do for clarity. 
         */}
         <Providers>{children}</Providers>
+        <HoneypotBait />
         <Analytics />
         <SpeedInsights />
       </body>

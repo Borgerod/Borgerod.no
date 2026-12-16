@@ -2,6 +2,7 @@ import { cn } from "@heroui/react";
 import { Card } from "@heroui/react";
 import { ComponentBaseProps, Stats } from "@/lib/types";
 import { getGithubStats, getLeetCodeStats } from "@/lib/stats";
+import { getHoneypotStats } from "@/lib/honeypot";
 import StylizedCircle from "../design.components/StylizedCircle";
 import Image from "next/image";
 import { unstable_cache } from "next/cache";
@@ -11,15 +12,36 @@ import { unstable_cache } from "next/cache";
 // the numbers change slowly and GitHub/LeetCode calls are slow.
 const getStats = unstable_cache(
   async () => {
-    const [github, leetCode] = await Promise.all([
+    const [github, leetCode, honeypot] = await Promise.all([
       getGithubStats(),
       getLeetCodeStats(),
+      getHoneypotStats().catch(() => null), // the security counters must never hide the other stats
     ]);
-    return { github, leetCode };
+    return { github, leetCode, honeypot };
   },
   ["stat-card"],
   { revalidate: 3600 },
 );
+
+/* one number + label in the stat card */
+function StatItem({
+  id,
+  value,
+  label,
+}: {
+  id: string;
+  value: number | string;
+  label: string;
+}) {
+  return (
+    <div id={id} className="grid grid-cols-subgrid gap-0 h-fit ">
+      <span className="text-xl font-light text-primary! sm:leading-none leading-none text-nowrap self-baseline ">
+        {value}
+      </span>
+      <span className="text-xs leading-none sm:leading-2.5 ">{label}</span>
+    </div>
+  );
+}
 
 function StatContent({ stats }: { stats: Stats }) {
   if (!stats.github || !stats.leetCode) {
@@ -63,47 +85,32 @@ function StatContent({ stats }: { stats: Stats }) {
         MY NUMBERS
       </h3>
 
-      <div className="grid grid-cols-subgrid gap-0 h-fit ">
-        <span className="text-xl font-light text-primary! sm:leading-none leading-none text-nowrap self-baseline ">
-          {stats.github.totalContributions}
-        </span>
-        <span className="text-xs leading-none sm:leading-2.5 ">
-          GitHub contributions
-        </span>
-      </div>
-      <div className="grid grid-cols-subgrid gap-0 h-fit ">
-        <span className="text-xl font-light text-primary! sm:leading-none leading-none text-nowrap self-baseline ">
-          {stats.github.totalRepos}
-        </span>
-        <span className="text-xs leading-none sm:leading-2.5 ">
-          Repositories
-        </span>
-      </div>
+      <StatItem
+        id="stat-item-github-contributions"
+        value={stats.github.totalContributions}
+        label="GitHub contributions"
+      />
+      <StatItem
+        id="stat-item-repositories"
+        value={stats.github.totalRepos}
+        label="Repositories"
+      />
 
-      <div className="grid grid-cols-subgrid gap-0 h-fit ">
-        <span className="text-xl font-light text-primary! sm:leading-none leading-none text-nowrap self-baseline ">
-          {stats.github.yearsExp}+
-        </span>
-        <span className="text-xs leading-none sm:leading-2.5 ">
-          Years experience
-        </span>
-      </div>
-      <div className="grid grid-cols-subgrid gap-0 h-fit ">
-        <span className="text-xl font-light text-primary! sm:leading-none leading-none text-nowrap self-baseline ">
-          {stats.github.yearsExpProf}+
-        </span>
-        <span className="text-xs leading-none sm:leading-2.5 ">
-          Years as professional
-        </span>
-      </div>
-      <div className="grid grid-cols-subgrid gap-0 h-fit ">
-        <span className="text-xl font-light text-primary! sm:leading-none leading-none text-nowrap self-baseline ">
-          {stats.leetCode.allSubmissions}
-        </span>
-        <span className="text-xs leading-none sm:leading-2.5 ">
-          Leetcode submissions
-        </span>
-      </div>
+      <StatItem
+        id="stat-item-years-experience"
+        value={`${stats.github.yearsExp}+`}
+        label="Years experience"
+      />
+      <StatItem
+        id="stat-item-years-professional"
+        value={`${stats.github.yearsExpProf}+`}
+        label="Years as professional"
+      />
+      <StatItem
+        id="stat-item-leetcode-submissions"
+        value={stats.leetCode.allSubmissions}
+        label="Leetcode submissions"
+      />
 
       <div className="grid grid-cols-subgrid gap-0 h-fit ">
         <span className="text-xs items-baseline leading-none sm:leading-2.5 text-nowrap self-baseline">
@@ -123,6 +130,21 @@ function StatContent({ stats }: { stats: Stats }) {
           of other participants
         </span>
       </div>
+
+      {stats.honeypot && (
+        <>
+          <StatItem
+            id="stat-item-honeypot-baits"
+            value={stats.honeypot.issued}
+            label="Bait emails planted"
+          />
+          <StatItem
+            id="stat-item-honeypot-caught"
+            value={stats.honeypot.caught}
+            label="Scrapers caught"
+          />
+        </>
+      )}
     </>
   );
 }
@@ -133,6 +155,7 @@ export default async function StatCard({ className }: ComponentBaseProps) {
   const stats: Stats = await getStats().catch(() => ({
     github: null,
     leetCode: null,
+    honeypot: null,
   }));
   return (
     <>
@@ -144,7 +167,7 @@ export default async function StatCard({ className }: ComponentBaseProps) {
           "text-secondary",
           "font-light",
           "p-0",
-          "pt-2",
+          "py-2", // bottom room too: the last row of labels sits on the clipped card edge
           "shadow-none",
           "rounded-none",
           "font-light",
