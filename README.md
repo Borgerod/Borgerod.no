@@ -29,6 +29,7 @@ Built with Next.js, it features interactive components, structured work history,
   - [TODO:](#todo)
     - [Necessary](#necessary)
     - [Optional](#optional)
+  - [Website Security](#website-security)
   - [Performance](#performance)
     - [LightHouse (SEO)](#lighthouse-seo)
     - [Vercel Speed Insights](#vercel-speed-insights)
@@ -88,6 +89,34 @@ _all of the todos found in the project files **should** be referenced here_
 - [ ] update job banners (logo long)
 - [ ] make profile image maker that automatically removed background and crops accordingly. no manual laber.
 - [ ] add tracking of visitors? note: prob would break gdpr but its a private website and I am tracking information of legal entities (employees of a business) and not private individual's personal data, so whatever.
+
+## Website Security
+
+_Goal: keep my phone number away from scrapers, and protect the site._
+
+| Measure | What it does | Tool |
+| --- | --- | --- |
+| Server-only phone number | Number is never in the page code. `/api/phone` sends it only after the checks below. | Next.js Route Handler |
+| Bot check | Invisible "are you human?" check before the number is shown. | [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) |
+| Rate limit | Max 5 phone requests per visitor per 10 min. | [Vercel WAF Rate Limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting-sdk) |
+| Region block | Whole site. Only allowed countries get in. | [Vercel WAF Custom Rules](https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules) |
+| CSP + nonce | Blocks injected scripts (XSS). | [Next.js CSP](https://nextjs.org/docs/app/guides/content-security-policy) |
+| Honeypot _(planned)_ | Unique hidden bait email + fake number per visitor. Spam to a bait reveals the scraper. | [Project Honey Pot](https://www.projecthoneypot.org/) method |
+
+<details>
+<summary>Region block: allowed and blocked countries</summary>
+<br>
+
+**Allowed:** AT, BE, HR, CY, DK, EE, FI, FR, DE, GR, IE, IT, LV, LT, LU, MT, NL, PT, SI, ES, SE, NO, GB, CH, IS, US.
+_US is allowed so Google can crawl the site (Googlebot crawls mostly from the US)._
+
+**Blocked:** every other country, including:
+
+- Eastern Europe ([UN M49](https://unstats.un.org/unsd/methodology/m49/)): BY, BG, CZ, HU, MD, PL, RO, RU, SK, UA
+- All of Africa, Asia, Oceania and South America
+- North America except the US
+
+</details>
 
 ## Performance
 
