@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
-/* 
-Nonces has has been set up and should be ready for use, 
-however my website is static with exception for github and leetcode API's which are excempt from CSP,
-
-Therefore this functionality is only for display puposes
+/*
+  Sets the Content Security Policy with a fresh nonce per request, plus the other security headers.
+  Follows the Next.js guide: https://nextjs.org/docs/app/guides/content-security-policy
 */
 
 export function proxy(request: NextRequest) {
@@ -26,7 +24,6 @@ export function proxy(request: NextRequest) {
     frame-ancestors 'none';
     upgrade-insecure-requests;
     connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com;
-    ${isLighthouse ? "" : "require-trusted-types-for 'script';"}
 `;
   const contentSecurityPolicyHeaderValue = cspHeader
     .replace(/\s{2,}/g, " ")
@@ -59,9 +56,10 @@ export function proxy(request: NextRequest) {
   );
   response.headers.set("Cross-Origin-Opener-Policy", "same-origin");
   response.headers.set("X-Frame-Options", "DENY");
+  /* private: every page view has its own nonce and honeypot bait, so only the visitor's own browser may cache it */
   response.headers.set(
     "Cache-Control",
-    "public, max-age=3600, stale-while-revalidate=86400",
+    "private, max-age=3600, stale-while-revalidate=86400",
   );
 
   return response;
