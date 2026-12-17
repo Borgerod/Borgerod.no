@@ -3,6 +3,10 @@ import { NextRequest, NextResponse } from "next/server";
 /*
   Sets the Content Security Policy with a fresh nonce per request, plus the other security headers.
   Follows the Next.js guide: https://nextjs.org/docs/app/guides/content-security-policy
+
+  style-src-attr: a nonce cannot cover a style attribute, and next/image always writes one
+  (the sizing of `fill` images). Without it those images render at full size. Only style
+  attributes are opened up: <style> elements and stylesheets still need the nonce.
 */
 
 export function proxy(request: NextRequest) {
@@ -15,6 +19,7 @@ export function proxy(request: NextRequest) {
     default-src 'self';
     script-src 'self' 'nonce-${nonce}'${isLighthouse ? " 'unsafe-inline'" : " 'strict-dynamic'"} ${isDev ? " 'unsafe-eval'" : ""};
     style-src 'self' 'nonce-${nonce}'${isLighthouse ? " 'unsafe-inline'" : ""};
+    style-src-attr 'unsafe-inline';
     img-src 'self' blob: data:;
     font-src 'self';
     object-src 'none';

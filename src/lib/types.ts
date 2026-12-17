@@ -69,6 +69,7 @@ export type JobItem = {
   description: string;
   assets: string[];
   embeds: EmbedItem[];
+  time_spent?: string; // work time on a project, counted from days with commits
   projects?: JobProject[];
 };
 
@@ -90,6 +91,7 @@ export type JobProject = Pick<
   | "responsibilities"
   | "assets"
   | "embeds"
+  | "time_spent"
 > & {
   name: string;
   repo: string;
@@ -100,6 +102,13 @@ export type Stats = {
   github: GitHubStats | null;
   leetCode: LeetCodeStats | null;
   honeypot: HoneypotStats | null;
+  security: SecurityStats | null;
+};
+
+export type SecurityStats = {
+  layers: number; // security measures on the site
+  botsStopped: number; // failed the "are you human" check
+  phoneReveals: number; // passed it and got the phone number
 };
 
 export type HoneypotStats = {
@@ -116,7 +125,12 @@ export type GitHubStats = {
   yearsExpProf: number;
   totalRepos: number;
   totalContributions: number;
+  contributionPeriod: { start: string; end: string }; // ISO dates, the 12 months GitHub counted
+  contributionBreakdown: CountRow[]; // adds up to totalContributions
 };
+
+// one label + count line (contribution breakdown, audit)
+export type CountRow = { label: string; count: number; note?: string };
 
 export type LeetCodeStatList = {
   beatsPercentage: LeetCodeBeats[];

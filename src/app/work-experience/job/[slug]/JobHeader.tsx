@@ -63,6 +63,7 @@ export default function JobHeader({ job, view }: { job: JobItem; view: JobItem }
           </h1>
           <p id="job-header-meta" className="mt-4 text-lg text-secondary">
             {job.position.join(" · ")} · {job.period.start} – {job.period.end}
+            {view.time_spent && ` · ${view.time_spent}`}
           </p>
         </div>
       </header>

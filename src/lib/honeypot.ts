@@ -1,6 +1,6 @@
 import { randomInt } from "node:crypto";
 import config from "@/data/honeypot.json";
-import { redis } from "@/lib/redis";
+import { environment, redis } from "@/lib/redis";
 import { HoneypotStats } from "@/lib/types";
 
 /*
@@ -28,8 +28,7 @@ export type BaitCatch = {
   issuedTo: BaitVisitor[];
 };
 
-/* one database is shared by production, preview and local dev: keep their data apart */
-const PREFIX = `hp:${process.env.VERCEL_ENV ?? "development"}`;
+const PREFIX = `hp:${environment}`;
 const KEY = {
   bait: (local: string) => `${PREFIX}:bait:${local}`,
   burned: `${PREFIX}:burned`,

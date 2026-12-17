@@ -1,0 +1,29 @@
+{
+  "goal": "Keeps my phone number away from scrapers and protects the site.",
+  "layers": [
+    {
+      "name": "Server-only phone number",
+      "description": "The number is never in the page code. It is sent only after the checks below."
+    },
+    {
+      "name": "Bot check",
+      "description": "An invisible \"are you human?\" check runs before the number is shown."
+    },
+    {
+      "name": "Rate limit",
+      "description": "Each visitor can only ask for the number a few times in a short period."
+    },
+    {
+      "name": "Region block",
+      "description": "Only visitors from allowed countries get in. Google's crawlers are verified and always pass."
+    },
+    {
+      "name": "CSP + nonce",
+      "description": "Blocks injected scripts (XSS)."
+    },
+    {
+      "name": "Honeypot",
+      "description": "Hidden bait contact details that only a scraper can find. Spam sent to a bait reveals the scraper."
+    }
+  ]
+}

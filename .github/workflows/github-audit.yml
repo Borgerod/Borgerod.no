@@ -1,0 +1,50 @@
+name: GitHub contributions audit
+
+# Redoes the audit behind the (i) on the "GitHub contributions" number and commits the new
+# dates and numbers (src/data/github_audit.json). Same command as locally: npm run audit:github
+#
+# Needs the repository secret AUDIT_GITHUB_TOKEN: a personal access token (classic) with the
+# scopes `repo` (read the history of the private repositories) and `read:user` (read the
+# private contribution counts). The run fails, and writes nothing, when the token cannot read it all.
+#
+# GitHub turns scheduled workflows off in a public repository after 60 days without activity:
+# https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
+
+on:
+  schedule:
+    - cron: "17 5 16 12 *" # every 16 December, 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: github-audit
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the audit
+        env:
+          GH_TOKEN: ${{ secrets.AUDIT_GITHUB_TOKEN }}
+          AUDIT_GITHUB_TOKEN: ${{ secrets.AUDIT_GITHUB_TOKEN }}
+          # the saved history holds private repositories: outside the checkout, gone with the runner
+          GITHUB_HISTORY_DIR: ${{ runner.temp }}/github-history
+        run: |
+          gh auth setup-git
+          npm run audit:github
+
+      - name: Commit the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/github_audit.json
+          git diff --cached --quiet || git commit -m "chore(audit): update GitHub contributions audit"
+          git push

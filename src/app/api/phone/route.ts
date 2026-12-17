@@ -1,4 +1,6 @@
 import { checkRateLimit } from "@vercel/firewall";
+import { after } from "next/server";
+import { countSecurityEvent } from "@/lib/security";
 
 /*
   Returns the phone number only after a passed Cloudflare Turnstile check.
@@ -61,11 +63,13 @@ export async function POST(request: Request) {
     .catch(() => null);
 
   if (!verification?.success) {
+    after(() => countSecurityEvent("botsStopped"));
     return Response.json(
       { error: "Verification failed" },
       { status: 403, headers: noStore },
     );
   }
 
+  after(() => countSecurityEvent("phoneReveals"));
   return Response.json({ phoneNumber }, { headers: noStore });
 }
