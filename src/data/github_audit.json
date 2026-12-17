@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-16",
+  "period": {
+    "start": "2025-12-14",
+    "end": "2026-12-16"
+  },
+  "total": 2093,
+  "reposChecked": 142,
+  "reposOwn": 68,
+  "reposEmployers": 74,
+  "commitsChecked": 24033,
+  "pullRequests": 349,
+  "releasePullRequests": 193,
+  "automated": [
+    {
+      "label": "Dependabot",
+      "count": 0
+    },
+    {
+      "label": "Profile README bot",
+      "count": 0
+    },
+    {
+      "label": "Scheduled scripts",
+      "count": 0
+    }
+  ],
+  "rules": {
+    "label": "How GitHub counts contributions",
+    "url": "https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference"
+  },
+  "profile": {
+    "label": "github.com/Borgerod",
+    "url": "https://github.com/Borgerod"
+  },
+  "matched": 2089
+}

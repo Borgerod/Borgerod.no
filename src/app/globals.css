@@ -220,6 +220,14 @@ main {
   z-index: 1;
 }
 
+/* every modal (HeroUI): blur the page behind it and never darken it,
+   a dark backdrop shows through glass dialogs and turns them gray */
+@layer components {
+  .modal__backdrop {
+    @apply bg-transparent backdrop-blur-md;
+  }
+}
+
 /* card look as a utility: same corner as the HeroUI .card rule above,
    so unset-card + md:card / sm:card brings the corner back */
 @utility card {

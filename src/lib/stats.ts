@@ -20,6 +20,14 @@ const GITHUB_QUERY = `
         totalCount
       }
       contributionsCollection {
+        startedAt
+        endedAt
+        totalCommitContributions
+        totalPullRequestContributions
+        totalPullRequestReviewContributions
+        totalIssueContributions
+        totalRepositoryContributions
+        restrictedContributionsCount
         contributionCalendar {
           totalContributions
         }
@@ -47,12 +55,32 @@ export async function getGithubStats(): Promise<GitHubStats> {
   const today = new Date();
   const startDiff = today.getFullYear() - startDate.getFullYear();
   const profDiff = today.getFullYear() - profStart.getFullYear();
+  const contributions = user.contributionsCollection;
+  const totalContributions = contributions.contributionCalendar.totalContributions;
+  // what the token may not read in detail, GitHub returns as one "restricted" sum
+  const counted = [
+    { label: "Commits", count: contributions.totalCommitContributions },
+    { label: "Pull requests", count: contributions.totalPullRequestContributions },
+    { label: "Reviews", count: contributions.totalPullRequestReviewContributions },
+    { label: "Issues", count: contributions.totalIssueContributions },
+    { label: "New repositories", count: contributions.totalRepositoryContributions },
+    { label: "Private, not split by type", count: contributions.restrictedContributionsCount },
+  ];
+  const sum = counted.reduce((a, row) => a + row.count, 0);
   return {
     yearsExp: startDiff,
     yearsExpProf: profDiff,
     totalRepos: user.repositories.totalCount,
-    totalContributions:
-      user.contributionsCollection.contributionCalendar.totalContributions,
+    totalContributions,
+    contributionPeriod: {
+      start: contributions.startedAt,
+      end: contributions.endedAt,
+    },
+    // the calendar also counts a few things GitHub has no own counter for (e.g. joining an organisation)
+    contributionBreakdown: [
+      ...counted,
+      { label: "Other, like joining an organisation", count: totalContributions - sum },
+    ].filter((row) => row.count > 0),
   };
 }
 

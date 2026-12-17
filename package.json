@@ -9,7 +9,8 @@
     "build": "next build",
     "start": "next start",
     "firewall:sync-google": "node scripts/sync-googlebot-ranges.mjs",
-    "lint": "eslint"
+    "lint": "eslint",
+    "audit:github": "python scripts/github-audit/update_audit.py"
   },
   "dependencies": {
     "@gravity-ui/icons": "^2.17.0",

@@ -43,6 +43,7 @@ Built with Next.js, it features interactive components, structured work history,
     - [LayoutBuilder](#layoutbuilder)
   - [Usage - how to install and run project](#usage----how-to-install-and-run-project)
     - [Installation](#installation)
+    - [Update the GitHub audit](#update-the-github-audit)
     - [Deploy on Vercel](#deploy-on-vercel)
 
 ## TODO:
@@ -101,7 +102,9 @@ _Goal: keep my phone number away from scrapers, and protect the site._
 | Rate limit | Max 5 phone requests per visitor per 10 min. | [Vercel WAF Rate Limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting-sdk) |
 | Region block | Whole site. Only allowed countries get in. Google's crawlers always pass, checked against [Google's published IP ranges](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests), not the name a bot gives itself. | [Vercel WAF Custom Rules](https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules) |
 | CSP + nonce | Blocks injected scripts (XSS). | [Next.js CSP](https://nextjs.org/docs/app/guides/content-security-policy) |
-| Honeypot | Unique hidden bait email per page view plus a fake phone number, logged with visitor IP and country. Spam to a bait reveals the scraper. Live counters are shown in the "My numbers" card. | [Project Honey Pot](https://www.projecthoneypot.org/) method, [Upstash Redis](https://upstash.com/), [Forward Email](https://forwardemail.net/) webhook |
+| Honeypot | Unique hidden bait email per page view plus a fake phone number, logged with visitor IP and country. Spam to a bait reveals the scraper. The number of scrapers caught is shown on the "Security" page of the "My numbers" card. | [Project Honey Pot](https://www.projecthoneypot.org/) method, [Upstash Redis](https://upstash.com/), [Forward Email](https://forwardemail.net/) webhook |
+
+The "Security" page of the "My numbers" card also shows: how many measures are in this table, with an info dialog that lists them (list in `src/data/security.json`, keep the two in step), bots stopped by the bot check, and phone number reveals. The last two are counted in `/api/phone`.
 
 <details>
 <summary>Region block: allowed and blocked countries</summary>
@@ -290,6 +293,26 @@ bun dev
 ```
 
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Update the GitHub audit
+
+The "GitHub contributions" number opens a dialog with an audit: proof that the number holds no bot contributions.
+The number itself is live. The audit is a dated check and has to be run again to get a new date.
+
+```bash
+npm run audit:github
+```
+
+| | Run it yourself | Automatic |
+|---|---|---|
+| When | any time, about one minute | every 16 December (GitHub Actions: `.github/workflows/github-audit.yml`) |
+| Needs | the `_github-history` folder next to this repo, `gh` logged in, `GITHUB_TOKEN` in `.env.local` | repository secret `AUDIT_GITHUB_TOKEN`: classic token with `repo` and `read:user` |
+| Writes | `src/data/github_audit.json` (the dates and numbers in the dialog) | the same file |
+| Publish | commit and push that file | commits and pushes to `main` by itself |
+
+It stops with `FAILED: ...` and writes nothing if anything could not be fetched.
+
+_GitHub turns the yearly run off when the repo has had no activity for 60 days. Turn it on again under Actions, or start it by hand there ("Run workflow")._
 
 ### Deploy on Vercel
 

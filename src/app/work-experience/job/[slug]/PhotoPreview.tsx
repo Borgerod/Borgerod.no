@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Button, Card, cn } from "@heroui/react";
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "@gravity-ui/icons";
 import { captions, useLightbox } from "@/app/components/content.components/Lightbox";
+import { PaginationDots, usePagedStrip } from "@/app/components/base.components/PagedStrip";
 
 /* Gallery: big framed preview (click = lightbox), its caption from captions.json
    beside it with prev/next, and a thumbnail strip below (2 rows, scrolled with chevrons
@@ -17,14 +18,6 @@ const NAV_BUTTON = {
   className: "bg-glass-white text-foreground",
 } as const;
 
-// which page of the thumbnail strip is showing, and how many pages it has (1 page = 1 strip width)
-function stripPages(strip: HTMLElement) {
-  const { scrollLeft, scrollWidth, clientWidth } = strip;
-  const count = Math.ceil(scrollWidth / clientWidth);
-  const atEnd = scrollLeft >= scrollWidth - clientWidth - 1;
-  return { page: atEnd ? count - 1 : Math.round(scrollLeft / clientWidth), count };
-}
-
 export default function PhotoPreview({
   assets,
   caption,
@@ -34,9 +27,8 @@ export default function PhotoPreview({
 }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const openLightbox = useLightbox(assets, caption);
-  const stripRef = useRef<HTMLDivElement>(null);
-  const [stripPage, setStripPage] = useState(0);
-  const [stripPageCount, setStripPageCount] = useState(1);
+  const { stripRef, page: stripPage, pageCount: stripPageCount, goToPage: goToStripPage, scrollByPage: scrollStrip } =
+    usePagedStrip<HTMLDivElement>();
 
   // keep the picked thumbnail visible when prev/next moves past the strip's edge
   useEffect(() => {
@@ -45,35 +37,7 @@ export default function PhotoPreview({
       block: "nearest",
       inline: "nearest",
     });
-  }, [selectedIndex]);
-
-  // dot pagination follows the strip: page on scroll, page count on resize
-  useEffect(() => {
-    const strip = stripRef.current;
-    if (!strip) return;
-    const readPages = () => {
-      const { page, count } = stripPages(strip);
-      setStripPage(page);
-      setStripPageCount(count);
-    };
-    const observer = new ResizeObserver(readPages);
-    observer.observe(strip);
-    strip.addEventListener("scroll", readPages, { passive: true });
-    return () => {
-      observer.disconnect();
-      strip.removeEventListener("scroll", readPages);
-    };
-  }, []);
-
-  const goToStripPage = (page: number) => {
-    const strip = stripRef.current;
-    strip?.scrollTo({ left: page * strip.clientWidth, behavior: "smooth" });
-  };
-
-  const scrollStrip = (direction: number) => {
-    const strip = stripRef.current;
-    strip?.scrollBy({ left: direction * strip.clientWidth, behavior: "smooth" });
-  };
+  }, [selectedIndex, stripRef]);
 
   if (!assets.length) return null; // job without images yet
 
@@ -174,24 +138,14 @@ export default function PhotoPreview({
             <ChevronRight />
           </Button>
         </div>
-        {stripPageCount > 1 && (
-          <div id="thumbnail-pagination" className="flex justify-center gap-2">
-            {Array.from({ length: stripPageCount }, (_, page) => (
-              <button
-                key={page}
-                type="button"
-                id="thumbnail-pagination-dot"
-                aria-label={`Thumbnail page ${page + 1}`}
-                aria-current={page === stripPage}
-                onClick={() => goToStripPage(page)}
-                className={cn(
-                  "h-2 rounded-full transition-all",
-                  page === stripPage ? "w-6 bg-green-base" : "w-2 bg-glass-gray-2 hover:bg-glass-gray-undertone",
-                )}
-              />
-            ))}
-          </div>
-        )}
+        <PaginationDots
+          id="thumbnail-pagination"
+          dotId="thumbnail-pagination-dot"
+          label="Thumbnail page"
+          page={stripPage}
+          pageCount={stripPageCount}
+          onSelect={goToStripPage}
+        />
         </>
       )}
     </section>

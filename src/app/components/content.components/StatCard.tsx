@@ -3,150 +3,180 @@ import { Card } from "@heroui/react";
 import { ComponentBaseProps, Stats } from "@/lib/types";
 import { getGithubStats, getLeetCodeStats } from "@/lib/stats";
 import { getHoneypotStats } from "@/lib/honeypot";
+import { getSecurityStats } from "@/lib/security";
 import StylizedCircle from "../design.components/StylizedCircle";
 import Image from "next/image";
 import { unstable_cache } from "next/cache";
+import { ReactNode } from "react";
+import { InfoIcon } from "../base.components/Icons";
+import GithubAuditInfo from "./GithubAuditInfo";
+import SecurityInfo from "./SecurityInfo";
+import StatInfoModal from "./StatInfoModal";
+import Carousel from "../base.components/PagedStrip";
 
 // The page is rendered per request (layout reads the CSP nonce header), so the
 // stats are cached here instead: one upstream fetch per hour (3600 s), since
 // the numbers change slowly and GitHub/LeetCode calls are slow.
 const getStats = unstable_cache(
   async () => {
-    const [github, leetCode, honeypot] = await Promise.all([
+    const [github, leetCode, honeypot, security] = await Promise.all([
       getGithubStats(),
       getLeetCodeStats(),
       getHoneypotStats().catch(() => null), // the security counters must never hide the other stats
+      getSecurityStats().catch(() => null),
     ]);
-    return { github, leetCode, honeypot };
+    return { github, leetCode, honeypot, security };
   },
-  ["stat-card"],
+  ["stat-card", "contribution-breakdown", "security"], // key names the cached data: a new field needs a new key
   { revalidate: 3600 },
 );
 
-/* one number + label in the stat card */
+/* one number + label in the stat card; with `info` the stat opens a dialog explaining the number */
 function StatItem({
   id,
   value,
   label,
+  note,
+  info,
 }: {
   id: string;
   value: number | string;
   label: string;
+  note?: string; // small text after the number, e.g. the period it covers
+  info?: ReactNode; // dialog body
 }) {
-  return (
-    <div id={id} className="grid grid-cols-subgrid gap-0 h-fit ">
+  const classes = "grid grid-cols-subgrid gap-0 h-fit ";
+  const content = (
+    <>
       <span className="text-xl font-light text-primary! sm:leading-none leading-none text-nowrap self-baseline ">
         {value}
+        {note && (
+          <span id="stat-item-note" className="text-xs text-secondary">
+            {" "}
+            {note}
+          </span>
+        )}
       </span>
-      <span className="text-xs leading-none sm:leading-2.5 ">{label}</span>
+      <span className="text-xs leading-none sm:leading-2.5 ">
+        {label}
+        {info && (
+          <InfoIcon size={12} className="inline align-[-2px] ml-0.5" />
+        )}
+      </span>
+    </>
+  );
+
+  if (info)
+    return (
+      <StatInfoModal id={id} title={label} trigger={content} className={classes}>
+        {info}
+      </StatInfoModal>
+    );
+  return (
+    <div id={id} className={classes}>
+      {content}
     </div>
   );
 }
 
-function StatContent({ stats }: { stats: Stats }) {
-  if (!stats.github || !stats.leetCode) {
-    return (
-      <div
-        className={cn(
-          "w-full",
-          "gap-x-1",
-          "gap-y-3",
-          "grid",
-          "grid-rows-auto",
-          "grid-cols-2",
-          "",
-          "",
-        )}
-      >
-        <h3
-          className={cn(
-            "text-xs",
-            "font sm:leading-2.5-normal",
-            "col-start-1",
-            "col-span-full",
-          )}
-        >
-          MY NUMBERS
-        </h3>
-      </div>
-    );
-  }
-
+/* one page of the stat card carousel: a title and its numbers, two per row */
+function StatPage({ id, title, children }: { id: string; title: string; children?: ReactNode }) {
   return (
-    <>
-      <h3
-        className={cn(
-          "text-xs",
-          "font sm:leading-2.5-normal",
-          "col-start-1",
-          "col-span-full",
-        )}
-      >
-        MY NUMBERS
+    <div id={id} className="w-full h-full gap-x-1 gap-y-2.5 grid grid-rows-auto grid-cols-2 content-start">
+      <h3 className="text-xs font sm:leading-2.5-normal col-start-1 col-span-full uppercase">
+        {title}
       </h3>
+      {children}
+    </div>
+  );
+}
 
-      <StatItem
-        id="stat-item-github-contributions"
-        value={stats.github.totalContributions}
-        label="GitHub contributions"
-      />
-      <StatItem
-        id="stat-item-repositories"
-        value={stats.github.totalRepos}
-        label="Repositories"
-      />
-
-      <StatItem
-        id="stat-item-years-experience"
-        value={`${stats.github.yearsExp}+`}
-        label="Years experience"
-      />
-      <StatItem
-        id="stat-item-years-professional"
-        value={`${stats.github.yearsExpProf}+`}
-        label="Years as professional"
-      />
-      <StatItem
-        id="stat-item-leetcode-submissions"
-        value={stats.leetCode.allSubmissions}
-        label="Leetcode submissions"
-      />
-
-      <div className="grid grid-cols-subgrid gap-0 h-fit ">
-        <span className="text-xs items-baseline leading-none sm:leading-2.5 text-nowrap self-baseline">
-          Beats{" "}
-          <span className="text-xl text-wrapfont-light text-primary! sm:leading-none leading-none text-nowrap self-baseline">
-            {/* rounded below 430px, exact above; CSS because this renders on the server (no window) */}
-            <span className="min-[430px]:hidden">
-              {Math.round(stats.leetCode.beatsPercentage)}
-            </span>
-            <span className="max-[429px]:hidden">
-              {stats.leetCode.beatsPercentage}
-            </span>
-            %
-          </span>
-        </span>
-        <span className="text-xs leading-none sm:leading-2.5 ">
-          of other participants
-        </span>
-      </div>
-
-      {stats.honeypot && (
+/* the pages of the carousel; a page without data is left out */
+function statPages(stats: Stats) {
+  return [
+    <StatPage key="numbers" id="stat-page-numbers" title="My numbers">
+      {stats.github && stats.leetCode && (
         <>
           <StatItem
-            id="stat-item-honeypot-baits"
-            value={stats.honeypot.issued}
-            label="Bait emails planted"
+            id="stat-item-github-contributions"
+            value={stats.github.totalContributions}
+            label="GitHub contributions"
+            note="past year"
+            info={<GithubAuditInfo github={stats.github} />}
           />
+          <StatItem
+            id="stat-item-repositories"
+            value={stats.github.totalRepos}
+            label="Repositories"
+          />
+          <StatItem
+            id="stat-item-years-experience"
+            value={`${stats.github.yearsExp}+`}
+            label="Years experience"
+          />
+          <StatItem
+            id="stat-item-years-professional"
+            value={`${stats.github.yearsExpProf}+`}
+            label="Years as professional"
+          />
+          <StatItem
+            id="stat-item-leetcode-submissions"
+            value={stats.leetCode.allSubmissions}
+            label="Leetcode submissions"
+          />
+          <div id="stat-item-leetcode-beats" className="grid grid-cols-subgrid gap-0 h-fit ">
+            <span className="text-xs items-baseline leading-none sm:leading-2.5 text-nowrap self-baseline">
+              Beats{" "}
+              <span className="text-xl text-wrapfont-light text-primary! sm:leading-none leading-none text-nowrap self-baseline">
+                {/* rounded below 430px, exact above; CSS because this renders on the server (no window) */}
+                <span className="min-[430px]:hidden">
+                  {Math.round(stats.leetCode.beatsPercentage)}
+                </span>
+                <span className="max-[429px]:hidden">
+                  {stats.leetCode.beatsPercentage}
+                </span>
+                %
+              </span>
+            </span>
+            <span className="text-xs leading-none sm:leading-2.5 ">
+              of other participants
+            </span>
+          </div>
+        </>
+      )}
+    </StatPage>,
+    (stats.honeypot || stats.security) && (
+      <StatPage key="security" id="stat-page-security" title="Security">
+        {stats.honeypot && (
           <StatItem
             id="stat-item-honeypot-caught"
             value={stats.honeypot.caught}
             label="Scrapers caught"
           />
-        </>
-      )}
-    </>
-  );
+        )}
+        {stats.security && (
+          <>
+            <StatItem
+              id="stat-item-security-layers"
+              value={stats.security.layers}
+              label="Security layers"
+              info={<SecurityInfo />}
+            />
+            <StatItem
+              id="stat-item-bots-stopped"
+              value={stats.security.botsStopped}
+              label="Bots stopped"
+            />
+            <StatItem
+              id="stat-item-phone-reveals"
+              value={stats.security.phoneReveals}
+              label="Phone number reveals"
+            />
+          </>
+        )}
+      </StatPage>
+    ),
+  ].filter(Boolean);
 }
 
 export default async function StatCard({ className }: ComponentBaseProps) {
@@ -156,6 +186,7 @@ export default async function StatCard({ className }: ComponentBaseProps) {
     github: null,
     leetCode: null,
     honeypot: null,
+    security: null,
   }));
   return (
     <>
@@ -196,6 +227,7 @@ export default async function StatCard({ className }: ComponentBaseProps) {
       >
         <StylizedCircle
           className={cn(
+            "pointer-events-none", // decoration: must not take clicks from the stats under it
             /* * placement */
             "blur-xs",
             "aspect-square",
@@ -232,6 +264,7 @@ export default async function StatCard({ className }: ComponentBaseProps) {
           height={387}
           alt="Borgerod logo"
           className={cn(
+            "pointer-events-none", // decoration: must not take clicks from the stats under it
             "bg-linear-to-br opacity-90",
             "h-full max-h-15 max-w-15",
             "bg-linear-to-br opacity-90 object-contain aspect-427/387",
@@ -243,24 +276,14 @@ export default async function StatCard({ className }: ComponentBaseProps) {
           )}
         />
 
-        <div
-          className={cn(
-            "w-full",
-            "h-full",
-            "gap-x-1",
-            "gap-y-3",
-            "grid",
-            "grid-rows-auto",
-            "grid-cols-2",
-            "grid-rows-auto",
-            "row-span-full",
-            "col-span-full",
-            "",
-            "",
-          )}
+        <Carousel
+          id="stats-carousel"
+          label="My numbers page"
+          className="row-span-full col-span-full h-full"
+          dotsClassName="pt-2"
         >
-          <StatContent stats={stats} />
-        </div>
+          {statPages(stats)}
+        </Carousel>
       </Card>
     </>
   );

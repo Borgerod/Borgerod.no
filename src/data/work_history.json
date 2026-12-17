@@ -151,6 +151,7 @@
         "repo": "https://github.com/Attaire",
         "page": "",
         "title": "Project lead and sole developer, Attaire",
+        "time_spent": "2.5 months of work",
         "description": "Attaire is an AI-driven fashion platform that builds a personal style profile for each user and uses it to suggest, plan and visualise outfits. I am the sole developer and project lead, responsible for the product from market research and architecture to design and delivery across web, mobile, admin and API. The AI layer combines hosted language models with self-hosted open-source models.",
         "languages": [
           "TypeScript",
