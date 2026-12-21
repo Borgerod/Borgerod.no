@@ -11,6 +11,9 @@ export default function SecurityInfo() {
           <div key={layer.name} id="security-info-layer" className="flex flex-col gap-1">
             <dt className="font-medium">{layer.name}</dt>
             <dd className="text-secondary">{layer.description}</dd>
+            <dd id="security-info-layer-tool" className="text-xs text-secondary">
+              Built with: <span className="font-medium text-primary">{layer.tool}</span>
+            </dd>
           </div>
         ))}
       </dl>
