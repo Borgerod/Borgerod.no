@@ -1,7 +1,13 @@
 "use client";
 
-import { createContext, useContext, useEffect } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from "react";
 import { usePathname } from "next/navigation";
+import modes from "@/data/modes.json";
 
 type Device = "mobile" | "tablet" | "desktop";
 const DeviceContext = createContext<Device>("desktop");
@@ -38,10 +44,54 @@ function BackgroundProvider({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+/*
+  Modes: a mode is a full look (profile image now, colours and background later), listed in src/data/modes.json.
+    - the website always shows the "active" mode from that file
+    - in development the ModeSwitch button can pick another one, remembered in localStorage
+    - the picked mode is set on <body data-mode="...">, so globals.css can style each mode
+*/
+const MODE_KEY = "mode";
+const MODE_EVENT = "mode-change";
+const isDev = process.env.NODE_ENV === "development";
+
+function subscribeMode(onChange: () => void) {
+  window.addEventListener(MODE_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(MODE_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+const readMode = () =>
+  (isDev && localStorage.getItem(MODE_KEY)) || modes.active;
+
+export function setMode(id: string) {
+  localStorage.setItem(MODE_KEY, id);
+  window.dispatchEvent(new Event(MODE_EVENT));
+}
+
+export function useMode() {
+  const id = useSyncExternalStore(subscribeMode, readMode, () => modes.active);
+  return modes.modes.find((mode) => mode.id === id) ?? modes.modes[0];
+}
+
+function ModeProvider({ children }: { children: React.ReactNode }) {
+  const mode = useMode();
+
+  useEffect(() => {
+    document.body.setAttribute("data-mode", mode.id);
+  }, [mode.id]);
+
+  return <>{children}</>;
+}
+
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <DeviceProvider>
-      <BackgroundProvider>{children}</BackgroundProvider>
+      <BackgroundProvider>
+        <ModeProvider>{children}</ModeProvider>
+      </BackgroundProvider>
     </DeviceProvider>
   );
 }

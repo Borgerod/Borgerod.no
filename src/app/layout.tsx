@@ -9,6 +9,7 @@ import { headers } from "next/headers";
 import type { ProfilePage, WithContext } from "schema-dts";
 import Script from "next/script";
 import HoneypotBait from "./components/content.components/HoneypotBait";
+import ModeSwitch from "./components/content.components/ModeSwitch";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -202,6 +203,7 @@ export default async function RootLayout({
         */}
         <Providers>{children}</Providers>
         <HoneypotBait />
+        {process.env.NODE_ENV === "development" && <ModeSwitch />}
         <Analytics />
         <SpeedInsights />
       </body>
