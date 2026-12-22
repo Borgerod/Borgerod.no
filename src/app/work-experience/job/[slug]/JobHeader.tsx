@@ -75,6 +75,8 @@ export default function JobHeader({ job, view }: { job: JobItem; view: JobItem }
           <StatTile
             key={stat.label}
             id="job-header-stat-tile"
+            // big corner like every card here; smaller than the tab buttons below, so they look different
+            className="rounded-5xl p-3 gap-1 [&_.portfolio-stat-value]:text-3xl"
             value={stat.value}
             label={stat.label}
             href={stat.href}

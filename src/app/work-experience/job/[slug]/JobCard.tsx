@@ -7,7 +7,7 @@ export default function JobCard({ job }: { job: JobItem }) {
 
   return (
     <section id="job-card about-the-role" className="flex-[2_1_480px] min-w-0 py-2 flex flex-col gap-4">
-      <h2 className="section-label">About the role</h2>
+      <h2 className="text-base text-primary font-light">About the role</h2>
       <p id="about-the-role-lead" className="text-2xl md:text-[26px] leading-snug tracking-tight">
         {lead}
       </p>

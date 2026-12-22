@@ -159,8 +159,17 @@
    (adds to Tailwind's own rounded-full, so @apply rounded-full gets it too) */
 @utility rounded-full {
   corner-shape: round;
+  --squircle: 0; /* read by SquirclePolyfill: leave this one round */
 }
 
+/* browsers without corner-shape: SquirclePolyfill.tsx draws the squircle itself.
+   --squircle does not inherit, so children of a round element still get squircles.
+   The marked element drops its round corner: the squircle is cut from the full box. */
+@property --squircle {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 1;
+}
 @theme {
   --radius-5xl: 4rem;
   /* card padding (p-card), used by the card utility */
@@ -348,9 +357,9 @@ main {
   @apply bg-glass-offwhite;
 }
 
-/* small uppercase section label (job page) */
+/* section title (job page): same look as the main-page card titles, no caps */
 @utility section-label {
-  @apply font-mono text-xs font-medium uppercase tracking-widest text-secondary;
+  @apply text-base font-light text-primary;
 }
 
 @utility borderless {

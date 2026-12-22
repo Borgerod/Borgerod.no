@@ -7,6 +7,10 @@ import { NextRequest, NextResponse } from "next/server";
   style-src-attr: a nonce cannot cover a style attribute, and next/image always writes one
   (the sizing of `fill` images). Without it those images render at full size. Only style
   attributes are opened up: <style> elements and stylesheets still need the nonce.
+
+  upgrade-insecure-requests is left out in dev: the dev server has no https, so on a
+  network address (e.g. a phone on http://192.168.x.x:3000) every file would be asked
+  for over https and fail. localhost is exempt from the upgrade, so it only shows there.
 */
 
 export function proxy(request: NextRequest) {
@@ -27,7 +31,7 @@ export function proxy(request: NextRequest) {
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
-    upgrade-insecure-requests;
+    ${isDev ? "" : "upgrade-insecure-requests;"}
     connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com;
 `;
   const contentSecurityPolicyHeaderValue = cspHeader

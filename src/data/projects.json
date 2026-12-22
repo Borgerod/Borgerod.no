@@ -77,6 +77,18 @@
     "subtools": ["Storybook", "Drizzle"]
   },
   {
+    "id": "Telegram Survailence",
+    "name": "Telegram Survailence",
+    "start": "2022-08",
+    "labels": { "who": "Hired", "type": "CLI tool", "code": "Public code" },
+    "icon": "/assets/images/project-logos/logo_telegram-survailance.png",
+    "alt": "Telegram Survailence logo icon",
+    "url": "https://github.com/Borgerod/Telegram_surveillance",
+    "description": "Monitoring CUI-software designed for Telegram, which activity monitors & extracts summary-data for +14k groups & channels. Which also had the option to extract the userbase and add them to your own channel. note: i have another similar app called 'Telegram_user_extraction_and_manipulation' though is only a shell, where the original was changed to private for security reasons. Demonstrates capabilities of: Data-extraction, Telethon, Multi-processing, multi-threading, PostgreSQL. ",
+    "coretool": "Python",
+    "subtools": ["Telethon", "PostgreSQL", "pandas", "beautifulsoup4", "numpy"]
+  },
+  {
     "id": "Barnibus",
     "name": "Barnibus",
     "start": "2022-06",
@@ -94,18 +106,6 @@
       "cfscrape",
       "tkinter"
     ]
-  },
-  {
-    "id": "Telegram Survailence",
-    "name": "Telegram Survailence",
-    "start": "2022-08",
-    "labels": { "who": "Hired", "type": "CLI tool", "code": "Public code" },
-    "icon": "/assets/images/project-logos/logo_telegram-survailance.png",
-    "alt": "Telegram Survailence logo icon",
-    "url": "https://github.com/Borgerod/Telegram_surveillance",
-    "description": "Monitoring CUI-software designed for Telegram, which activity monitors & extracts summary-data for +14k groups & channels. Which also had the option to extract the userbase and add them to your own channel. note: i have another similar app called 'Telegram_user_extraction_and_manipulation' though is only a shell, where the original was changed to private for security reasons. Demonstrates capabilities of: Data-extraction, Telethon, Multi-processing, multi-threading, PostgreSQL. ",
-    "coretool": "Python",
-    "subtools": ["Telethon", "PostgreSQL", "pandas", "beautifulsoup4", "numpy"]
   },
   {
     "id": "Leetcode Submissions",

@@ -30,35 +30,40 @@ export default function ProjectTabs({
     <nav
       id="project-tabs"
       aria-label="Projects"
-      className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3.5"
+      className={cn(
+        // phones: the same 2-column grid as the stat tiles above it, so the two line up
+        "grid grid-cols-2 gap-3.5 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]",
+      )}
     >
-      {tabs.map((tab) => {
+      {tabs.map((tab, index) => {
         const isActive = tab.id === (selected?.id ?? "");
         return (
           <Card
             key={tab.id}
             id="project-tab"
             className={cn(
-              "relative h-full min-h-28 gap-1.5 border shadow-none backdrop-blur-xl",
+              "relative h-full min-h-28 gap-1.5 border shadow-none backdrop-blur-xl",              "max-md:min-h-0 max-md:p-4", // phones: compact tile
+              // phones: an odd number of tiles would leave a hole, so the first one (Overview) takes the full row
+              tabs.length % 2 === 1 && index === 0 && "max-md:col-span-2",
               "transition hover:scale-105",
               isActive
                 ? "bg-green-light border-green-light text-green-dark"
                 : "bg-glass-white border-glass-gray-2 hover:bg-glass-green-light-2",
             )}
           >
-            <span className="font-mono text-xs uppercase text-secondary">{tab.tag}</span>
+            <span className="text-xs text-secondary">{tab.tag}</span>
             <Link
               id="project-tab-link"
               href={tab.id ? `?project=${tab.id}` : "?"}
               scroll={false}
               aria-current={isActive ? "page" : undefined}
-              className="text-xl font-semibold tracking-tight after:absolute after:inset-0"
+              className="text-base md:text-xl font-semibold tracking-tight after:absolute after:inset-0"
             >
               {tab.name}
             </Link>
-            <span className="text-sm text-secondary">{tab.title}</span>
+            <span className="text-xs md:text-sm text-secondary max-md:line-clamp-2">{tab.title}</span>
             {(tab.repo || tab.page) && (
-              <span id="project-tab-icon-links" className="absolute top-3 right-3 z-10 flex gap-1">
+              <span id="project-tab-icon-links" className="absolute top-1.5 right-1.5 md:top-3 md:right-3 z-10 flex md:gap-1">
                 {tab.page && (
                   <Link href={tab.page} aria-label={`${tab.name} project page`} className={TILE_ICON_LINK}>
                     <ArrowUpRightFromSquare />

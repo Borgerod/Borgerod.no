@@ -210,8 +210,8 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
             "lg:aspect-auto",
             "h-full",
             "w-fit",
-            "min-w-7",
-            "min-h-7",
+            "min-w-7 max-lg:min-w-11", // mobile: same size as the social buttons (min-h-11), the site standard
+            "min-h-7 max-lg:min-h-11",
             "aspect-square",
             "p-2",
             "xl:px-auto",

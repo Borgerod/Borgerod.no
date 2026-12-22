@@ -13,15 +13,13 @@ export default function ResponsibilitiesCard({ job }: { job: JobItem }) {
         "flex-[1_1_320px] p-7 gap-4",
       )}
     >
-      <h2 className="font-mono text-xs font-medium uppercase tracking-widest">
+      <h2 className="text-base text-primary font-light">
         Responsibilities
       </h2>
       <ul id="responsibilities-list" className="flex flex-col gap-3">
         {job.responsibilities.map((responsibility) => (
           <li key={responsibility} className="flex gap-3 leading-snug">
-            <span aria-hidden className="font-mono">
-              →
-            </span>
+            <span aria-hidden>→</span>
             {responsibility}
           </li>
         ))}

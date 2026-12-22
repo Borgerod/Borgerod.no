@@ -11,17 +11,18 @@ export default function EmployerCard({ job }: { job: JobItem }) {
 
   return (
     <section id="company-card company-section" className="flex-[1_1_380px] min-w-0 py-2 flex flex-col gap-5">
-      <h2 className="section-label">Company</h2>
+      <h2 className="text-base text-primary font-light">Company</h2>
       <Card
         id="company-logo-large company-banner"
-        className="bg-glass-green-dark-2 shadow-none w-full max-w-sm aspect-16/4"
+        // p-0 + padding on the image: Safari sizes a 100% high image by the whole card, not the card minus its padding
+        className="bg-glass-green-dark-2 shadow-none w-full max-w-sm aspect-16/4 overflow-hidden p-0"
       >
         <Image
           width={500}
           height={500}
           src={job.employer_profile.logo}
           alt={`${job.employer} logo`}
-          className="size-full object-contain"
+          className="size-full object-contain p-card"
         />
       </Card>
       <div id="company-description" className="flex flex-col gap-3 text-secondary">

@@ -25,10 +25,11 @@ export default function WorkHistoryCard({ className }: ComponentBaseProps) {
         id="word-history"
         className={cn(
           // collapsed: 3 jobs. The "see more" checkbox below expands it to all jobs.
+          // mobile (below md): always expanded, no toggle, height follows content
           "group/wh",
           "relative",
-          "h-45",
-          "has-[#work-history-toggle:checked]:h-60",
+          "md:h-45",
+          "md:has-[#work-history-toggle:checked]:h-60",
           "unset-glass",
           "unset-card",
           "bg-none",
@@ -90,9 +91,9 @@ export default function WorkHistoryCard({ className }: ComponentBaseProps) {
               key={job.id}
               className={cn(
                 "contents",
-                // bottom job only shows when expanded
+                // bottom job only shows when expanded (always on mobile)
                 index === workHistory.length - 1 &&
-                  "hidden group-has-[#work-history-toggle:checked]/wh:contents",
+                  "hidden max-md:contents group-has-[#work-history-toggle:checked]/wh:contents",
               )}
             >
               <div
@@ -202,7 +203,7 @@ export default function WorkHistoryCard({ className }: ComponentBaseProps) {
           className={cn(
             // size-6 = title line height (leading-6); top/right = card padding (p-0, md:card = p-5)
             "absolute top-0 right-0 md:top-5 md:right-5",
-            "size-6 flex items-center justify-center",
+            "size-6 hidden md:flex items-center justify-center", // mobile: always expanded, no toggle
             "cursor-pointer select-none",
             "md:text-accent-foreground text-primary",
             "md:hover:text-accent-foreground-muted hover:text-secondary",

@@ -41,7 +41,7 @@ export default function RepoRef({ className }: ComponentBaseProps) {
         "md:outline-none",
         "md:flex",
         "md:fixed",
-        "flex-col",
+        "sm:flex-col", // mobile: one row, text left and buttons right
         "",
         "",
         className,
@@ -51,6 +51,7 @@ export default function RepoRef({ className }: ComponentBaseProps) {
         className={cn(
           "text-accent-foreground-muted",
           "text-nowrap",
+          "text-xs sm:text-base", // mobile: small enough to share the row with the buttons (390px phone)
           "",
           "",
           "",
@@ -63,7 +64,7 @@ export default function RepoRef({ className }: ComponentBaseProps) {
           // "flex flex-cols",
           "flex flex-row",
           "ml-auto", // keeps the buttons right-aligned when they wrap to their own line
-          "gap-5",
+          "gap-2 sm:gap-5",
           "justify-end",
           "sm:justify-end",
           "md:justify-start",
@@ -89,11 +90,12 @@ export default function RepoRef({ className }: ComponentBaseProps) {
               // "text-accent-foreground",
               // "text-shadow-accent-soft-hover",
               // "backdrop-blur-lg",
-              "glass",
+              // same look as the social link buttons above (SocialLinksCard SOCIAL_BUTTON)
+              "bg-glass-gray-light hover:bg-glass-gray-dark",
+              "min-h-11 rounded-card-inset",
+              "transition hover:scale-110",
               "font-light",
               "text-white",
-              "glass-offwhite hover:bg-glass-gray-light-2",
-              "",
             )}
           >
             <Chip.Label className="flex items-center text-center gap-1 p-0">
@@ -115,11 +117,12 @@ export default function RepoRef({ className }: ComponentBaseProps) {
               // "text-accent-foreground",
               // "text-shadow-accent-soft-hover",
               // "backdrop-blur-lg",
-              "glass",
+              // same look as the social link buttons above (SocialLinksCard SOCIAL_BUTTON)
+              "bg-glass-gray-light hover:bg-glass-gray-dark",
+              "min-h-11 rounded-card-inset",
+              "transition hover:scale-110",
               "font-light",
               "text-white",
-              "glass-offwhite hover:bg-glass-gray-light-2",
-              "",
             )}
           >
             <Chip.Label className="flex items-center text-center gap-1 p-0">

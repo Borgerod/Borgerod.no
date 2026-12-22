@@ -30,13 +30,16 @@ export default function PhotoPreview({
   const { stripRef, page: stripPage, pageCount: stripPageCount, goToPage: goToStripPage, scrollByPage: scrollStrip } =
     usePagedStrip<HTMLDivElement>();
 
-  // keep the picked thumbnail visible when prev/next moves past the strip's edge
+  // keep the picked thumbnail visible when prev/next moves past the strip's edge.
+  // Scrolls the strip sideways only: scrollIntoView also scrolled the page down to the gallery on load.
   useEffect(() => {
-    stripRef.current?.children[selectedIndex]?.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest",
-      inline: "nearest",
-    });
+    const strip = stripRef.current;
+    const thumb = strip?.children[selectedIndex];
+    if (!strip || !thumb) return;
+    const s = strip.getBoundingClientRect();
+    const t = thumb.getBoundingClientRect();
+    const by = t.left < s.left ? t.left - s.left : t.right > s.right ? t.right - s.right : 0;
+    if (by) strip.scrollBy({ left: by, behavior: "smooth" });
   }, [selectedIndex, stripRef]);
 
   if (!assets.length) return null; // job without images yet
@@ -49,7 +52,7 @@ export default function PhotoPreview({
 
   return (
     <section id="photo-gallery" className="flex flex-col gap-4 pt-6">
-      <h2 className="section-label">Gallery</h2>
+      <h2 className="text-base text-primary font-light">Gallery</h2>
       <div id="photo-gallery-main" className="flex flex-wrap gap-6 items-center">
         <Card
           id="photo-gallery-frame"
@@ -59,7 +62,7 @@ export default function PhotoPreview({
             {[0, 1, 2].map((dot) => (
               <span key={dot} className="size-2.5 rounded-full bg-glass-gray-2" />
             ))}
-            <span className="ml-3 font-mono text-xs text-secondary truncate">{caption}</span>
+            <span className="ml-3 text-xs text-secondary truncate">{caption}</span>
           </div>
           <button
             type="button"
@@ -73,12 +76,13 @@ export default function PhotoPreview({
               fill
               preload
               sizes="(min-width: 768px) 720px, 100vw"
-              className="object-contain hover:brightness-95 transition"
+              // mobile: fill the frame from the top (a tall page screenshot is otherwise a thin strip); tap opens it whole
+              className="object-contain max-md:object-cover max-md:object-top hover:brightness-95 transition"
             />
           </button>
         </Card>
         <figcaption id="photo-gallery-caption" className="flex-[1_1_260px] flex flex-col gap-3">
-          <span className="font-mono text-xs text-secondary">
+          <span className="text-xs text-secondary">
             {counter(selectedIndex + 1)} / {counter(assets.length)}
           </span>
           <h3 className="text-2xl md:text-[28px] font-semibold tracking-tight leading-tight">
@@ -86,7 +90,7 @@ export default function PhotoPreview({
           </h3>
           {rich?.text && <p className="text-secondary leading-relaxed">{rich.text}</p>}
           {assets.length > 1 && (
-            <div id="photo-gallery-arrows" className="flex gap-2 pt-2">
+            <div id="photo-gallery-arrows" className="hidden md:flex gap-2 pt-2" /* mobile: tap a thumbnail instead */>
               <Button {...NAV_BUTTON} id="photo-gallery-previous-button" aria-label="Previous image" onPress={() => step(-1)}>
                 <ArrowLeft />
               </Button>
@@ -100,7 +104,8 @@ export default function PhotoPreview({
       {assets.length > 1 && (
         <>
         <div id="thumbnail-strip" className="flex items-center gap-3">
-          <Button {...NAV_BUTTON} id="thumbnail-strip-left-button" aria-label="Scroll thumbnails left" onPress={() => scrollStrip(-1)}>
+          {/* chevrons: desktop only, mobile swipes the strip */}
+          <Button {...NAV_BUTTON} className={cn(NAV_BUTTON.className, "hidden md:inline-flex")} id="thumbnail-strip-left-button" aria-label="Scroll thumbnails left" onPress={() => scrollStrip(-1)}>
             <ChevronLeft />
           </Button>
           <div
@@ -124,6 +129,7 @@ export default function PhotoPreview({
                 <Card
                   className={cn(
                     "relative aspect-video p-0 border-2 shadow-none transition",
+                    "rounded-card-inset", // small tile: the full card corner would eat the picture
                     index === selectedIndex
                       ? "border-green-base"
                       : "border-transparent opacity-70 hover:opacity-100",
@@ -134,7 +140,7 @@ export default function PhotoPreview({
               </button>
             ))}
           </div>
-          <Button {...NAV_BUTTON} id="thumbnail-strip-right-button" aria-label="Scroll thumbnails right" onPress={() => scrollStrip(1)}>
+          <Button {...NAV_BUTTON} className={cn(NAV_BUTTON.className, "hidden md:inline-flex")} id="thumbnail-strip-right-button" aria-label="Scroll thumbnails right" onPress={() => scrollStrip(1)}>
             <ChevronRight />
           </Button>
         </div>

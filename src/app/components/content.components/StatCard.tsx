@@ -59,16 +59,19 @@ function StatItem({
       </span>
       <span className="text-xs leading-none sm:leading-2.5 ">
         {label}
-        {info && (
-          <InfoIcon size={12} className="inline align-[-2px] ml-0.5" />
-        )}
+        {info && <InfoIcon size={12} className="inline align-[-2px] ml-0.5" />}
       </span>
     </>
   );
 
   if (info)
     return (
-      <StatInfoModal id={id} title={label} trigger={content} className={classes}>
+      <StatInfoModal
+        id={id}
+        title={label}
+        trigger={content}
+        className={classes}
+      >
         {info}
       </StatInfoModal>
     );
@@ -80,14 +83,91 @@ function StatItem({
 }
 
 /* one page of the stat card carousel: a title and its numbers, two per row */
-function StatPage({ id, title, children }: { id: string; title: string; children?: ReactNode }) {
+function StatPage({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children?: ReactNode;
+}) {
   return (
-    <div id={id} className="w-full h-full gap-x-1 gap-y-2.5 grid grid-rows-auto grid-cols-2 content-start">
+    <div
+      id={id}
+      className="relative max-sm:overflow-clip max-sm:rounded-tr-card-inset w-full h-full gap-x-1 gap-y-2.5 grid grid-rows-auto grid-cols-2 content-start"
+    >
+      {logo(true)}
       <h3 className="text-xs font sm:leading-2.5-normal col-start-1 col-span-full uppercase">
         {title}
       </h3>
       {children}
     </div>
+  );
+}
+
+/* the logo with its glow. Desktop: once, on the card. Mobile: inside every page, so it slides with
+   the page and no page's text passes under it; the page's top-right corner cuts the glow off. */
+function logo(mobile: boolean) {
+  return (
+    <>
+      <StylizedCircle
+        className={cn(
+          "pointer-events-none", // decoration: must not take clicks from the stats under it
+          /* * placement */
+          "blur-xs",
+          "aspect-square",
+          "rounded-full",
+          "bg-linear-to-br",
+          "opacity-90",
+
+          /* * size */
+          "h-3/5",
+          "w-fit",
+
+          /* * placement */
+          "col-start-2",
+          "row-start-1",
+          "justify-self-end",
+          "self-start",
+          "absolute",
+          mobile
+            ? "sm:hidden -right-5 -top-4"
+            : cn(
+                "max-sm:hidden",
+                "right-0",
+                "max-sm:mask-radial-from-40% max-sm:mask-radial-to-70%",
+                "sm:-right-5",
+                "-top-2",
+              ),
+          "md:-right-5",
+          "max-h-20",
+          "sm:max-h-18",
+          "lg:max-h-none",
+          "",
+          "",
+        )}
+      />
+
+      <Image
+        src="/assets/images/ab_logo_demo.png"
+        width={427}
+        height={387}
+        alt="Borgerod logo"
+        className={cn(
+          "pointer-events-none", // decoration: must not take clicks from the stats under it
+          "bg-linear-to-br opacity-90",
+          "h-full max-h-15 max-w-15",
+          "bg-linear-to-br opacity-90 object-contain aspect-427/387",
+          "col-start-2 row-start-1",
+          "justify-self-center self-start",
+          "absolute right-2 sm:right-5 -top-2",
+          mobile ? "sm:hidden" : "max-sm:hidden",
+          "",
+          "",
+        )}
+      />
+    </>
   );
 }
 
@@ -124,7 +204,10 @@ function statPages(stats: Stats) {
             value={stats.leetCode.allSubmissions}
             label="Leetcode submissions"
           />
-          <div id="stat-item-leetcode-beats" className="grid grid-cols-subgrid gap-0 h-fit ">
+          <div
+            id="stat-item-leetcode-beats"
+            className="grid grid-cols-subgrid gap-0 h-fit "
+          >
             <span className="text-xs items-baseline leading-none sm:leading-2.5 text-nowrap self-baseline">
               Beats{" "}
               <span className="text-xl text-wrapfont-light text-primary! sm:leading-none leading-none text-nowrap self-baseline">
@@ -225,57 +308,7 @@ export default async function StatCard({ className }: ComponentBaseProps) {
           "",
         )}
       >
-        <StylizedCircle
-          className={cn(
-            "pointer-events-none", // decoration: must not take clicks from the stats under it
-            /* * placement */
-            "blur-xs",
-            "aspect-square",
-            "rounded-full",
-            "bg-linear-to-br",
-            "opacity-90",
-
-            /* * size */
-            "h-3/5",
-            "w-fit",
-
-            /* * placement */
-            "col-start-2",
-            "row-start-1",
-            "justify-self-end",
-            "self-start",
-            "absolute",
-            "right-0",
-            "-right-5",
-            "sm:-right-5",
-            "md:-right-5",
-            "-top-2",
-            "max-h-20",
-            "sm:max-h-18",
-            "lg:max-h-none",
-            "",
-            "",
-          )}
-        />
-
-        <Image
-          src="/assets/images/ab_logo_demo.png"
-          width={427}
-          height={387}
-          alt="Borgerod logo"
-          className={cn(
-            "pointer-events-none", // decoration: must not take clicks from the stats under it
-            "bg-linear-to-br opacity-90",
-            "h-full max-h-15 max-w-15",
-            "bg-linear-to-br opacity-90 object-contain aspect-427/387",
-            "col-start-2 row-start-1",
-            "justify-self-center self-start",
-            "absolute right-2 sm:right-5 -top-2",
-            "",
-            "",
-          )}
-        />
-
+        {logo(false)}
         <Carousel
           id="stats-carousel"
           label="My numbers page"

@@ -84,64 +84,143 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
             className={cn(
               "h-full",
               "w-full",
-              "font-light",
-              "p-2",
-              "gap-0",
-              cornerOf(index),
               "group",
-              "bg-transparent",
-              "hover:shadow-md",
-              "shadow-md",
-              "bg-glass-gray-light-2",
-              // lit top-left edge + soft sheen from the top, like the glass cards (light from top-left, shadow bottom-right).
-              // strengths (8% / 6% white) tuned by eye against the dark card.
-              "inset-shadow-[1px_1px_0_0_rgb(255_255_255/0.08)]",
-              "bg-linear-to-b from-white/6 to-transparent to-50%",
-              "hover:bg-glass-gray-light-2-hover",
+              // shadow on the link, shape on the tile inside: the shadow follows the tile's (squircle) shape
+              "drop-shadow-lg",
               // grows a little on hover (same as the job page project buttons)
               "transition",
               "hover:scale-105",
               "hover:z-10", // grown tile sits above its neighbours
-              "grid",
-              "grid-rows-2",
               "aspect-square",
               "md:aspect-auto",
-              "",
             )}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Card className="contents">
-              <Card.Header
-                className={cn(
-                  "max-w-7",
-                  "min-w-5",
-                  "relative",
-                  "h-5",
-                  "w-full",
-                  "place-self-center",
-                  "",
-                  "",
-                )}
-              >
-                <Image
-                  src={project.icon}
-                  alt={project.alt}
-                  sizes="64px"
-                  fill
+            <div
+              className={cn(
+                "h-full",
+                "w-full",
+                "font-light",
+                "p-2",
+                "gap-0",
+                cornerOf(index),
+                "bg-glass-gray-light-2",
+                // lit top-left edge + soft sheen from the top, like the glass cards (light from top-left, shadow bottom-right).
+                // strengths (25% edge, 5% far edge, 6% sheen) tuned by eye against the dark card.
+                "border border-white/25 border-b-white/5 border-r-white/5",
+                "bg-linear-to-b from-white/6 to-transparent to-50%",
+                "group-hover:bg-glass-gray-light-2-hover",
+                "grid",
+                "grid-rows-2",
+              )}
+            >
+              <Card className="contents">
+                <Card.Header
                   className={cn(
-                    "object-contain",
-                    "opacity-60",
-                    "group-hover:opacity-100",
-                    "group-hover:text-accent-foreground",
+                    "max-w-10",
+                    "min-w-8",
+                    "relative",
+                    "h-8",
+                    "w-full",
+                    "place-self-center",
                     "",
                     "",
                   )}
-                />
+                >
+                  <Image
+                    src={project.icon}
+                    alt={project.alt}
+                    sizes="64px"
+                    fill
+                    className={cn(
+                      "object-contain",
+                      "opacity-60",
+                      "group-hover:opacity-100",
+                      "group-hover:text-accent-foreground",
+                      "",
+                      "",
+                    )}
+                  />
+                </Card.Header>
+                <Card.Content
+                  className={cn(
+                    "text-xs",
+                    "wrap-anywhere",
+                    "break-normal",
+                    "text-center",
+                    "text-accent-foreground-muted",
+                    "group-hover:text-accent-foreground",
+                    "group-hover:opacity-110",
+                    "",
+                    "",
+                  )}
+                >
+                  {project.name}
+                </Card.Content>
+              </Card>
+            </div>
+          </Link>
+        ))}
+        <Link
+          id="see-all-button portfolio-grid-button url-route portfolio-page-route"
+          href="./portfolio"
+          className={cn(
+            "h-full",
+            "w-full",
+            "group",
+            // shadow on the link, shape on the tile inside: the shadow follows the tile's (squircle) shape
+            "drop-shadow-lg",
+            // grows a little on hover (same as the job page project buttons)
+            "transition",
+            "hover:scale-105",
+            "hover:z-10", // grown tile sits above its neighbours
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div
+            className={cn(
+              "h-full",
+              "w-full",
+              "font-light",
+              "p-2",
+              "gap-0",
+              cornerOf(maxProjects),
+              "bg-glass-gray-light-2",
+              // lit top-left edge + soft sheen from the top, like the glass cards (light from top-left, shadow bottom-right).
+              // strengths (25% edge, 5% far edge, 6% sheen) tuned by eye against the dark card.
+              "border border-white/25 border-b-white/5 border-r-white/5",
+              "bg-linear-to-b from-white/6 to-transparent to-50%",
+              "group-hover:bg-glass-gray-light-2-hover",
+              "grid",
+              "grid-rows-2",
+            )}
+          >
+            <Card className="contents">
+              <Card.Header
+                className={cn(
+                  "h-8",
+                  "max-w-10",
+                  "min-w-8",
+                  "aspect-auto",
+                  "place-self-center",
+                  // deviates from sibling:
+                  "self-end",
+                  "text-3xl",
+                  "font-semibold",
+                  "text-accent-foreground-muted",
+                  "group-hover:text-accent-foreground",
+                  "opacity-60",
+                  "group-hover:opacity-100",
+                  "group-hover:text-accent-foreground",
+                )}
+              >
+                <IoIosMore />
               </Card.Header>
               <Card.Content
                 className={cn(
-                  "text-[9px]",
+                  "text-xs",
                   "wrap-anywhere",
                   "break-normal",
                   "text-center",
@@ -152,82 +231,10 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
                   "",
                 )}
               >
-                {project.name}
+                See all
               </Card.Content>
             </Card>
-          </Link>
-        ))}
-        <Link
-          id="see-all-button portfolio-grid-button url-route portfolio-page-route"
-          href="./portfolio"
-          className={cn(
-            "h-full",
-            "w-full",
-            "font-light",
-            "p-2",
-            "gap-0",
-            cornerOf(maxProjects),
-            "group",
-            "bg-transparent",
-            "shadow-md",
-            "hover:shadow-md",
-            "shadow-sm",
-            "drop-shadow-sm",
-            "shadow shadow-1",
-            "bg-glass-gray-light-2",
-            // lit top-left edge + soft sheen from the top, like the glass cards (light from top-left, shadow bottom-right).
-            // strengths (8% / 6% white) tuned by eye against the dark card.
-            "inset-shadow-[1px_1px_0_0_rgb(255_255_255/0.08)]",
-            "bg-linear-to-b from-white/6 to-transparent to-50%",
-            "hover:bg-glass-gray-light-2-hover",
-            // grows a little on hover (same as the job page project buttons)
-            "transition",
-            "hover:scale-105",
-            "hover:z-10", // grown tile sits above its neighbours
-            "grid",
-            "grid-rows-2",
-            "",
-          )}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Card className="contents">
-            <Card.Header
-              className={cn(
-                "h-5",
-                "max-w-7",
-                "min-w-5",
-                "aspect-auto",
-                "place-self-center",
-                // deviates from sibling:
-                "self-end",
-                "text-xl",
-                "font-semibold",
-                "text-accent-foreground-muted",
-                "group-hover:text-accent-foreground",
-                "opacity-60",
-                "group-hover:opacity-100",
-                "group-hover:text-accent-foreground",
-              )}
-            >
-              <IoIosMore />
-            </Card.Header>
-            <Card.Content
-              className={cn(
-                "text-[9px]",
-                "wrap-anywhere",
-                "break-normal",
-                "text-center",
-                "text-accent-foreground-muted",
-                "group-hover:text-accent-foreground",
-                "group-hover:opacity-110",
-                "",
-                "",
-              )}
-            >
-              See all
-            </Card.Content>
-          </Card>
+          </div>
         </Link>
       </Card.Content>
     </Card>
