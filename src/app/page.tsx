@@ -6,7 +6,6 @@ import PortfolioCard from "./components/content.components/PortfolioCard";
 import SocialLinksCard from "./components/content.components/SocialLinksCard";
 import ListCards from "./components/content.components/ListCards";
 import GlassParentCard from "./components/content.components/GlassParentCard.container";
-import RepoRef from "./components/content.components/RepoRef";
 import { headers } from "next/headers";
 
 export default async function Home() {
@@ -16,21 +15,23 @@ export default async function Home() {
       id="main container grid"
       className={cn(
         "w-full",
-        "py-10",
+        "py-5",
         "px-5",
         "sm:px-30",
         "sm:px-20",
         "md:px-5",
         "md:py-0",
         "h-fit",
-        "md:h-165",
         "md:h-175",
+        // laptops: shrink with the screen height so everything fits without scrolling (scrolls only below the minimum)
+        "lg:h-[clamp(34.5rem,100dvh-2rem,43.75rem)]",
+        "md:my-4", // the cards never touch the screen edge
         "xl:max-w-4xl",
         "lg:max-w-4xl",
         "lg:max-w-5xl",
         "xl:max-w-5xl",
         "gap-5",
-        "md:gap-10",
+        "lg:gap-10",
         "md:unset-glass",
         // manual extention to unset glass (idk why)
         "md:border-none",
@@ -153,9 +154,10 @@ export default async function Home() {
           "grid",
           "sm:grid-cols-[auto_1fr]",
           "grid-cols-subgrid",
-          "md:grid-rows-3",
+          "md:grid-rows-[auto_minmax(0,1fr)]",
           "grid-rows-[auto_auto_auto_auto]",
           "gap-5",
+          "md:gap-x-3 lg:gap-x-5",
           "h-full!",
           /*
             NOTE:
@@ -252,9 +254,6 @@ export default async function Home() {
           )}
         />
       </div>
-      <RepoRef
-        className={cn("hidden", "sm:flex", "md:hidden", "2xl:flex", "row-start-", "col-span-full")}
-      />
       {/* Turnstile bot check for CallMeButton (in ProfileCard). Loaded here with the CSP nonce, as Cloudflare recommends */}
       <script
         id="cf-turnstile-script"

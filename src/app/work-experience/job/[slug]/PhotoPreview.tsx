@@ -73,7 +73,7 @@ export default function PhotoPreview({
               fill
               preload
               sizes="(min-width: 768px) 720px, 100vw"
-              className="object-contain hover:brightness-95 transition"
+              className="object-cover object-top-left hover:brightness-95 transition"
             />
           </button>
         </Card>

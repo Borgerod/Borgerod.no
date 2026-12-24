@@ -3,27 +3,33 @@
   "layers": [
     {
       "name": "Server-only phone number",
-      "description": "The number is never in the page code. It is sent only after the checks below."
+      "description": "The number is never in the page code. It is sent only after the checks below.",
+      "tool": "Next.js Route Handler"
     },
     {
       "name": "Bot check",
-      "description": "An invisible \"are you human?\" check runs before the number is shown."
+      "description": "An invisible \"are you human?\" check runs before the number is shown.",
+      "tool": "Cloudflare Turnstile"
     },
     {
       "name": "Rate limit",
-      "description": "Each visitor can only ask for the number a few times in a short period."
+      "description": "Each visitor can only ask for the number a few times in a short period.",
+      "tool": "Vercel WAF Rate Limiting"
     },
     {
       "name": "Region block",
-      "description": "Only visitors from allowed countries get in. Google's crawlers are verified and always pass."
+      "description": "Only visitors from allowed countries get in. Google's crawlers are verified and always pass.",
+      "tool": "Vercel WAF Custom Rules"
     },
     {
       "name": "CSP + nonce",
-      "description": "Blocks injected scripts (XSS)."
+      "description": "Blocks injected scripts (XSS).",
+      "tool": "Next.js CSP"
     },
     {
       "name": "Honeypot",
-      "description": "Hidden bait contact details that only a scraper can find. Spam sent to a bait reveals the scraper."
+      "description": "Hidden bait contact details that only a scraper can find. Spam sent to a bait reveals the scraper.",
+      "tool": "Upstash Redis, Forward Email webhook"
     }
   ]
 }

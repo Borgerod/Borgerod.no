@@ -4,12 +4,12 @@ import { ComponentBaseProps } from "@/lib/types";
 
 type ChipButtonProps = ComponentBaseProps & {
   id: string;
-  expanded: boolean;
+  expanded?: boolean; // toggle buttons: sets aria-expanded
   onClick?: () => void; // left out on hidden copies used for measuring
   children: ReactNode;
 };
 
-/* dashed chip button ("+N more" / "Show less") */
+/* dashed chip button ("+N more" / "Show less" / dev mode switch) */
 export default function ChipButton({
   id,
   expanded,

@@ -3,6 +3,7 @@ import { Avatar, Button, Card, cn } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import CallMeButton from "./CallMeButton";
 import { ComponentBaseProps } from "@/lib/types";
+import { useMode } from "@/lib/Providers";
 export default function ProfileCard({ className }: ComponentBaseProps) {
   /* used by: profile-image-masking */
   const circleDiameter = 60;
@@ -10,6 +11,7 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
   const rectangleHeight = Math.round((circleDiameter * 2) / 3);
   const rectangleWidth = Math.round((((circleDiameter * 16) / 9) * 2) / 3);
   const router = useRouter();
+  const mode = useMode();
 
   return (
     <Card
@@ -75,6 +77,7 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
               "max-h-full",
               "aspect-square",
               "max-h-50",
+              "lg:max-h-[clamp(6.5rem,100dvh-29.5rem,12.5rem)]", // short screens: a smaller image leaves room for the text
               "",
               "",
             )}
@@ -108,7 +111,7 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
             />
 
             <image
-              href="/assets/images/profilePictureSquare.png"
+              href={mode.profileImage}
               width={rectangleWidth}
               height={rectangleWidth}
               mask="url(#profile-image-mask-group)"

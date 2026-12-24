@@ -1,134 +1,32 @@
 "use client";
-import { Card, Chip, cn, LinkIcon } from "@heroui/react";
-import { ComponentBaseProps } from "@/lib/types";
+import { Chip, cn, LinkIcon } from "@heroui/react";
 import Link from "next/link";
-export default function RepoRef({ className }: ComponentBaseProps) {
-  return (
-    <Card
-      className={cn(
-        // position
-        "md:left-5",
-        "md:bottom-5",
-        "md:z-10",
-        "pointer-events-auto",
+import project from "@/data/this_project.json";
 
-        // MOBILE
-        "flex-row",
-        "flex-wrap", // narrow phones: buttons drop below the text instead of squeezing it
-        "w-full",
-        "items-center",
-        "unset-card",
-        "unset-glass",
-        "bg-transparent",
-        "border-none",
-        "shadow-none",
-        "backdrop-filter-none",
-        "outline-none",
-
-        // IPAD
-        "sm:glass",
-        "sm:glass-black",
-        "sm:card",
-
-        // DESKTOP
-        "md:w-fit",
-        "md:unset-card",
-        "md:unset-glass",
-        "md:bg-transparent",
-        "md:border-none",
-        "md:shadow-none",
-        "md:backdrop-filter-none",
-        "md:outline-none",
-        "md:flex",
-        "md:fixed",
-        "flex-col",
-        "",
-        "",
-        className,
-      )}
+/* link buttons to this site's own design and code; the links are listed in src/data/this_project.json */
+export default function RepoRef() {
+  return project.links.map((link) => (
+    <Link
+      key={link.id}
+      id={`project-link project-link-${link.id}`}
+      href={link.url}
+      className="col-span-full w-fit h-fit" // full row each: the buttons stack as a column
     >
-      <Card.Header
+      <Chip
+        size="lg"
         className={cn(
-          "text-accent-foreground-muted",
-          "text-nowrap",
-          "",
-          "",
-          "",
+          // same look as CallMeButton, which sits on the same light card
+          "bg-glass-gray-dark hover:bg-glass-gray-dark-hover",
+          "text-accent-foreground-muted hover:text-accent-foreground",
+          "font-light",
+          "transition hover:scale-105",
         )}
       >
-        Check out this project
-      </Card.Header>
-      <Card.Content
-        className={cn(
-          // "flex flex-cols",
-          "flex flex-row",
-          "ml-auto", // keeps the buttons right-aligned when they wrap to their own line
-          "gap-5",
-          "justify-end",
-          "sm:justify-end",
-          "md:justify-start",
-          "",
-          "",
-        )}
-      >
-        <Link
-          href={
-            "https://www.figma.com/proto/dZKNNG3wQZE5HT7eX24oRU/Business-card?node-id=31-1813&t=krSgU4GTxJLkC5By-1"
-          }
-        >
-          <Chip
-            size="lg"
-            id={`Figma redirect`}
-            className={cn(
-              // "items-center",
-              // "justify-center",
-              // "select-none",
-              // "font-light",
-              // "md:bg-glass-green-base md:hover:bg-glass-green-base-hover",
-              // "bg-glass-gray-light hover:bg-glass-gray-dark",
-              // "text-accent-foreground",
-              // "text-shadow-accent-soft-hover",
-              // "backdrop-blur-lg",
-              "glass",
-              "font-light",
-              "text-white",
-              "glass-offwhite hover:bg-glass-gray-light-2",
-              "",
-            )}
-          >
-            <Chip.Label className="flex items-center text-center gap-1 p-0">
-              <span className="text-nowrap">Figma</span>
-              <LinkIcon className="size-2.5 " />
-            </Chip.Label>
-          </Chip>
-        </Link>
-        <Link href={"https://github.com/Borgerod/Borgerod.github.io"}>
-          <Chip
-            size="lg"
-            id={`github redirect`}
-            className={cn(
-              // "items-center",
-              // "justify-center",
-              // "select-none",
-              // "md:bg-glass-green-base md:hover:bg-glass-green-base-hover",
-              // "bg-glass-gray-light hover:bg-glass-gray-dark",
-              // "text-accent-foreground",
-              // "text-shadow-accent-soft-hover",
-              // "backdrop-blur-lg",
-              "glass",
-              "font-light",
-              "text-white",
-              "glass-offwhite hover:bg-glass-gray-light-2",
-              "",
-            )}
-          >
-            <Chip.Label className="flex items-center text-center gap-1 p-0">
-              <span className="text-nowrap">GitHub</span>
-              <LinkIcon className="size-2.5 " />
-            </Chip.Label>
-          </Chip>
-        </Link>
-      </Card.Content>
-    </Card>
-  );
+        <Chip.Label className="flex items-center text-center gap-1 p-0">
+          <span className="text-nowrap">{link.name}</span>
+          <LinkIcon className="size-2.5 " />
+        </Chip.Label>
+      </Chip>
+    </Link>
+  ));
 }

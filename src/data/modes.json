@@ -1,0 +1,17 @@
+{
+  "active": "mode_2",
+  "modes": [
+    {
+      "id": "mode_0",
+      "profileImage": "/assets/images/profilePictureSquare_0.png"
+    },
+    {
+      "id": "mode_1",
+      "profileImage": "/assets/images/profilePictureSquare_1.png?v=2"
+    },
+    {
+      "id": "mode_2",
+      "profileImage": "/assets/images/profilePictureSquare_2.png"
+    }
+  ]
+}
