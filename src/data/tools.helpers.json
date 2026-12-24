@@ -1,0 +1,23 @@
+[
+  { "id": "RevenueCat", "name": "RevenueCat", "url": "" },
+  { "id": "Google Analytics", "name": "Google Analytics", "url": "" },
+  { "id": "Google AdMob", "name": "Google AdMob", "url": "" },
+  { "id": "GitHub Actions", "name": "GitHub Actions", "url": "" },
+  { "id": "gpt-luna", "name": "gpt-luna", "url": "" },
+  { "id": "Vercel AI Gateway", "name": "Vercel AI Gateway", "url": "" },
+  { "id": "Expo", "name": "Expo", "url": "" },
+  { "id": "Tailwind", "name": "Tailwind", "url": "" },
+  { "id": "Vipps Login", "name": "Vipps Login", "url": "" },
+  { "id": "SolgtAPI", "name": "SolgtAPI", "url": "" },
+  { "id": "pgvector", "name": "pgvector", "url": "" },
+  { "id": "Drizzle", "name": "Drizzle", "url": "" },
+  { "id": "Prisma", "name": "Prisma", "url": "" },
+  { "id": "Hono", "name": "Hono", "url": "" },
+  { "id": "HeroUI", "name": "HeroUI", "url": "" },
+  { "id": "shadcn/ui", "name": "shadcn/ui", "url": "" },
+  { "id": "Zod", "name": "Zod", "url": "" },
+  { "id": "Vitest", "name": "Vitest", "url": "" },
+  { "id": "Recharts", "name": "Recharts", "url": "" },
+  { "id": "Cheerio", "name": "Cheerio", "url": "" },
+  { "id": "Beautiful Soup", "name": "Beautiful Soup", "url": "" }
+]

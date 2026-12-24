@@ -78,6 +78,7 @@ export default function JobHeader({ job, view }: { job: JobItem; view: JobItem }
             value={stat.value}
             label={stat.label}
             href={stat.href}
+            className="last:odd:col-span-2" // odd count: the last tile fills its row
           />
         ))}
       </div>

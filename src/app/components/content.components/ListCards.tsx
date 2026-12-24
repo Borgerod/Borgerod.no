@@ -51,6 +51,7 @@ function ExpandButton({
         // size-6 = title line height (leading-6)
         // top/right = card padding, same as the card title and #word-history toggle
         "absolute top-card right-card",
+        "short:top-3", // follows the smaller padding of ListCard
         // "!" is needed: the Button's own size and colour rules win over plain classes
         "size-6! min-w-0 p-0",
         // icon only: no background in any state
@@ -80,11 +81,11 @@ export default function ListCards({ className }: ComponentBaseProps) {
         "grid",
         "grid-cols-1",
         "grid-rows-[auto_auto_auto_auto_auto]",
-        // desktop: one row takes the leftover height, so the cards always fill the grid.
-        // default: the last row (inside SkillCard). expanded: row 2 (inside the expanded card).
+        // desktop: the leftover height goes to the cards, so they always fill the grid.
+        // default: shared by row 2 (inside ToolCard) and the last row (inside SkillCard). expanded: row 2 (inside the expanded card).
         expanded
           ? "md:grid-rows-[auto_minmax(0,1fr)_auto_auto_auto]"
-          : "md:grid-rows-[auto_auto_auto_auto_minmax(0,1fr)]",
+          : "md:grid-rows-[auto_minmax(0,1fr)_auto_auto_minmax(0,1fr)]",
         "gap-5",
         className,
       )}

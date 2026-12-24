@@ -8,12 +8,24 @@ import { ChevronLeft, ChevronRight } from "@gravity-ui/icons";
    usePagedStrip + PaginationDots: for a strip with its own layout (e.g. the gallery thumbnails).
    Carousel: the ready-made version, every child is one page. */
 
+// the strip's gap between items (0 when it has none)
+function readGap(strip: HTMLElement) {
+  return parseFloat(getComputedStyle(strip).columnGap) || 0;
+}
+
+// how far the strip scrolls to show the next page: one strip width plus the gap between pages
+function pageStep(strip: HTMLElement) {
+  return strip.clientWidth + readGap(strip);
+}
+
 // which page of the strip is showing, and how many pages it has
 function readPages(strip: HTMLElement) {
   const { scrollLeft, scrollWidth, clientWidth } = strip;
-  const count = Math.ceil(scrollWidth / clientWidth);
+  const step = pageStep(strip);
+  // 0.02: these widths are rounded to whole pixels, which must not count as an extra page
+  const count = Math.ceil((scrollWidth + readGap(strip)) / step - 0.02);
   const atEnd = scrollLeft >= scrollWidth - clientWidth - 1;
-  return { page: atEnd ? count - 1 : Math.round(scrollLeft / clientWidth), count };
+  return { page: atEnd ? count - 1 : Math.round(scrollLeft / step), count };
 }
 
 export function usePagedStrip<T extends HTMLElement>() {
@@ -41,12 +53,12 @@ export function usePagedStrip<T extends HTMLElement>() {
 
   const goToPage = (target: number) => {
     const strip = stripRef.current;
-    strip?.scrollTo({ left: target * strip.clientWidth, behavior: "smooth" });
+    strip?.scrollTo({ left: target * pageStep(strip), behavior: "smooth" });
   };
 
   const scrollByPage = (direction: number) => {
     const strip = stripRef.current;
-    strip?.scrollBy({ left: direction * strip.clientWidth, behavior: "smooth" });
+    strip?.scrollBy({ left: direction * pageStep(strip), behavior: "smooth" });
   };
 
   return { stripRef, page, pageCount, goToPage, scrollByPage };
@@ -116,7 +128,7 @@ export default function Carousel({
       <div
         ref={stripRef}
         id="carousel-strip"
-        className="flex flex-1 min-h-0 overflow-x-auto snap-x snap-mandatory scrollbar-hidden"
+        className="flex gap-6 flex-1 min-h-0 overflow-x-auto snap-x snap-mandatory scrollbar-hidden" // gap: room between two pages while they slide
       >
         {Children.map(children, (child) => (
           <div id="carousel-page" className="w-full shrink-0 snap-start">

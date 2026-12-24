@@ -300,16 +300,13 @@
       "Building a template for new platforms on the Svelte framework."
     ],
     "responsibilities": [
-      "Overall responsible for technology and development.",
-      "Overall responsible for finance and accounting.",
+      "Lead technology and development.",
       "Oversee finance and accounting.",
       "Database architecture.",
-      "Participate in strategy and business development, and administrative decisions.",
-      "Partake in administrative tasks.",
-      "Contribute to strategy- and business development",
+      "Strategy, business development and administration.",
       "Platform maintenance.",
-      "Design platforms.",
-      "Plan and lead the dvelopment of new platforms."
+      "Platform design.",
+      "Plan and lead new platforms."
     ],
 
     "languages": ["Svelte", "Python"],
@@ -323,7 +320,7 @@
       "pandas"
     ],
 
-    "description": "Due to Ability Media being a startup company, I had many roles and my responsibilies were plenty, here is a short description of my position:My main role was lead developer, but were also assigned as the financial lead, thus I was also shared the responsibility of developing the business, it's strategy as well as other administrative tasks. The main goal for the employment revolved around maintinging their platform, as well as leading a project in rebuilding their platform; 'oppdragsmarkedet.no' was the new platform, that would be used as a template for buildng new websites later on.",
+    "description": "Due to Ability Media being a startup company, I had many roles and my responsibilities were plenty. Here is a short description of my position: My main role was lead developer, but I was also assigned as the financial lead, thus I also shared the responsibility of developing the business, its strategy, as well as other administrative tasks. The main goal for the employment revolved around maintaining their platform, as well as leading a project in rebuilding their platform; 'oppdragsmarkedet.no' was the new platform, that would be used as a template for building new websites later on.",
     "assets": [
       "/assets/images/jobs/ability-media/home_landing.png",
       "/assets/images/jobs/ability-media/home_0.jpg",
@@ -347,7 +344,7 @@
     "employer": "Upwork",
     "employer_profile": {
       "name": "Upwork.com",
-      "avatar": "https://cdn.worldvectorlogo.com/logos/upwork-roundedsquare-1.svg",
+      "avatar": "/assets/images/jobs/upwork/logo/company-avatar.svg",
       "logo": "/assets/images/jobs/upwork/logo/logo_upwork_long.png",
       "website": "https://upwork.com/",
       "industry": "job-agency",
@@ -361,17 +358,18 @@
       "Managed to both scrape Telegram channels and groups, and add scraped users to owned channel (or extract them as a list).",
       "Accessed these social media platforms with my scraper bot; Youtube, Instagram, Tiktok, Socialblade, Telegram.",
       "Build small AI model though OpenCV (cv2) for picking top color-cluster (similar colors are counted together) used in social media posts.",
-      "Compared and analysed two API's (Binance & TradingView) in order to consult client on issues regarding data mismatch"
+      "Traced a data mismatch between two API's (Binance & TradingView) to a 15 minute data lag; correcting for it cut the difference by 93%.",
+      "Delivered a complete desktop app with a graphical interface for non-technical clients, in two weeks.",
+      "Compiled Python code into a standalone .exe file, so clients could run it with no installs.",
+      "Got past Cloudflare and captcha protection on TikTok and Socialblade."
     ],
     "responsibilities": [
-      "Active client consultation & requirements gathering",
-      "Translating client feedback into actionable development tasks",
-      "Plan out project, Setting strategic and realistic milestones, while also respecting the limitations of the tools and the clients wishes",
-      "Full-stack architecture design",
-      "Structured development towards a successful launch",
-      "Managing project time allocation relative to operational revenue, to optimize and maintain a stable cost margin",
-      "Cost estimation & financial forecasting",
-      "ROI-focused feature prioritization",
+      "Client consultation & requirements gathering",
+      "Translating client needs into development tasks",
+      "Project planning around tool limits & client requirements",
+      "Architecture design & development",
+      "Cost & time estimation",
+      "Managing project time against revenue to keep a stable margin",
       "Contract scoping & proposal writing",
       "Post-launch support & maintenance"
     ],
@@ -396,15 +394,15 @@
       "Tradingview API"
     ],
 
-    "description": "This is my fallback job inbetween employment, and also where i started off programming professionally as training. Here i took mostly small jobs but some bigger ones, the jobs revolved mostly around data mining using python.",
+    "description": "Freelancing on Upwork is where I started programming professionally. It has been my fallback between employments, mostly small jobs around data mining with Python. I handled each job myself, from proposal and scoping to delivery and support.\n\nOne of the bigger jobs was Barnibus, a desktop app built in two weeks that collects profile and post data from Instagram, YouTube, TikTok and Socialblade. The clients were not programmers, so it was delivered as a single .exe file with a graphical interface.\n\nAnother was a Telegram tool that monitors daily activity across more than 14,000 groups and channels. To finish each run within two hours despite Telegram's rate limits, I ran 40 accounts in parallel.\n\nI also consulted on a data mismatch between the Binance and TradingView APIs.",
     "assets": [
+      "/assets/images/jobs/upwork/telegram_1.jpg",
       "/assets/images/jobs/upwork/bar_1.jpg",
       "/assets/images/jobs/upwork/bar_2.jpg",
       "/assets/images/jobs/upwork/bar_3.jpg",
       "/assets/images/jobs/upwork/bar_4.jpg",
       "/assets/images/jobs/upwork/tele_1.jpg",
       "/assets/images/jobs/upwork/tele_2.jpg",
-      "/assets/images/jobs/upwork/telegram_1.jpg",
       "/assets/images/jobs/upwork/telegram_2.jpg",
       "/assets/images/jobs/upwork/telegram_3.jpg",
       "/assets/images/jobs/upwork/api_1.jpg",
@@ -420,7 +418,7 @@
     "employer": "Media Vest AS",
     "employer_profile": {
       "name": "Media Vest AS",
-      "avatar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT01vjIEOn8OuA5spU0Cg5G2T0nXWixYqqu1A&s",
+      "avatar": "/assets/images/jobs/media-vest/logo/company-avatar.png",
       "logo": "/assets/images/jobs/media-vest/logo/logo_mediavest_long.png",
 
       "website": "https://mediavest.no/",
@@ -443,10 +441,14 @@
       "So in total: 10.000-40.000 leads was generated from a list of 1 million norwegian companies, extracted and verified on 5 platforms, all in: 83.2 minutes."
     ],
     "responsibilities": [
-      "Plan development",
-      "Design app",
-      "Develop app",
-      "Manage database and server",
+      "Development planning",
+      "App design",
+      "App development",
+      "Database & server management",
+      "Authentication & security",
+      "Release management (installer & updates)",
+      "Testing & debugging",
+      "User documentation & localization",
       "Board presentations"
     ],
 
@@ -460,7 +462,10 @@
       "/assets/images/jobs/media-vest/login.jpg",
       "/assets/images/jobs/media-vest/home_dark.jpg",
       "/assets/images/jobs/media-vest/home_light.jpg",
-      "/assets/images/jobs/media-vest/list.jpg"
+      "/assets/images/jobs/media-vest/list.jpg",
+      "/assets/images/jobs/media-vest/list_showcase.png",
+      "/assets/images/jobs/media-vest/home_showcase.png",
+      "/assets/images/jobs/media-vest/login_showcase.png"
     ],
     "embeds": []
   }

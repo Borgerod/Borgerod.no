@@ -77,6 +77,7 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
               "max-h-full",
               "aspect-square",
               "max-h-50",
+              "lg:max-h-[clamp(6.5rem,100dvh-29.5rem,12.5rem)]", // short screens: a smaller image leaves room for the text
               "",
               "",
             )}

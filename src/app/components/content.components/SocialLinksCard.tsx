@@ -5,7 +5,6 @@ import { SiLeetcode } from "react-icons/si";
 import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import Link from "next/link";
 import { TbBrandGithubFilled } from "react-icons/tb";
-import RepoRef from "./RepoRef";
 
 // one look for every social link button.
 // grows on hover: about 4px, same as the portfolio buttons
@@ -35,6 +34,8 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
         "sm:justify-evenly",
         "sm:justify-around",
         "sm:gap-5",
+        "md:gap-2", // minimum gap; free height is spread between the buttons
+        "md:px-3 lg:px-card", // tablet: leaves the width to the lists next to it
         "",
         className,
       )}
@@ -112,9 +113,6 @@ export default function COMPONENTNAME({ className }: ComponentBaseProps) {
           />
         </Link>
       </Card.Content>
-      <RepoRef
-        className={cn("flex", "pt-5", "sm:hidden!", "row-start-", "col-span-3")}
-      />
     </Card>
   );
 }

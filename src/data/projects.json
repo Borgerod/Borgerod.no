@@ -65,6 +65,18 @@
     "subtools": ["PostgreSQL", "selenium", "pandas", "fastAPI"]
   },
   {
+    "id": "leetcode Tool",
+    "name": "leetcode Tool",
+    "start": "2025-10",
+    "labels": { "who": "Independent", "type": "Package", "code": "Open source" },
+    "icon": "/assets/images/project-logos/logo_leetcode_tool.png",
+    "alt": "leetcode Tool logo icon",
+    "url": "https://github.com/Borgerod/leetcode_organizer_and_generator",
+    "description": "Utility scripts for downloading LeetCode problem statements and scaffolding language-specific starter files. Generates boilerplates for: Python, JavaScript, Go, Java, and C++. Demonstrates capabilities of: dynamic logic, dataset-generators ",
+    "coretool": "Python",
+    "subtools": ["GraphQL", "Python", "JavaScript", "Go", "Java", "C++"]
+  },
+  {
     "id": "Oppdragsmarkedet.no",
     "name": "Oppdrags-markedet",
     "start": "2025-05",
@@ -75,25 +87,6 @@
     "description": "Oppdragsmarkedet.no serves as a digital marketplace for freelance work and assignments in Norway. Demonstrates capabilities of: Auth, advanced search filter, responsive design, storybook",
     "coretool": "Svelte (TS)",
     "subtools": ["Storybook", "Drizzle"]
-  },
-  {
-    "id": "Barnibus",
-    "name": "Barnibus",
-    "start": "2022-06",
-    "labels": { "who": "Hired", "type": "Desktop app", "code": "Public code" },
-    "icon": "/assets/images/project-logos/logo_barnibus.png",
-    "alt": "Barnibus logo icon",
-    "url": "https://github.com/Borgerod/Barnibus",
-    "description": "Data extraction GUI-software for social media profiles (Youtube, TikTok, Instagram, SocialBlade), made for data mining. Extracts useful insights on creators such as, post rates, common color schemes, etc. Demonstrates capabilities of: Data extraction, basic API modeling, compiling .py -> .exe, python-frontend (tkinter)",
-    "coretool": "Python",
-    "subtools": [
-      "Pandas",
-      "numpy",
-      "cv2",
-      "BeautifulSoup",
-      "cfscrape",
-      "tkinter"
-    ]
   },
   {
     "id": "Telegram Survailence",
@@ -228,16 +221,23 @@
     ]
   },
   {
-    "id": "leetcode Tool",
-    "name": "leetcode Tool",
-    "start": "2025-10",
-    "labels": { "who": "Independent", "type": "Package", "code": "Open source" },
-    "icon": "/assets/images/project-logos/logo_leetcode_tool.png",
-    "alt": "leetcode Tool logo icon",
-    "url": "https://github.com/Borgerod/leetcode_organizer_and_generator",
-    "description": "Utility scripts for downloading LeetCode problem statements and scaffolding language-specific starter files. Generates boilerplates for: Python, JavaScript, Go, Java, and C++. Demonstrates capabilities of: dynamic logic, dataset-generators ",
+    "id": "Barnibus",
+    "name": "Barnibus",
+    "start": "2022-06",
+    "labels": { "who": "Hired", "type": "Desktop app", "code": "Public code" },
+    "icon": "/assets/images/project-logos/logo_barnibus.png",
+    "alt": "Barnibus logo icon",
+    "url": "https://github.com/Borgerod/Barnibus",
+    "description": "Data extraction GUI-software for social media profiles (Youtube, TikTok, Instagram, SocialBlade), made for data mining. Extracts useful insights on creators such as, post rates, common color schemes, etc. Demonstrates capabilities of: Data extraction, basic API modeling, compiling .py -> .exe, python-frontend (tkinter)",
     "coretool": "Python",
-    "subtools": ["GraphQL", "Python", "JavaScript", "Go", "Java", "C++"]
+    "subtools": [
+      "Pandas",
+      "numpy",
+      "cv2",
+      "BeautifulSoup",
+      "cfscrape",
+      "tkinter"
+    ]
   },
   {
     "id": "Fieldwire Label Printer",

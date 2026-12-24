@@ -1,0 +1,15 @@
+{
+  "description": "Here are links to the design and repo for the project: borgerod.no.",
+  "links": [
+    {
+      "id": "figma",
+      "name": "Figma",
+      "url": "https://www.figma.com/proto/dZKNNG3wQZE5HT7eX24oRU/Business-card?node-id=31-1813&t=krSgU4GTxJLkC5By-1"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "url": "https://github.com/Borgerod/Borgerod.no"
+    }
+  ]
+}
