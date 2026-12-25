@@ -146,7 +146,7 @@
 }
 
 /* squircle corners, site wide: every rounded corner gets the squircle shape.
-   corner-shape works in Chrome/Edge 139+; other browsers keep normal round corners. */
+   corner-shape works in Chrome/Edge 139+; in other browsers SquirclePolyfill.tsx draws the same shape. */
 @layer base {
   *,
   ::before,
@@ -159,10 +159,20 @@
    (adds to Tailwind's own rounded-full, so @apply rounded-full gets it too) */
 @utility rounded-full {
   corner-shape: round;
+  --squircle: 0; /* read by SquirclePolyfill: leave this one round */
 }
 
 /* short: laptop screens where the home page has to shrink to fit (see the height of main in page.tsx) */
 @custom-variant short (@media (min-width: 64rem) and (max-height: 42rem));
+
+/* browsers without corner-shape: SquirclePolyfill.tsx draws the squircle itself.
+   --squircle does not inherit, so children of a round element still get squircles.
+   The marked element drops its round corner: the squircle is cut from the full box. */
+@property --squircle {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 1;
+}
 
 @theme {
   --radius-5xl: 4rem;
@@ -182,6 +192,7 @@
     /* @apply rounded-4xl; */
     @apply rounded-5xl;
     corner-shape: squircle; /* HeroUI avatar uses rounded-full, which is kept round */
+    --squircle: 1; /* same, read by SquirclePolyfill */
   }
 }
 /* HeroUI card padding = card padding (p-card), so rounded-card-inset matches every card */
@@ -351,9 +362,9 @@ main {
   @apply bg-glass-offwhite;
 }
 
-/* small uppercase section label (job page) */
+/* section title (job page): same look as the main-page card titles, no caps */
 @utility section-label {
-  @apply font-mono text-xs font-medium uppercase tracking-widest text-secondary;
+  @apply text-base font-light text-primary;
 }
 
 @utility borderless {

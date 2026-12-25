@@ -18,6 +18,7 @@ export default function JobPageLayout({
       className={cn(
         "glass glass-white rounded-none border-0 outline-0",
         "self-stretch w-full min-h-dvh overflow-x-hidden",
+        "[&_*]:normal-case", // no caps anywhere on a work profile page, whatever a component sets
       )}
     >
       <div
@@ -44,7 +45,7 @@ export default function JobPageLayout({
             </Card>
           </Link>
           {/* breadcrumbs as a terminal path: ~/segment/segment, last segment highlighted */}
-          <span id="job-page-breadcrumbs" className="font-mono text-sm text-secondary truncate">
+          <span id="job-page-breadcrumbs" className="text-sm text-secondary truncate">
             ~
             {crumbs.map((crumb, i) => (
               <span key={crumb.label}>

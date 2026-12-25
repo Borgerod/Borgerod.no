@@ -70,7 +70,12 @@ function StatItem({
 
   if (info)
     return (
-      <StatInfoModal id={id} title={label} trigger={content} className={classes}>
+      <StatInfoModal
+        id={id}
+        title={label}
+        trigger={content}
+        className={classes}
+      >
         {info}
       </StatInfoModal>
     );
@@ -112,7 +117,7 @@ function StatLogo() {
 function StatPage({ id, title, children }: { id: string; title: string; children?: ReactNode }) {
   return (
     // relative + overflow-clip: the logo is placed in this page and cut at its edge, so it slides with the page
-    <div id={id} className="relative overflow-clip pt-2 w-full h-full gap-x-3 gap-y-2.5 grid grid-rows-auto grid-cols-[max-content_1fr] content-start" /* max-content: the left column is only as wide as its text, so the right column starts early and stays clear of the logo */>
+    <div id={id} className="relative overflow-clip max-sm:rounded-tr-card-inset pt-2 w-full h-full gap-x-3 gap-y-2.5 grid grid-rows-auto grid-cols-[max-content_1fr] content-start" /* max-content: the left column is only as wide as its text, so the right column starts early and stays clear of the logo */>
       <StatLogo />
       <h3 className="text-xs font sm:leading-2.5-normal col-start-1 col-span-full uppercase">
         {title}
@@ -155,7 +160,10 @@ function statPages(stats: Stats) {
             value={stats.leetCode.allSubmissions}
             label="Leetcode submissions"
           />
-          <div id="stat-item-leetcode-beats" className="grid grid-cols-subgrid gap-0 h-fit ">
+          <div
+            id="stat-item-leetcode-beats"
+            className="grid grid-cols-subgrid gap-0 h-fit "
+          >
             <span className="text-xs items-baseline leading-none sm:leading-2.5 text-nowrap self-baseline">
               Beats{" "}
               <span className="text-xl text-wrapfont-light text-primary! sm:leading-none leading-none text-nowrap self-baseline">

@@ -5,7 +5,7 @@ import { Card, Chip, cn } from "@heroui/react";
 export default function StackCard({ job }: { job: JobItem }) {
   const groups = [
     { label: "Core languages", items: job.languages, chip: "bg-green-light text-green-dark font-medium" },
-    { label: "Tools", items: job.tools, chip: "bg-glass-gray-undertone font-mono" },
+    { label: "Tools", items: job.tools, chip: "bg-glass-gray-undertone" },
   ].filter((group) => group.items.length);
   if (!groups.length) return null;
 
@@ -17,7 +17,7 @@ export default function StackCard({ job }: { job: JobItem }) {
         "flex-[1_1_380px] p-7 gap-6",
       )}
     >
-      <h2 className="section-label">Stack</h2>
+      <h2 className="text-base text-primary font-light">Stack</h2>
       {groups.map((group) => (
         <div key={group.label} id="stack-group" className="flex flex-col gap-2.5">
           <h3 className="text-sm text-secondary">{group.label}</h3>
