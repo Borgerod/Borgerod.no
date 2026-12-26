@@ -163,6 +163,18 @@
 }
 
 /* short: laptop screens where the home page has to shrink to fit (see the height of main in page.tsx) */
+/* phone: the small text sizes are one step bigger, site-wide (text-xs, text-sm, text-base) */
+:root {
+  @variant max-sm {
+    --text-xs: 0.875rem;
+    --text-xs--line-height: calc(1.25 / 0.875);
+    --text-sm: 1rem;
+    --text-sm--line-height: calc(1.5 / 1);
+    --text-base: 1.125rem;
+    --text-base--line-height: calc(1.75 / 1.125);
+  }
+}
+
 @custom-variant short (@media (min-width: 64rem) and (max-height: 42rem));
 
 /* browsers without corner-shape: SquirclePolyfill.tsx draws the squircle itself.
@@ -180,6 +192,9 @@
   --spacing-card: 1.25rem;
   /* inner corner for things inside a card: outer corner - card padding (rounded-card-inset) */
   --radius-card-inset: calc(var(--radius-5xl) - var(--spacing-card));
+  /* the site's drop shadow, for every glass card and button (shadow-glass, hover:shadow-glass-hover) */
+  --shadow-glass: 2px 4px 12px rgb(0 0 0 / 0.08);
+  --shadow-glass-hover: 2px 4px 16px rgb(0 0 0 / 0.16);
 }
 /* component shape, site wide (HeroUI): one corner size for all.
    A component that needs another shape overrides it (e.g. btn-round: rounded-full). */
@@ -229,6 +244,13 @@ body[data-page="home"] {
   background-image: url(@public/assets/images/bg_upscaled_6.png);
 }
 
+/* phone: the solid colour of the Links band that ends the home page:
+   its glass colour (made solid, "/ 1") at its 75% strength over the page colour.
+   Solid, because Safari continues this colour in the zone behind its own buttons (see page.tsx) */
+:root {
+  --links-band: color-mix(in srgb, rgb(from var(--color-glass-black) r g b / 1) 75%, var(--portfolio-page-bg));
+}
+
 main {
   position: relative;
   z-index: 1;
@@ -271,7 +293,7 @@ main {
 }
 
 @utility glass {
-  @apply shadow-sm;
+  @apply shadow-glass;
   @apply backdrop-blur-xl;
   @apply border;
   @apply border-t;
@@ -304,7 +326,9 @@ main {
 }
 
 @utility glass-gray {
-  @apply drop-shadow-md;
+  /* shadow as a filter (as before the shadow values changed). Replaces glass's box shadow, same values */
+  @apply shadow-none;
+  filter: drop-shadow(var(--shadow-glass));
   @apply backdrop-saturate-100;
   background-color: color-mix(
     in oklab,
@@ -334,7 +358,6 @@ main {
 }
 
 @utility glass-black {
-  @apply shadow-xl;
   background-color: var(--color-glass-black);
   border-color: var(--color-glass-gray-light);
   border-top-color: var(--color-glass-gray-light);

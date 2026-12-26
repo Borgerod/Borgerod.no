@@ -5,11 +5,12 @@ import { useEffect } from "react";
 /* Squircle corners for browsers without CSS corner-shape (Safari, Firefox).
    Every element with a border-radius gets a squircle clip-path, and its border
    is redrawn along that shape. Browsers with corner-shape are left alone.
-   Limit: clip-path cuts off box-shadow and outside outlines on those elements. */
+   Limit: clip-path cuts off box-shadow and outside outlines on those elements,
+   except in a SHADOW_BOX. */
 
 const STEPS = 12; // straight pieces per corner: smooth to the eye at card sizes
-const SOFT_EDGE = "#project-display"; // inside this card: keep shadows and redraw the outline (see softClip)
-const REACH = 100; // px kept visible around the box for shadows: the biggest site shadow (shadow-2xl) reaches about 75px
+const SHADOW_BOX = "[data-squircle-shadow]"; // box around a clipped element: stays round and casts the shadow (TILE_LINK in PortfolioCard)
+const ROUND = 0.54; // a round corner this much smaller runs through the middle of the squircle corner
 const ATTR = "data-squircle"; // marks an element whose round corner we switched off
 
 type Radii = [number, number, number, number]; // tl, tr, br, bl
@@ -57,31 +58,6 @@ function readRadii(cs: CSSStyleDeclaration, w: number, h: number): Radii {
   return r.map((v) => v * fit) as Radii;
 }
 
-/** Any CSS colour (also color-mix results like color(srgb ...)) as plain rgba(), which an SVG image always understands. */
-const rgbaCache = new Map<string, string>();
-function toRgba(color: string) {
-  const cached = rgbaCache.get(color);
-  if (cached) return cached;
-  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-  if (!ctx) return color; // no canvas: use the colour as it is
-  ctx.canvas.width = ctx.canvas.height = 1;
-  ctx.fillStyle = color;
-  ctx.fillRect(0, 0, 1, 1);
-  const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
-  const rgba = `rgba(${r},${g},${b},${(a / 255).toFixed(3)})`;
-  rgbaCache.set(color, rgba);
-  return rgba;
-}
-
-/** Clip that cuts only the four corner slivers inside the box, so shadows outside the box stay visible.
-    Outer box clockwise, box counter-clockwise (a hole), squircle clockwise (fills the hole again). */
-function softClip(w: number, h: number, squircle: string) {
-  return (
-    `M${-REACH} ${-REACH}L${w + REACH} ${-REACH}L${w + REACH} ${h + REACH}L${-REACH} ${h + REACH}Z` +
-    `M0 0L0 ${h}L${w} ${h}L${w} 0Z${squircle}`
-  );
-}
-
 function clear(el: HTMLElement) {
   el.style.clipPath = "";
   el.style.borderImage = "";
@@ -102,7 +78,6 @@ export default function SquirclePolyfill() {
         if (!el.hasAttribute(ATTR)) continue;
         el.removeAttribute(ATTR);
         el.style.removeProperty("border-radius");
-        el.style.removeProperty("outline");
       }
 
       const jobs: (() => void)[] = [];
@@ -114,6 +89,7 @@ export default function SquirclePolyfill() {
         const round = cs.getPropertyValue("--squircle").trim() === "0"; // rounded-full
         const hasRadius =
           !round &&
+          !el.matches(SHADOW_BOX) &&
           [
             cs.borderTopLeftRadius,
             cs.borderTopRightRadius,
@@ -130,62 +106,30 @@ export default function SquirclePolyfill() {
         const outer = squirclePath(w, h, radii, 0);
         const bw = parseFloat(cs.borderTopWidth);
         let borderImage = "";
-        let clip = outer;
-        let hideOutline = false;
-        // portfolio buttons (links) get the exact squircle clip: their shadow then comes from the grid's
-        // drop-shadow, which follows the clipped shape exactly
-        const soft = false && !!el.closest(SOFT_EDGE); // ponytail: special path off, everything uses the card code; delete it if this stays
-        try {
-          // soft elements: colours go through toRgba (an SVG image may not understand color-mix results)
-          const col = (c: string) => (soft ? toRgba(c) : c);
-          if (bw > 0 && cs.borderTopStyle !== "none") {
-            // ring between the outer and inner squircle, light edge top-left like the CSS border
-            let outline = "";
-            const ow = soft && cs.outlineStyle !== "none" ? parseFloat(cs.outlineWidth) : 0;
-            const oo = parseFloat(cs.outlineOffset);
-            if (ow > 0 && oo < 0) {
-              // outline drawn inside the box (the glass look): redraw it along the squircle too
-              hideOutline = true;
-              outline = `<path fill="${col(cs.outlineColor)}" fill-rule="evenodd" d="${squirclePath(w, h, radii, Math.max(0, -oo - ow))}${squirclePath(w, h, radii, -oo)}"/>`;
-            }
-            const svg =
-              `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">` +
-              `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
-              `<stop offset="0" style="stop-color:${col(cs.borderTopColor)}"/>` +
-              `<stop offset="1" style="stop-color:${col(cs.borderBottomColor)}"/>` +
-              `</linearGradient>` +
-              // dashed: a dashed line through the middle of the border. Else: the full ring
-              (cs.borderTopStyle === "dashed"
-                ? `<path fill="none" stroke="url(#g)" stroke-width="${bw}" stroke-dasharray="${bw * 3} ${bw * 2}" d="${squirclePath(w, h, radii, bw / 2)}"/>`
-                : `<path fill="url(#g)" fill-rule="evenodd" d="${outer}${squirclePath(w, h, radii, bw)}"/>`) +
-              outline +
-              `</svg>`;
-            borderImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${bw} fill / ${bw}px`;
-          }
-          if (soft) {
-            const wide = softClip(w, h, outer);
-            if (CSS.supports("clip-path", `path("${wide}")`)) clip = wide; // else keep the plain squircle clip
-          }
-        } catch {
-          // whatever fails above, the element still gets its plain squircle clip
-          clip = outer;
-          borderImage = "";
-          hideOutline = false;
+        if (bw > 0 && cs.borderTopStyle !== "none") {
+          // light edge top-left like the CSS border
+          const svg =
+            `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">` +
+            `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
+            `<stop offset="0" style="stop-color:${cs.borderTopColor}"/>` +
+            `<stop offset="1" style="stop-color:${cs.borderBottomColor}"/>` +
+            `</linearGradient>` +
+            // dashed: a dashed line through the middle of the border. Else: the ring between the outer and inner squircle
+            (cs.borderTopStyle === "dashed"
+              ? `<path fill="none" stroke="url(#g)" stroke-width="${bw}" stroke-dasharray="${bw * 3} ${bw * 2}" d="${squirclePath(w, h, radii, bw / 2)}"/>`
+              : `<path fill="url(#g)" fill-rule="evenodd" d="${outer}${squirclePath(w, h, radii, bw)}"/>`) +
+            `</svg>`;
+          borderImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${bw} fill / ${bw}px`;
         }
         jobs.push(() => {
           el.setAttribute(ATTR, "");
           // inline + important beats every stylesheet rule, so the round corner cannot paint the background
-          // soft elements keep a round corner of half the size: it fully covers the squircle (so the clip still
-          // shapes the fill) and the shadow and lit edge bend around the corner instead of staying square
-          el.style.setProperty(
-            "border-radius",
-            // 0.54: biggest round corner that still covers the squircle (at 45°: 0.414·R ≤ 0.225·r)
-            soft ? radii.map((v) => `${v * 0.54}px`).join(" ") : "0",
-            "important",
-          );
-          if (hideOutline) el.style.setProperty("outline", "none", "important");
-          el.style.clipPath = `path("${clip}")`;
+          el.style.setProperty("border-radius", "0", "important");
+          el.style.clipPath = `path("${outer}")`;
           el.style.borderImage = borderImage;
+          // the box around it casts the shadow: its round corners must follow this squircle as closely as round can
+          const shadowBox = el.parentElement?.matches(SHADOW_BOX) ? el.parentElement : null;
+          if (shadowBox) shadowBox.style.borderRadius = radii.map((v) => `${v * ROUND}px`).join(" ");
         });
       }
       for (const job of jobs) job();

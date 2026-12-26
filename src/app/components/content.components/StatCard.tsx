@@ -53,7 +53,7 @@ function StatItem({
       <span className="text-xl font-light text-primary! sm:leading-none leading-none text-nowrap self-baseline ">
         {value}
         {note && (
-          <span id="stat-item-note" className="text-xs text-secondary">
+          <span id="stat-item-note" className="text-xs leading-none text-secondary" /* leading-none: the small text must not make the number's line taller, else this stat's number and label sit lower than its neighbour's */>
             {" "}
             {note}
           </span>
@@ -243,7 +243,7 @@ export default async function StatCard({ className }: ComponentBaseProps) {
           "text-secondary",
           "font-light",
           "p-0",
-          "pb-2", // bottom room: the last row of labels sits on the clipped card edge. Top room is on each page (StatPage)
+          "sm:pb-2", // bottom room: the last row of labels sits on the clipped card edge. Top room is on each page (StatPage). Phone: none, so the gap under the card equals the other section gaps
           "shadow-none",
           "rounded-none",
           "font-light",
@@ -274,7 +274,7 @@ export default async function StatCard({ className }: ComponentBaseProps) {
           id="stats-carousel"
           label="My numbers page"
           className="row-span-full col-span-full h-full"
-          dotsClassName="pt-2"
+          dotsClassName="pt-10 sm:pt-2" // phone: the room above the dots equals the gap between sections (gap-y-10 in page.tsx), so the dots sit centered between the text and the line under the card
         >
           {statPages(stats)}
         </Carousel>

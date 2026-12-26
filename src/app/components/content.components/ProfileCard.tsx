@@ -51,7 +51,9 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
           "items-center",
           "overflow-hidden",
           "min-h-fit",
-          "max-h-50",
+          // phone: no height limit. The row holds the image and the name under it, which is taller than this limit.
+          // Safari then lets the limit win over min-h-fit (Chrome does the opposite), which leaves spare room in the column that ends up in the stat card.
+          "sm:max-h-50",
           "gap-4",
           "col-start-1",
           "col-span-2",
