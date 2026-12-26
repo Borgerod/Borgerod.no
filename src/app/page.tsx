@@ -17,7 +17,7 @@ export default async function Home() {
         "w-full",
         "pt-5 sm:py-5", // phone: no gap at the bottom, the Links band ends the page
         "max-sm:border-x-0 max-sm:border-b-0", // phone: no line beside or under the full-width bands
-        "px-5",
+        "pl-(--page-pad-left) pr-(--page-pad-right)", // phone: side padding, clear of the camera notch when held sideways (globals.css)
         "sm:px-30",
         "sm:px-20",
         "md:px-5",
@@ -216,11 +216,13 @@ export default async function Home() {
             "sm:row-start-",
             "sm:row-span-",
 
-            // phone: a full-width band, edge to edge (-mx-5 cancels the page's px-5), sharp corners
-            "max-sm:-mx-5",
+            // phone: a full-width band, edge to edge (the negative margin cancels the page's side padding), sharp corners.
+            // Its own side padding is the same value, so its content lines up with the page
+            "max-sm:-ml-(--page-pad-left) max-sm:-mr-(--page-pad-right)",
+            "max-sm:pl-(--page-pad-left) max-sm:pr-(--page-pad-right)",
             "max-sm:rounded-none",
             "max-sm:py-8", // taller band
-            "",
+            "max-sm:bg-glass-black", // darker, still see-through: the dark glass colour (as glass-black cards)
             "",
           )}
         />
@@ -236,19 +238,14 @@ export default async function Home() {
             "sm:col-span-1",
             "sm:row-start-2",
             "sm:row-span-full",
-            // phone: a full-width band, edge to edge (-mx-5 cancels the page's px-5), sharp corners
-            "max-sm:-mx-5",
+            // phone: a full-width band, edge to edge (the negative margin cancels the page's side padding), sharp corners.
+            // Its own side padding is the same value, so its content lines up with the page
+            "max-sm:-ml-(--page-pad-left) max-sm:-mr-(--page-pad-right)",
+            "max-sm:pl-(--page-pad-left) max-sm:pr-(--page-pad-right)",
             "max-sm:w-auto",
             "max-sm:rounded-none",
             "max-sm:py-8", // taller band
             "max-sm:bg-(--links-band)", // solid colour (globals.css)
-            // Safari colours the zone behind its buttons from a fixed or sticky element at that screen edge
-            // (WebKit: LocalFrameView::fixedContainerEdges). Sticky with no top/bottom set never moves:
-            // it only tells Safari to continue the band's colour below it. The top zone keeps the page colour.
-            "max-sm:sticky",
-            // Safari gives no colour to an edge element that has a backdrop blur (same WebKit function).
-            // The band is solid on phone, so the glass blur did nothing there anyway.
-            "max-sm:backdrop-filter-none",
             // edge line only on top: the band runs off the screen left and right, and into Safari's zone below
             // (the outline is a line on all four sides, so it goes too)
             "max-sm:border-x-0 max-sm:border-b-0 max-sm:outline-0",

@@ -164,6 +164,7 @@ export const viewport = {
   themeColor: "#f2f2ec",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover", // phone held sideways: the page fills the whole screen, also beside the camera notch
 };
 
 export default async function RootLayout({

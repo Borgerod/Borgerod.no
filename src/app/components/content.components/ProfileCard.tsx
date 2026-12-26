@@ -192,8 +192,7 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
           "col-span-full",
           "md:col-span-",
           "row-start-3",
-          "",
-          "",
+          "max-sm:mt-5", // phone: with the card's gap-5 this makes the room above the buttons equal the gap between sections (gap-y-10 in page.tsx)
         )}
       >
         <Button

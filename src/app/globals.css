@@ -162,6 +162,53 @@
   --squircle: 0; /* read by SquirclePolyfill: leave this one round */
 }
 
+/* a phone held sideways is wide but still a phone: it keeps the phone layout.
+   phone sideways = touch screen + low screen (max-height 31.25rem; the tallest phone is lower, the smallest tablet is taller).
+   So every screen-size step below also asks "is this a phone sideways?": the max- steps say yes, the others say no.
+   Order matters (later wins): max- steps first, then small to large, same as Tailwind's own order. */
+@custom-variant max-lg {
+  @media (width < 64rem), (pointer: coarse) and (max-height: 31.25rem) {
+    @slot;
+  }
+}
+@custom-variant max-md {
+  @media (width < 48rem), (pointer: coarse) and (max-height: 31.25rem) {
+    @slot;
+  }
+}
+@custom-variant max-sm {
+  @media (width < 40rem), (pointer: coarse) and (max-height: 31.25rem) {
+    @slot;
+  }
+}
+@custom-variant sm {
+  @media (width >= 40rem) and (not ((pointer: coarse) and (max-height: 31.25rem))) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @media (width >= 48rem) and (not ((pointer: coarse) and (max-height: 31.25rem))) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @media (width >= 64rem) and (not ((pointer: coarse) and (max-height: 31.25rem))) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @media (width >= 80rem) and (not ((pointer: coarse) and (max-height: 31.25rem))) {
+    @slot;
+  }
+}
+
+/* phone: the page's side padding. Held sideways it grows to the camera notch, so nothing sits behind it.
+   The full-width bands use the same value to reach the screen edge (page.tsx) */
+:root {
+  --page-pad-left: max(calc(var(--spacing) * 5), env(safe-area-inset-left));
+  --page-pad-right: max(calc(var(--spacing) * 5), env(safe-area-inset-right));
+}
+
 /* short: laptop screens where the home page has to shrink to fit (see the height of main in page.tsx) */
 /* phone: the small text sizes are one step bigger, site-wide (text-xs, text-sm, text-base) */
 :root {
@@ -246,9 +293,55 @@ body[data-page="home"] {
 
 /* phone: the solid colour of the Links band that ends the home page:
    its glass colour (made solid, "/ 1") at its 75% strength over the page colour.
-   Solid, because Safari continues this colour in the zone behind its own buttons (see page.tsx) */
+   Solid, because the page takes this colour at its end (rule below) */
 :root {
   --links-band: color-mix(in srgb, rgb(from var(--color-glass-black) r g b / 1) 75%, var(--portfolio-page-bg));
+}
+
+/* phone: the colour the other pages (portfolio, project, job) end in: their white glass panel over the bottom of the background photo.
+   #9f9a94 = the photo's bottom edge, middle part (the part a phone shows), measured from bg_upscaled_4.png.
+   55% = the strength of the white glass (--white) */
+:root {
+  --glass-page-end: color-mix(in srgb, rgb(from var(--color-glass-white) r g b / 1) 55%, #9f9a94);
+}
+
+/* phone: pulling a page past an end shows the page colour in the gap.
+   The colour follows the scroll: page colour at the top, the colour the page ends in at the bottom
+   (home: the Links band. Other pages: the glass panel), so the gap matches what is next to it.
+   It flips close to the end only, so nothing changes while reading the page */
+@variant max-sm {
+  body {
+    --page-end-colour: var(--glass-page-end);
+    animation: page-end-colour linear;
+    animation-timeline: scroll();
+  }
+  body[data-page="home"] {
+    --page-end-colour: var(--links-band);
+  }
+}
+
+/* phone: the gap can only show one flat colour, but the glass panel of the other pages is see-through over a photo,
+   so the two never matched. The panel now fades into that flat colour at its top and bottom edge:
+   at the edge the panel IS the gap colour, whatever the photo looks like behind it.
+   (#job-page-panel: job and project pages. .portfolio-glass: portfolio page) */
+@variant max-sm {
+  #job-page-panel,
+  .portfolio-glass::before {
+    background-image:
+      linear-gradient(to bottom, var(--portfolio-page-bg), transparent 8rem),
+      linear-gradient(to top, var(--page-end-colour), transparent 8rem);
+  }
+}
+
+@keyframes page-end-colour {
+  0%,
+  90% {
+    background-color: var(--portfolio-page-bg);
+  }
+  95%,
+  100% {
+    background-color: var(--page-end-colour);
+  }
 }
 
 main {

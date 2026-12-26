@@ -10,7 +10,7 @@ export default function RepoRef() {
       key={link.id}
       id={`project-link project-link-${link.id}`}
       href={link.url}
-      className="col-span-full w-fit h-fit" // full row each: the buttons stack as a column
+      className="sm:col-span-full w-fit h-fit max-sm:self-end" // laptop: full row each, stacked. Phone: side by side in one row, at the bottom of the page (StatCard)
     >
       <Chip
         size="lg"
@@ -20,11 +20,12 @@ export default function RepoRef() {
           "text-accent-foreground-muted hover:text-accent-foreground",
           "font-light",
           "transition hover:scale-105",
+          "max-sm:min-h-11 max-sm:px-5", // phone: finger-size buttons
         )}
       >
-        <Chip.Label className="flex items-center text-center gap-1 p-0">
+        <Chip.Label className="flex items-center text-center gap-1 max-sm:gap-2 p-0">
           <span className="text-nowrap">{link.name}</span>
-          <LinkIcon className="size-2.5 " />
+          <LinkIcon className="size-2.5 max-sm:size-3.5" />
         </Chip.Label>
       </Chip>
     </Link>
