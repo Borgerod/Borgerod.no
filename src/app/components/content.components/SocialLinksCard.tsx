@@ -13,6 +13,7 @@ const SOCIAL_BUTTON = cn(
   "group bg-glass-gray-light hover:bg-glass-gray-dark",
   "grid justify-center items-center content-center justify-items-center text-center",
   "min-w-11 min-h-11 rounded-card-inset",
+  "max-sm:min-w-14 max-sm:min-h-14", // phone: bigger buttons
   "transition hover:scale-110",
 );
 

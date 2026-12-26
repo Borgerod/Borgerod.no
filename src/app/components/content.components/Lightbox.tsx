@@ -99,8 +99,10 @@ export function useLightbox(assets: string[], caption: string) {
       // see-through, blurred background (styles: .pswp--blur in globals.css)
       bgOpacity: 0.6,
       mainClass: "pswp--blur",
-      // tall images start at full width (the caption plugin then makes room for the caption)
-      initialZoomLevel: (zoomLevels) => (isTall(zoomLevels) ? zoomLevels.fill : zoomLevels.fit),
+      // tall images start at full width (the caption plugin then makes room for the caption).
+      // Phones (same 600px breakpoint as paddingFn) start filled too: a fitted image is a thin strip there.
+      initialZoomLevel: (zoomLevels) =>
+        isTall(zoomLevels) || window.innerWidth < 600 ? zoomLevels.fill : zoomLevels.fit,
       // space around the image so it sits clear of the top bar and arrows
       // (pattern from the dynamic caption plugin's README). Phones (under the
       // plugin's 600px mobile breakpoint) keep the full screen.

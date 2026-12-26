@@ -15,8 +15,9 @@ export default async function Home() {
       id="main container grid"
       className={cn(
         "w-full",
-        "py-5",
-        "px-5",
+        "pt-5 sm:py-5", // phone: no gap at the bottom, the Links band ends the page
+        "max-sm:border-x-0 max-sm:border-b-0", // phone: no line beside or under the full-width bands
+        "pl-(--page-pad-left) pr-(--page-pad-right)", // phone: side padding, clear of the camera notch when held sideways (globals.css)
         "sm:px-30",
         "sm:px-20",
         "md:px-5",
@@ -215,7 +216,13 @@ export default async function Home() {
             "sm:row-start-",
             "sm:row-span-",
 
-            "",
+            // phone: a full-width band, edge to edge (the negative margin cancels the page's side padding), sharp corners.
+            // Its own side padding is the same value, so its content lines up with the page
+            "max-sm:-ml-(--page-pad-left) max-sm:-mr-(--page-pad-right)",
+            "max-sm:pl-(--page-pad-left) max-sm:pr-(--page-pad-right)",
+            "max-sm:rounded-none",
+            "max-sm:py-8", // taller band
+            "max-sm:bg-glass-black", // darker, still see-through: the dark glass colour (as glass-black cards)
             "",
           )}
         />
@@ -231,8 +238,25 @@ export default async function Home() {
             "sm:col-span-1",
             "sm:row-start-2",
             "sm:row-span-full",
-            "",
-            "",
+            // phone: a full-width band, edge to edge (the negative margin cancels the page's side padding), sharp corners.
+            // Its own side padding is the same value, so its content lines up with the page
+            "max-sm:-ml-(--page-pad-left) max-sm:-mr-(--page-pad-right)",
+            "max-sm:pl-(--page-pad-left) max-sm:pr-(--page-pad-right)",
+            "max-sm:w-auto",
+            "max-sm:rounded-none",
+            "max-sm:py-8", // taller band
+            "max-sm:bg-(--links-band)", // solid colour (globals.css)
+            // edge line only on top: the band runs off the screen left and right, and into Safari's zone below
+            // (the outline is a line on all four sides, so it goes too)
+            "max-sm:border-x-0 max-sm:border-b-0 max-sm:outline-0",
+            // the page height is not a whole number, so a hair of the background photo showed under the band:
+            // the band's colour runs one step past its bottom edge (replaces the drop shadow, which fell off-screen anyway)
+            "max-sm:shadow-[0_1px_0_var(--links-band)]",
+            // phone: this card sits under the Tools and Skills lists, but comes before them in the code.
+            // The browser keeps the first visible element (in code order) still when the page changes height (scroll anchoring).
+            // That was this card: switching tab made a list longer, and the page scrolled down to keep this card in place (jump to the end of the list).
+            // none: the browser holds on to the list's own title and tabs instead, so they stay where they are.
+            "max-sm:[overflow-anchor:none]",
           )}
         />
 

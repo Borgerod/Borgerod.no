@@ -51,7 +51,9 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
           "items-center",
           "overflow-hidden",
           "min-h-fit",
-          "max-h-50",
+          // phone: no height limit. The row holds the image and the name under it, which is taller than this limit.
+          // Safari then lets the limit win over min-h-fit (Chrome does the opposite), which leaves spare room in the column that ends up in the stat card.
+          "sm:max-h-50",
           "gap-4",
           "col-start-1",
           "col-span-2",
@@ -190,8 +192,7 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
           "col-span-full",
           "md:col-span-",
           "row-start-3",
-          "",
-          "",
+          "max-sm:mt-5", // phone: with the card's gap-5 this makes the room above the buttons equal the gap between sections (gap-y-10 in page.tsx)
         )}
       >
         <Button
@@ -213,8 +214,8 @@ export default function ProfileCard({ className }: ComponentBaseProps) {
             "lg:aspect-auto",
             "h-full",
             "w-fit",
-            "min-w-7",
-            "min-h-7",
+            "min-w-7 max-lg:min-w-11", // mobile: same size as the social buttons (min-h-11), the site standard
+            "min-h-7 max-lg:min-h-11",
             "aspect-square",
             "p-2",
             "xl:px-auto",

@@ -49,7 +49,7 @@ export default function ListCard({
       <Tabs className="contents">
         <Card.Header
           id="list-card-header"
-          className={cn("text-glass-black pb-2 sm:pb-0", headerClassName)}
+          className={cn("text-glass-black", headerClassName)}
         >
           <Card.Title
             id="list-card-title"
@@ -76,7 +76,7 @@ export default function ListCard({
                   key={tab.id}
                   id={tab.id}
                   className={cn(
-                    "h-fit",
+                    "sm:h-fit", // phone: HeroUI default tab height, easier to tap
                     "px-2", // room for the label in narrow cards
                     "font-normal",
                     "focus:text-primary",
@@ -101,6 +101,11 @@ export default function ListCard({
               id={tab.id}
               className={cn(
                 "px-0 gap-1 flex flex-wrap h-full items-start content-start sm:after:w-full sm:after:h-5",
+                // phone: no room of its own.
+                // above the chips: only the card gap, same as the other cards (title -> content).
+                // under the chips: the gap under the card equals the other section gaps.
+                "max-sm:py-0",
+                "max-sm:gap-1.5", // phone: bigger text needs a bit more air between the chips
                 tab.className,
               )}
             >
@@ -113,6 +118,7 @@ export default function ListCard({
                   className={cn(
                     "font-light",
                     "px-2",
+                    "max-sm:px-3 max-sm:py-0.5", // phone: room around the bigger text
                     "bg-glass-gray-light",
                     "select-none",
                   )}

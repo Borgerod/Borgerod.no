@@ -146,7 +146,7 @@
 }
 
 /* squircle corners, site wide: every rounded corner gets the squircle shape.
-   corner-shape works in Chrome/Edge 139+; other browsers keep normal round corners. */
+   corner-shape works in Chrome/Edge 139+; in other browsers SquirclePolyfill.tsx draws the same shape. */
 @layer base {
   *,
   ::before,
@@ -159,10 +159,79 @@
    (adds to Tailwind's own rounded-full, so @apply rounded-full gets it too) */
 @utility rounded-full {
   corner-shape: round;
+  --squircle: 0; /* read by SquirclePolyfill: leave this one round */
+}
+
+/* a phone held sideways is wide but still a phone: it keeps the phone layout.
+   phone sideways = touch screen + low screen (max-height 31.25rem; the tallest phone is lower, the smallest tablet is taller).
+   So every screen-size step below also asks "is this a phone sideways?": the max- steps say yes, the others say no.
+   Order matters (later wins): max- steps first, then small to large, same as Tailwind's own order. */
+@custom-variant max-lg {
+  @media (width < 64rem), (pointer: coarse) and (max-height: 31.25rem) {
+    @slot;
+  }
+}
+@custom-variant max-md {
+  @media (width < 48rem), (pointer: coarse) and (max-height: 31.25rem) {
+    @slot;
+  }
+}
+@custom-variant max-sm {
+  @media (width < 40rem), (pointer: coarse) and (max-height: 31.25rem) {
+    @slot;
+  }
+}
+@custom-variant sm {
+  @media (width >= 40rem) and (not ((pointer: coarse) and (max-height: 31.25rem))) {
+    @slot;
+  }
+}
+@custom-variant md {
+  @media (width >= 48rem) and (not ((pointer: coarse) and (max-height: 31.25rem))) {
+    @slot;
+  }
+}
+@custom-variant lg {
+  @media (width >= 64rem) and (not ((pointer: coarse) and (max-height: 31.25rem))) {
+    @slot;
+  }
+}
+@custom-variant xl {
+  @media (width >= 80rem) and (not ((pointer: coarse) and (max-height: 31.25rem))) {
+    @slot;
+  }
+}
+
+/* phone: the page's side padding. Held sideways it grows to the camera notch, so nothing sits behind it.
+   The full-width bands use the same value to reach the screen edge (page.tsx) */
+:root {
+  --page-pad-left: max(calc(var(--spacing) * 5), env(safe-area-inset-left));
+  --page-pad-right: max(calc(var(--spacing) * 5), env(safe-area-inset-right));
 }
 
 /* short: laptop screens where the home page has to shrink to fit (see the height of main in page.tsx) */
+/* phone: the small text sizes are one step bigger, site-wide (text-xs, text-sm, text-base) */
+:root {
+  @variant max-sm {
+    --text-xs: 0.875rem;
+    --text-xs--line-height: calc(1.25 / 0.875);
+    --text-sm: 1rem;
+    --text-sm--line-height: calc(1.5 / 1);
+    --text-base: 1.125rem;
+    --text-base--line-height: calc(1.75 / 1.125);
+  }
+}
+
 @custom-variant short (@media (min-width: 64rem) and (max-height: 42rem));
+
+/* browsers without corner-shape: SquirclePolyfill.tsx draws the squircle itself.
+   --squircle does not inherit, so children of a round element still get squircles.
+   The marked element drops its round corner: the squircle is cut from the full box. */
+@property --squircle {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 1;
+}
 
 @theme {
   --radius-5xl: 4rem;
@@ -170,6 +239,9 @@
   --spacing-card: 1.25rem;
   /* inner corner for things inside a card: outer corner - card padding (rounded-card-inset) */
   --radius-card-inset: calc(var(--radius-5xl) - var(--spacing-card));
+  /* the site's drop shadow, for every glass card and button (shadow-glass, hover:shadow-glass-hover) */
+  --shadow-glass: 2px 4px 12px rgb(0 0 0 / 0.08);
+  --shadow-glass-hover: 2px 4px 16px rgb(0 0 0 / 0.16);
 }
 /* component shape, site wide (HeroUI): one corner size for all.
    A component that needs another shape overrides it (e.g. btn-round: rounded-full). */
@@ -182,6 +254,7 @@
     /* @apply rounded-4xl; */
     @apply rounded-5xl;
     corner-shape: squircle; /* HeroUI avatar uses rounded-full, which is kept round */
+    --squircle: 1; /* same, read by SquirclePolyfill */
   }
 }
 /* HeroUI card padding = card padding (p-card), so rounded-card-inset matches every card */
@@ -216,6 +289,59 @@ body {
 body[data-page="home"] {
   /* background for home (wide backgorund for wide pages) */
   background-image: url(@public/assets/images/bg_upscaled_6.png);
+}
+
+/* phone: the solid colour of the Links band that ends the home page:
+   its glass colour (made solid, "/ 1") at its 75% strength over the page colour.
+   Solid, because the page takes this colour at its end (rule below) */
+:root {
+  --links-band: color-mix(in srgb, rgb(from var(--color-glass-black) r g b / 1) 75%, var(--portfolio-page-bg));
+}
+
+/* phone: the colour the other pages (portfolio, project, job) end in: their white glass panel over the bottom of the background photo.
+   #9f9a94 = the photo's bottom edge, middle part (the part a phone shows), measured from bg_upscaled_4.png.
+   55% = the strength of the white glass (--white) */
+:root {
+  --glass-page-end: color-mix(in srgb, rgb(from var(--color-glass-white) r g b / 1) 55%, #9f9a94);
+}
+
+/* phone: pulling a page past an end shows the page colour in the gap.
+   The colour follows the scroll: page colour at the top, the colour the page ends in at the bottom
+   (home: the Links band. Other pages: the glass panel), so the gap matches what is next to it.
+   It flips close to the end only, so nothing changes while reading the page */
+@variant max-sm {
+  body {
+    --page-end-colour: var(--glass-page-end);
+    animation: page-end-colour linear;
+    animation-timeline: scroll();
+  }
+  body[data-page="home"] {
+    --page-end-colour: var(--links-band);
+  }
+}
+
+/* phone: the gap can only show one flat colour, but the glass panel of the other pages is see-through over a photo,
+   so the two never matched. The panel now fades into that flat colour at its top and bottom edge:
+   at the edge the panel IS the gap colour, whatever the photo looks like behind it.
+   (#job-page-panel: job and project pages. .portfolio-glass: portfolio page) */
+@variant max-sm {
+  #job-page-panel,
+  .portfolio-glass::before {
+    background-image:
+      linear-gradient(to bottom, var(--portfolio-page-bg), transparent 8rem),
+      linear-gradient(to top, var(--page-end-colour), transparent 8rem);
+  }
+}
+
+@keyframes page-end-colour {
+  0%,
+  90% {
+    background-color: var(--portfolio-page-bg);
+  }
+  95%,
+  100% {
+    background-color: var(--page-end-colour);
+  }
 }
 
 main {
@@ -260,7 +386,7 @@ main {
 }
 
 @utility glass {
-  @apply shadow-sm;
+  @apply shadow-glass;
   @apply backdrop-blur-xl;
   @apply border;
   @apply border-t;
@@ -293,7 +419,9 @@ main {
 }
 
 @utility glass-gray {
-  @apply drop-shadow-md;
+  /* shadow as a filter (as before the shadow values changed). Replaces glass's box shadow, same values */
+  @apply shadow-none;
+  filter: drop-shadow(var(--shadow-glass));
   @apply backdrop-saturate-100;
   background-color: color-mix(
     in oklab,
@@ -323,7 +451,6 @@ main {
 }
 
 @utility glass-black {
-  @apply shadow-xl;
   background-color: var(--color-glass-black);
   border-color: var(--color-glass-gray-light);
   border-top-color: var(--color-glass-gray-light);
@@ -351,9 +478,9 @@ main {
   @apply bg-glass-offwhite;
 }
 
-/* small uppercase section label (job page) */
+/* section title (job page): same look as the main-page card titles, no caps */
 @utility section-label {
-  @apply font-mono text-xs font-medium uppercase tracking-widest text-secondary;
+  @apply text-base font-light text-primary;
 }
 
 @utility borderless {

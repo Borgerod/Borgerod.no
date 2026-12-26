@@ -28,10 +28,12 @@ function readPages(strip: HTMLElement) {
   return { page: atEnd ? count - 1 : Math.round(scrollLeft / step), count };
 }
 
-export function usePagedStrip<T extends HTMLElement>() {
+// initialPageCount: the page count before the strip is measured, when the caller already knows it.
+// The dots are then there from the first paint, so nothing changes size after load.
+export function usePagedStrip<T extends HTMLElement>(initialPageCount = 1) {
   const stripRef = useRef<T>(null);
   const [page, setPage] = useState(0);
-  const [pageCount, setPageCount] = useState(1);
+  const [pageCount, setPageCount] = useState(initialPageCount);
 
   // the dots follow the strip: page on scroll, page count on resize
   useEffect(() => {
@@ -118,7 +120,8 @@ export default function Carousel({
   className?: string;
   dotsClassName?: string; // spacing of the row with the dots and chevrons, which sits under the pages
 }) {
-  const { stripRef, page, pageCount, goToPage, scrollByPage } = usePagedStrip<HTMLDivElement>();
+  // every child is one page, so the page count is known on the server: the row with the dots is in the first paint
+  const { stripRef, page, pageCount, goToPage, scrollByPage } = usePagedStrip<HTMLDivElement>(Children.count(children));
   // bare icons, no button look, same grey as the current page's dot. They sit beside the dots, so they
   // never cover a page's content; shown while the pointer is over the carousel (or on keyboard focus).
   // Without a page to go to the icon is hidden but keeps its place, so the dots do not move.

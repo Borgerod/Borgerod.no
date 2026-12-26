@@ -53,24 +53,29 @@ function StatItem({
       <span className="text-xl font-light text-primary! sm:leading-none leading-none text-nowrap self-baseline ">
         {value}
         {note && (
-          <span id="stat-item-note" className="text-xs text-secondary">
+          <span id="stat-item-note" className="text-xs leading-none text-secondary" /* leading-none: the small text must not make the number's line taller, else this stat's number and label sit lower than its neighbour's */>
             {" "}
             {note}
           </span>
         )}
+        {info && (
+          <TbInfoCircle id="stat-item-info-icon" aria-hidden strokeWidth={1.25} className="inline size-4 align-[-1px] ml-1 text-secondary" /* sits on the number's line, after it. size-4 and 1px down: as tall as the digits and level with them. Thin line and label colour, to match the light text */ />
+        )}
       </span>
       <span className="text-xs leading-none sm:leading-2.5 ">
         {label}
-        {info && (
-          <TbInfoCircle id="stat-item-info-icon" aria-hidden strokeWidth={1.25} className="inline size-3 align-[-2px] ml-0.5" /* thin line, to match the light text */ />
-        )}
       </span>
     </>
   );
 
   if (info)
     return (
-      <StatInfoModal id={id} title={label} trigger={content} className={classes}>
+      <StatInfoModal
+        id={id}
+        title={label}
+        trigger={content}
+        className={classes}
+      >
         {info}
       </StatInfoModal>
     );
@@ -109,10 +114,10 @@ function StatLogo() {
 }
 
 /* one page of the stat card carousel: its own logo, a title and its numbers, two per row */
-function StatPage({ id, title, children }: { id: string; title: string; children?: ReactNode }) {
+function StatPage({ id, title, className, children }: { id: string; title: string; className?: string; children?: ReactNode }) {
   return (
     // relative + overflow-clip: the logo is placed in this page and cut at its edge, so it slides with the page
-    <div id={id} className="relative overflow-clip pt-2 w-full h-full gap-x-3 gap-y-2.5 grid grid-rows-auto grid-cols-[max-content_1fr] content-start" /* max-content: the left column is only as wide as its text, so the right column starts early and stays clear of the logo */>
+    <div id={id} className={cn("relative overflow-clip max-sm:rounded-tr-card-inset pt-2 w-full h-full gap-x-3 gap-y-2.5 grid grid-rows-auto grid-cols-[max-content_1fr] content-start", className)} /* max-content: the left column is only as wide as its text, so the right column starts early and stays clear of the logo */>
       <StatLogo />
       <h3 className="text-xs font sm:leading-2.5-normal col-start-1 col-span-full uppercase">
         {title}
@@ -155,7 +160,10 @@ function statPages(stats: Stats) {
             value={stats.leetCode.allSubmissions}
             label="Leetcode submissions"
           />
-          <div id="stat-item-leetcode-beats" className="grid grid-cols-subgrid gap-0 h-fit ">
+          <div
+            id="stat-item-leetcode-beats"
+            className="grid grid-cols-subgrid gap-0 h-fit "
+          >
             <span className="text-xs items-baseline leading-none sm:leading-2.5 text-nowrap self-baseline">
               Beats{" "}
               <span className="text-xl text-wrapfont-light text-primary! sm:leading-none leading-none text-nowrap self-baseline">
@@ -207,7 +215,7 @@ function statPages(stats: Stats) {
         )}
       </StatPage>
     ),
-    <StatPage key="project" id="stat-page-this-project" title="This project">
+    <StatPage key="project" id="stat-page-this-project" title="This project" className="max-sm:grid-rows-[auto_auto_1fr]" /* phone: the last row takes the free height, so the buttons (RepoRef) sit at the bottom of the page */>
       <p id="stat-page-this-project-description" className="text-xs col-span-full pr-24" /* pr-24 = the logo's room (max-w-15 + right-5) plus a gap, so the text never touches it */>
         {project.description}
       </p>
@@ -235,7 +243,7 @@ export default async function StatCard({ className }: ComponentBaseProps) {
           "text-secondary",
           "font-light",
           "p-0",
-          "pb-2", // bottom room: the last row of labels sits on the clipped card edge. Top room is on each page (StatPage)
+          "sm:pb-2", // bottom room: the last row of labels sits on the clipped card edge. Top room is on each page (StatPage). Phone: none, so the gap under the card equals the other section gaps
           "shadow-none",
           "rounded-none",
           "font-light",
@@ -266,7 +274,7 @@ export default async function StatCard({ className }: ComponentBaseProps) {
           id="stats-carousel"
           label="My numbers page"
           className="row-span-full col-span-full h-full"
-          dotsClassName="pt-2"
+          dotsClassName="pt-10 sm:pt-2" // phone: the room above the dots equals the gap between sections (gap-y-10 in page.tsx), so the dots sit centered between the text and the line under the card
         >
           {statPages(stats)}
         </Carousel>

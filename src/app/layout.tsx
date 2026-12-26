@@ -10,6 +10,7 @@ import type { ProfilePage, WithContext } from "schema-dts";
 import Script from "next/script";
 import HoneypotBait from "./components/content.components/HoneypotBait";
 import ModeSwitch from "./components/content.components/ModeSwitch";
+import SquirclePolyfill from "./components/design.components/SquirclePolyfill";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -163,6 +164,7 @@ export const viewport = {
   themeColor: "#f2f2ec",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover", // phone held sideways: the page fills the whole screen, also beside the camera notch
 };
 
 export default async function RootLayout({
@@ -187,7 +189,8 @@ export default async function RootLayout({
       </head>
       <body
         className={cn(
-          `${geistSans.variable} ${geistMono.variable} antialiased min-h-dvh`,
+          // font-sans here: the Geist vars live on body, so html's default font never sees them
+          `${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-dvh`,
         )}
       >
         {/* 
@@ -204,6 +207,7 @@ export default async function RootLayout({
         <Providers>{children}</Providers>
         <HoneypotBait />
         {process.env.NODE_ENV === "development" && <ModeSwitch />}
+        <SquirclePolyfill />
         <Analytics />
         <SpeedInsights />
       </body>

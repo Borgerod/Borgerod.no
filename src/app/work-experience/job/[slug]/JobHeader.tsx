@@ -75,10 +75,12 @@ export default function JobHeader({ job, view }: { job: JobItem; view: JobItem }
           <StatTile
             key={stat.label}
             id="job-header-stat-tile"
+            // big corner like every card here; smaller than the tab buttons below, so they look different
+            // odd count: the last tile fills its row
+            className="rounded-5xl p-3 gap-1 [&_.portfolio-stat-value]:text-3xl last:odd:col-span-2"
             value={stat.value}
             label={stat.label}
             href={stat.href}
-            className="last:odd:col-span-2" // odd count: the last tile fills its row
           />
         ))}
       </div>
